@@ -75,7 +75,10 @@ function warmPdfCache() {
   if (!("serviceWorker" in navigator) || !pdfSourceUsed) return;
   if (/^https?:\/\//.test(pdfSourceUsed)) return;
   const conn = navigator.connection;
-  if (conn && (conn.saveData || /(^|-)2g$|(^|-)3g$/.test(conn.effectiveType || ""))) return;
+  const meter = conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || ""));
+  // On a slow link only cache papers small enough to be worth the background read.
+  const tooBig = conn && /(^|-)3g$/.test(conn.effectiveType || "") && Number(currentPaper?.local_pdf_bytes || 0) > 8 * 1024 * 1024;
+  if (meter || tooBig) return;
   clearTimeout(pdfWarmTimer);
   // Wait until the reader has settled: warming while the first pages are still
   // loading would steal bandwidth from the range requests that matter.
