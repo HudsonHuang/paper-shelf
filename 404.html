@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>找不到这一页 · Paper Shelf</title>
+  <base href="https://hudsonhuang.github.io/paper-shelf/" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+  <meta name="theme-color" content="#f4f1e9" />
+  <style>
+    :root {
+      --bg: #f4f1e9;
+      --ink: #22221e;
+      --muted: #6f6b60;
+      --line: #e1dbce;
+      --accent: #2b57df;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Songti SC", "Noto Serif CJK SC", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      padding: 32px;
+    }
+    main { max-width: 460px; width: 100%; }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--serif);
+      letter-spacing: 0.18em;
+      font-size: 12px;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      margin-bottom: 42px;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .code {
+      font-family: var(--serif);
+      font-size: 96px;
+      line-height: 0.9;
+      letter-spacing: -0.03em;
+      margin: 0;
+    }
+    .code span { display: block; height: 2px; width: 92px; background: var(--ink); margin: 18px 0 0; }
+    h1 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 26px;
+      line-height: 1.4;
+      margin: 28px 0 12px;
+    }
+    p { color: var(--muted); line-height: 1.75; margin: 0 0 28px; font-size: 15px; }
+    a.back {
+      display: inline-block;
+      padding: 11px 22px;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 14px;
+    }
+    a.back:hover { background: var(--ink); color: var(--bg); }
+    footer {
+      margin-top: 64px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="brand" href="./"><span class="brand-dot"></span>Paper Shelf</a>
+    <p class="code">404<span></span></p>
+    <h1>这条链接上没有论文。</h1>
+    <p>可能是 slug 写错了，或者这篇还没有入库。回到书架，从最近入库的那几篇开始。</p>
+    <a class="back" href="./">回到书架</a>
+    <footer>图片来自论文正文，附录已排除。黄色高亮只留动机、方法与关键发现。</footer>
+  </main>
+</body>
+</html>

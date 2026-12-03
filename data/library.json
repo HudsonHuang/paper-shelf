@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T22:28:22",
+  "generated_at": "2026-12-04T01:28:41",
   "papers": [
     {
       "slug": "2611.23226",
@@ -345,8 +345,8 @@
           "page": null,
           "caption": "Linear probes from denoised latents vs. last-layer tokens: relative RMSE and reconstructions",
           "src": "https://hanshengchen.com/dwd/static/images/probing.jpg",
-          "thumb": null,
-          "fallback": null,
+          "thumb": "data/papers/dwd/figures/fig-1.thumb.webp",
+          "fallback": "data/papers/dwd/figures/fig-1.thumb.webp",
           "width": null,
           "height": null
         },
@@ -356,8 +356,8 @@
           "page": null,
           "caption": "Standard latent diffusion generator with a decoder vs. DWD with a parallel linear head",
           "src": "https://hanshengchen.com/dwd/static/images/dwd_arch.png",
-          "thumb": null,
-          "fallback": null,
+          "thumb": "data/papers/dwd/figures/fig-2.thumb.webp",
+          "fallback": "data/papers/dwd/figures/fig-2.thumb.webp",
           "width": null,
           "height": null
         }
@@ -449,8 +449,8 @@
           "page": null,
           "caption": "First frame",
           "src": "https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/95816380972e28a4.jpg",
-          "thumb": null,
-          "fallback": null,
+          "thumb": "data/papers/pi-h3/figures/fig-1.thumb.webp",
+          "fallback": "data/papers/pi-h3/figures/fig-1.thumb.webp",
           "width": null,
           "height": null
         },
@@ -460,8 +460,8 @@
           "page": null,
           "caption": "First frame",
           "src": "https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/56796ff536cd4c9b.jpg",
-          "thumb": null,
-          "fallback": null,
+          "thumb": "data/papers/pi-h3/figures/fig-2.thumb.webp",
+          "fallback": "data/papers/pi-h3/figures/fig-2.thumb.webp",
           "width": null,
           "height": null
         },
@@ -471,8 +471,8 @@
           "page": null,
           "caption": "First frame",
           "src": "https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/e722544890cc43e8.jpg",
-          "thumb": null,
-          "fallback": null,
+          "thumb": "data/papers/pi-h3/figures/fig-3.thumb.webp",
+          "fallback": "data/papers/pi-h3/figures/fig-3.thumb.webp",
           "width": null,
           "height": null
         },
@@ -482,8 +482,8 @@
           "page": null,
           "caption": "First frame",
           "src": "https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/187536b48a91dd93.jpg",
-          "thumb": null,
-          "fallback": null,
+          "thumb": "data/papers/pi-h3/figures/fig-4.thumb.webp",
+          "fallback": "data/papers/pi-h3/figures/fig-4.thumb.webp",
           "width": null,
           "height": null
         },
@@ -493,8 +493,8 @@
           "page": null,
           "caption": "Last frame",
           "src": "https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/c398585f02539e38.jpg",
-          "thumb": null,
-          "fallback": null,
+          "thumb": "data/papers/pi-h3/figures/fig-5.thumb.webp",
+          "fallback": "data/papers/pi-h3/figures/fig-5.thumb.webp",
           "width": null,
           "height": null
         },
@@ -504,8 +504,8 @@
           "page": null,
           "caption": "First frame",
           "src": "https://hanshengchen.com/assets/img/p1_08.jpg",
-          "thumb": null,
-          "fallback": null,
+          "thumb": "data/papers/pi-h3/figures/fig-6.thumb.webp",
+          "fallback": "data/papers/pi-h3/figures/fig-6.thumb.webp",
           "width": null,
           "height": null
         },
@@ -515,8 +515,8 @@
           "page": null,
           "caption": "Last frame",
           "src": "https://hanshengchen.com/assets/img/p1_01.jpg",
-          "thumb": null,
-          "fallback": null,
+          "thumb": "data/papers/pi-h3/figures/fig-7.thumb.webp",
+          "fallback": "data/papers/pi-h3/figures/fig-7.thumb.webp",
           "width": null,
           "height": null
         }
@@ -1523,9 +1523,9 @@
           "num": 1,
           "page": null,
           "caption": "MAGI-2 Preview: Scaling Video Generation Models Efficiently",
-          "src": "https://sand.ai/_next/image/?url=https%3A%2F%2Fstatic.magi.world%2Fbuild%2Fwebsite%2Fglobal%2Fproduction%2F4fda3d07dfffcfaec0983dc6089ca3e9407bb734-47022514361-1%2F_next%2Fstatic%2Fmedia%2Fimg-8.2k8ii01-_n1z1.png%3Fdpl%3Dwebsite-global-production-4fda3d07dfffcfaec0983dc6089ca3e9407bb734-47022514361-1&w=3840&q=75",
-          "thumb": null,
-          "fallback": null,
+          "src": "https://static.magi.world/build/website/global/production/4fda3d07dfffcfaec0983dc6089ca3e9407bb734-47022514361-1/_next/static/media/img-8.2k8ii01-_n1z1.png?dpl=website-global-production-4fda3d07dfffcfaec0983dc6089ca3e9407bb734-47022514361-1",
+          "thumb": "data/papers/magi-2-preview/figures/fig-1.thumb.webp",
+          "fallback": "data/papers/magi-2-preview/figures/fig-1.thumb.webp",
           "width": 800,
           "height": 475
         },
@@ -1535,8 +1535,8 @@
           "page": null,
           "caption": "image.png",
           "src": "https://static.magi.world/media/website/e6a276579842d370782e34c1da3d46bf8a0c33d36066eaf5581985becf9f7b3b.png",
-          "thumb": null,
-          "fallback": null,
+          "thumb": "data/papers/magi-2-preview/figures/fig-2.thumb.webp",
+          "fallback": "data/papers/magi-2-preview/figures/fig-2.thumb.webp",
           "width": null,
           "height": null
         },
@@ -1546,8 +1546,8 @@
           "page": null,
           "caption": "image.png",
           "src": "https://static.magi.world/media/website/05396faf803e51c366cf02e2c8ad3a91b030ab25ee2a96ab04ac0f88464aba20.png",
-          "thumb": null,
-          "fallback": null,
+          "thumb": "data/papers/magi-2-preview/figures/fig-3.thumb.webp",
+          "fallback": "data/papers/magi-2-preview/figures/fig-3.thumb.webp",
           "width": null,
           "height": null
         }
@@ -3036,9 +3036,9 @@
           "num": 1,
           "page": null,
           "caption": "Scaling Video Diffusion Models with MoE",
-          "src": "https://sand.ai/_next/image/?url=https%3A%2F%2Fstatic.magi.world%2Fmedia%2Fwebsite%2F63b005344643c2a0b324de3052b04f9e79235509301475904aa53228a29e2ead.jpg&w=3840&q=75",
-          "thumb": null,
-          "fallback": null,
+          "src": "https://static.magi.world/media/website/63b005344643c2a0b324de3052b04f9e79235509301475904aa53228a29e2ead.jpg",
+          "thumb": "data/papers/magi-moe/figures/fig-1.thumb.webp",
+          "fallback": "data/papers/magi-moe/figures/fig-1.thumb.webp",
           "width": 800,
           "height": 475
         },
@@ -3048,8 +3048,8 @@
           "page": null,
           "caption": "Single-Stream Transformer",
           "src": "https://sand.ai/blog-html/image9.png",
-          "thumb": null,
-          "fallback": null,
+          "thumb": "data/papers/magi-moe/figures/fig-2.thumb.webp",
+          "fallback": "data/papers/magi-moe/figures/fig-2.thumb.webp",
           "width": null,
           "height": null
         }
@@ -3703,9 +3703,9 @@
           "num": 1,
           "page": null,
           "caption": "MAGIAttention mainpage blog",
-          "src": "https://sand.ai/_next/image/?url=https%3A%2F%2Fstatic.magi.world%2Fmedia%2Fwebsite%2F12b565aa91f89f8724a7ca919a9fb455377916cab6f5d0946a28d12707858cf7.jpg&w=3840&q=75",
-          "thumb": null,
-          "fallback": null,
+          "src": "https://static.magi.world/media/website/12b565aa91f89f8724a7ca919a9fb455377916cab6f5d0946a28d12707858cf7.jpg",
+          "thumb": "data/papers/magi-attention/figures/fig-1.thumb.webp",
+          "fallback": "data/papers/magi-attention/figures/fig-1.thumb.webp",
           "width": 800,
           "height": 475
         },
@@ -3715,8 +3715,8 @@
           "page": null,
           "caption": "Overview diagram of MagiAttention architecture and pipeline",
           "src": "https://static.magi.world/media/website/5bb7fd65f1568fcb67d8b3f592d4e2989d016e12cba81a81eaa41d5c3027e681.png",
-          "thumb": null,
-          "fallback": null,
+          "thumb": "data/papers/magi-attention/figures/fig-2.thumb.webp",
+          "fallback": "data/papers/magi-attention/figures/fig-2.thumb.webp",
           "width": null,
           "height": null
         },
@@ -3726,8 +3726,8 @@
           "page": null,
           "caption": "Kernel level benchmark: FFA vs standard kernels on irregular Varlen Block Causal masks",
           "src": "https://static.magi.world/media/website/b04dbc487b9bdc26d54dc09665e6e5fae2fab5a1b861b8445ee0d33511bbf7bf.png",
-          "thumb": null,
-          "fallback": null,
+          "thumb": "data/papers/magi-attention/figures/fig-3.thumb.webp",
+          "fallback": "data/papers/magi-attention/figures/fig-3.thumb.webp",
           "width": null,
           "height": null
         },
@@ -3737,8 +3737,8 @@
           "page": null,
           "caption": "Distributed level benchmark: near-linear scalability with Native Group Collective backend",
           "src": "https://static.magi.world/media/website/39dceec7bed3f7aedf1feaa48abd554a90e324e3fac21965b1c8fc7e3cd093e7.png",
-          "thumb": null,
-          "fallback": null,
+          "thumb": "data/papers/magi-attention/figures/fig-4.thumb.webp",
+          "fallback": "data/papers/magi-attention/figures/fig-4.thumb.webp",
           "width": null,
           "height": null
         }
@@ -3824,9 +3824,9 @@
           "num": 1,
           "page": null,
           "caption": "MAGICompiler: Break the Boundaries of Local Compilation for Large Models",
-          "src": "https://sand.ai/_next/image/?url=https%3A%2F%2Fstatic.magi.world%2Fmedia%2Fwebsite%2F15bb1d8a85a59b6ea4a1debc0d4b1240b6a78c881b26c93e0c112c74f031d814.jpg&w=3840&q=75",
-          "thumb": null,
-          "fallback": null,
+          "src": "https://static.magi.world/media/website/15bb1d8a85a59b6ea4a1debc0d4b1240b6a78c881b26c93e0c112c74f031d814.jpg",
+          "thumb": "data/papers/magi-compiler/figures/fig-1.thumb.webp",
+          "fallback": "data/papers/magi-compiler/figures/fig-1.thumb.webp",
           "width": 800,
           "height": 475
         },
@@ -3836,8 +3836,8 @@
           "page": null,
           "caption": "MagiCompiler architecture and Compiler as Manager overview",
           "src": "https://sand.ai/blog-html/image4.png",
-          "thumb": null,
-          "fallback": null,
+          "thumb": "data/papers/magi-compiler/figures/fig-2.thumb.webp",
+          "fallback": "data/papers/magi-compiler/figures/fig-2.thumb.webp",
           "width": null,
           "height": null
         },
@@ -3847,8 +3847,8 @@
           "page": null,
           "caption": "JIT offload scheduling and VRAM trade-offs",
           "src": "https://sand.ai/blog-html/image5.png",
-          "thumb": null,
-          "fallback": null,
+          "thumb": "data/papers/magi-compiler/figures/fig-3.thumb.webp",
+          "fallback": "data/papers/magi-compiler/figures/fig-3.thumb.webp",
           "width": null,
           "height": null
         },
@@ -3858,8 +3858,8 @@
           "page": null,
           "caption": "Training throughput and memory benchmark",
           "src": "https://sand.ai/blog-html/image6.png",
-          "thumb": null,
-          "fallback": null,
+          "thumb": "data/papers/magi-compiler/figures/fig-4.thumb.webp",
+          "fallback": "data/papers/magi-compiler/figures/fig-4.thumb.webp",
           "width": null,
           "height": null
         },
@@ -3869,8 +3869,8 @@
           "page": null,
           "caption": "H100 multimodal inference acceleration",
           "src": "https://sand.ai/blog-html/image7.png",
-          "thumb": null,
-          "fallback": null,
+          "thumb": "data/papers/magi-compiler/figures/fig-5.thumb.webp",
+          "fallback": "data/papers/magi-compiler/figures/fig-5.thumb.webp",
           "width": null,
           "height": null
         },
@@ -3880,8 +3880,8 @@
           "page": null,
           "caption": "RTX 5090 near real-time inference with JIT offload",
           "src": "https://sand.ai/blog-html/image8.png",
-          "thumb": null,
-          "fallback": null,
+          "thumb": "data/papers/magi-compiler/figures/fig-6.thumb.webp",
+          "fallback": "data/papers/magi-compiler/figures/fig-6.thumb.webp",
           "width": null,
           "height": null
         }
