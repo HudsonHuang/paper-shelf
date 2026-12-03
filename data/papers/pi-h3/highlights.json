@@ -1,0 +1,42 @@
+[
+  {
+    "kind": "motivation",
+    "quote": "pi-H3 generates video in just 2 or 4 sampling steps and directly predicts pixels at the final step, skipping the video VAE decoder.",
+    "translation": "pi-H3 只需 2 或 4 个采样步就能生成视频，并在最后一步直接预测像素，跳过视频 VAE 解码器。"
+  },
+  {
+    "kind": "method",
+    "quote": "pi-H3 combines two novel techniques: pi-Flow v2 and DWD.",
+    "translation": "pi-H3 组合了两项新技术：pi-Flow v2 和 DWD。"
+  },
+  {
+    "kind": "method",
+    "quote": "Instead of passing final latents through a separate VAE decoder network, DWD re-uses the denoiser itself to predict clean pixels at the last step.",
+    "translation": "DWD 不把最终 latent 送进单独的 VAE 解码网络，而是复用去噪器本身，在最后一步预测干净像素。"
+  },
+  {
+    "kind": "method",
+    "quote": "It retains pi-Flow’s strength of producing rich texture while substantially improving structural coherence, especially in the 2-step setting.",
+    "translation": "它保留了 pi-Flow 生成丰富纹理的优势，同时显著改善结构一致性，尤其是在 2 步设置下。"
+  },
+  {
+    "kind": "finding",
+    "quote": "Across 5–15 s videos, pi-H3 is 2.4–2.7× faster with 2 steps and 1.2–1.4× faster with 4 steps.",
+    "translation": "在 5–15 秒的视频上，pi-H3 用 2 步快 2.4–2.7 倍，用 4 步快 1.2–1.4 倍。"
+  },
+  {
+    "kind": "finding",
+    "quote": "It generates more dynamic, vivid movement, whereas the other models tend toward reduced, mechanical motion.",
+    "translation": "它生成的运动会更动态、更生动，而其他模型往往倾向于更收敛、机械的动作。"
+  },
+  {
+    "kind": "finding",
+    "quote": "pi-H3 offers superior motion, texture, and audio fidelity compared to other few-step MiniMax H3 models, while maintaining structural coherence.",
+    "translation": "与其他少步 MiniMax H3 模型相比，pi-H3 在保持结构一致性的同时，提供更优的运动、纹理和音频保真度。"
+  },
+  {
+    "kind": "finding",
+    "quote": "The speedup comes from fewer denoising steps, decoder removal, and FP8 quantization.",
+    "translation": "加速来自更少的去噪步数、去掉解码器以及 FP8 量化。"
+  }
+]

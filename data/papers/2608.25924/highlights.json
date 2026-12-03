@@ -1,0 +1,208 @@
+[
+  {
+    "page": 1,
+    "quote": "This contrast suggests that vision may be more than a sensor or input modality; the visual modality may instead constitute a foundational intelligent function for capturing the structure of the world.",
+    "translation": "这一对比说明，视觉或许不只是一个传感器或输入模态；视觉模态本身可能就是一种基础性的智能功能，用来捕捉世界的结构。",
+    "kind": "motivation",
+    "rects": [
+      [
+        419.66,
+        405.47,
+        553.5,
+        415.43
+      ],
+      [
+        317.25,
+        417.42,
+        553.5,
+        427.38
+      ],
+      [
+        317.25,
+        429.38,
+        553.5,
+        439.34
+      ],
+      [
+        317.25,
+        441.33,
+        510.28,
+        451.29
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 3,
+    "quote": "Veo 3, a video model trained for entertainment, happens to be a visual foundation model.",
+    "translation": "Veo 3 本是为娱乐而训练的视频模型，却恰好成了一个视觉基础模型。",
+    "kind": "finding",
+    "rects": [
+      [
+        463.47,
+        313.51,
+        553.5,
+        323.47
+      ],
+      [
+        317.25,
+        325.47,
+        553.5,
+        335.43
+      ],
+      [
+        317.25,
+        337.42,
+        344.65,
+        347.38
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 11,
+    "quote": "The gap is hard to detect when evaluation rewards perceptual quality, and becomes evident as soon as one wants to intervene, edit, or act [25, 87].",
+    "translation": "当评测奖励感知质量时，这个缺口很难被发现；一旦想要干预、编辑或行动，它就会立刻暴露出来。[25, 87]",
+    "kind": "finding",
+    "rects": [
+      [
+        231.85,
+        655.46,
+        294.75,
+        665.42
+      ],
+      [
+        58.5,
+        667.41,
+        294.75,
+        677.38
+      ],
+      [
+        58.5,
+        679.37,
+        294.75,
+        689.33
+      ],
+      [
+        58.5,
+        691.33,
+        106.64,
+        701.29
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 13,
+    "quote": "Vision is not behind language in importance; it is behind language in current interface visibility.",
+    "translation": "视觉的重要性并不亚于语言；它只是在当下的界面可见度上不如语言。",
+    "kind": "finding",
+    "rects": [
+      [
+        58.5,
+        578.48,
+        294.75,
+        588.44
+      ],
+      [
+        58.5,
+        590.43,
+        212.42,
+        600.4
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 14,
+    "quote": "Autoregressive visual learning may become the visual counterpart of GPT.",
+    "translation": "自回归视觉学习可能成为 GPT 在视觉领域的对应物。",
+    "kind": "method",
+    "rects": [
+      [
+        70.46,
+        172.5,
+        294.75,
+        182.47
+      ],
+      [
+        58.5,
+        184.46,
+        138.37,
+        194.42
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 17,
+    "quote": "This plurality is itself one of the central conclusions of the paper.",
+    "translation": "这种多元性本身就是这篇论文的核心结论之一。",
+    "kind": "finding",
+    "rects": [
+      [
+        70.46,
+        112.11,
+        294.75,
+        122.08
+      ],
+      [
+        58.5,
+        124.07,
+        97.41,
+        134.03
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 7,
+    "quote": "In our experience, models latch onto the real and the fake alike, and emulate them faithfully [41].",
+    "translation": "在我们的经验里，模型会同样抓住真实信号和虚假信号，并忠实地把它们都模仿出来。[41]",
+    "kind": "finding",
+    "rects": [
+      [
+        317.25,
+        517.68,
+        553.5,
+        527.64
+      ],
+      [
+        317.25,
+        529.63,
+        476.94,
+        539.59
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 12,
+    "quote": "Vision has no equivalent compression layer.",
+    "translation": "视觉没有类似的压缩层。",
+    "kind": "finding",
+    "rects": [
+      [
+        454.25,
+        391.98,
+        553.5,
+        401.94
+      ],
+      [
+        317.25,
+        403.93,
+        393.07,
+        413.89
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  }
+]

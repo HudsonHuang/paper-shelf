@@ -1,0 +1,184 @@
+[
+  {
+    "page": 1,
+    "quote": "In this work, we argue that advancing interleaved generation requires a unified Reinforcement Learning (RL) framework that jointly optimizes text and image generation policies.",
+    "translation": "本文认为，要推进交错生成，需要一个统一的强化学习框架，同时优化文本与图像生成策略。",
+    "kind": "motivation",
+    "rects": [
+      [
+        70.87,
+        687.06,
+        542.28,
+        697.02
+      ],
+      [
+        70.87,
+        699.02,
+        377.03,
+        708.98
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 6,
+    "quote": "We formulate interleaved generation as a sequential MDP (S, A, P, R), where each MDP step k corresponds to a single token prediction during the text phase and a single denoising step during the image phase.",
+    "translation": "我们把交错生成建模成一个序列 MDP：每个决策步对应文本阶段的一次 token 预测，或图像阶段的一步去噪。",
+    "kind": "method",
+    "rects": [
+      [
+        70.36,
+        156.01,
+        541.12,
+        166.16
+      ],
+      [
+        70.87,
+        167.97,
+        515.27,
+        177.93
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 6,
+    "quote": "We therefore train UniGRPO entirely without CFG, enforcing a linear, unbranched rollout.",
+    "translation": "因此，UniGRPO 训练时完全不用 CFG，从而保持一条线性、无分支的 rollout。",
+    "kind": "method",
+    "rects": [
+      [
+        410.12,
+        596.35,
+        541.13,
+        606.32
+      ],
+      [
+        70.87,
+        608.31,
+        331.61,
+        618.27
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 7,
+    "quote": "This unweighted formulation explicitly forces the RL-tuned vector field to remain close to the pre-trained reference model uniformly across all noise levels.",
+    "translation": "这种不加权重的形式，迫使 RL 调整后的速度场在所有噪声水平上都均匀地贴近预训练参考模型。",
+    "kind": "method",
+    "rects": [
+      [
+        70.51,
+        169.61,
+        541.1,
+        179.57
+      ],
+      [
+        70.87,
+        181.56,
+        281.06,
+        191.53
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 8,
+    "quote": "The comparison between UniGRPO, FlowGRPO, and TextGRPO confirms that jointly optimizing both the reasoning and synthesis policies yields gains superior to optimizing either component in isolation.",
+    "translation": "UniGRPO、FlowGRPO 与 TextGRPO 的对比证实：联合优化推理与合成策略，收益高于单独优化任一组件。",
+    "kind": "finding",
+    "rects": [
+      [
+        156.83,
+        521.25,
+        541.51,
+        531.21
+      ],
+      [
+        70.87,
+        533.2,
+        541.35,
+        543.17
+      ],
+      [
+        70.87,
+        545.16,
+        122.3,
+        555.12
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 8,
+    "quote": "Among the RL methods, UniGRPO achieves state-of-the-art performance, scoring 0.8381 on TA and 0.90 on GenEval.",
+    "translation": "在 RL 方法中，UniGRPO 取得最优成绩：TA 0.8381、GenEval 0.90。",
+    "kind": "finding",
+    "rects": [
+      [
+        112.58,
+        497.34,
+        541.13,
+        507.3
+      ],
+      [
+        70.87,
+        509.29,
+        145.89,
+        519.26
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 9,
+    "quote": "This confirms that CFG is unnecessary for RL-based alignment, rendering the computationally expensive branched CFG rollouts unnecessary during training.",
+    "translation": "这证实了 CFG 对基于 RL 的对齐并非必需，训练中那些计算昂贵的分支 CFG rollout 也就可以省掉。",
+    "kind": "finding",
+    "rects": [
+      [
+        305.39,
+        426.71,
+        541.1,
+        436.67
+      ],
+      [
+        70.87,
+        438.67,
+        527.41,
+        448.63
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 10,
+    "quote": "Velocity MSE achieves the best balance, constraining the vector field to the reference model while maintaining strong generation performance.",
+    "translation": "速度 MSE 取得了最佳平衡：既把向量场约束在参考模型附近，又保持了很强的生成性能。",
+    "kind": "finding",
+    "rects": [
+      [
+        370.43,
+        388.52,
+        542.47,
+        398.48
+      ],
+      [
+        70.87,
+        400.47,
+        513.57,
+        410.43
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  }
+]

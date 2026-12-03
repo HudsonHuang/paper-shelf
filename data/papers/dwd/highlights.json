@@ -1,0 +1,42 @@
+[
+  {
+    "kind": "motivation",
+    "quote": "Latent diffusion models rely on a decoder to map denoised latents to pixels, adding complexity and inference cost.",
+    "translation": "潜空间扩散模型依赖解码器把去噪后的 latent 映射成像素，这增加了复杂度和推理成本。"
+  },
+  {
+    "kind": "method",
+    "quote": "Unlike previous methods, where the denoising output leads to final pixels, DWD separates the two roles: the original denoising head continues to drive sampling, then the new DWD head predicts the pixels at the final step.",
+    "translation": "以往方法让去噪输出直接通向最终像素，DWD 则把两个角色分开：原去噪头继续驱动采样，新的 DWD 头在最后一步预测像素。"
+  },
+  {
+    "kind": "method",
+    "quote": "Yet the DiT's last-layer tokens already encode the pixels: a linear probe on them reconstructs images more accurately than one on the denoised latents.",
+    "translation": "但 DiT 最后一层的 token 已经编码了像素：在这些 token 上做线性探针，比在去噪后的 latent 上重建图像更准确。"
+  },
+  {
+    "kind": "method",
+    "quote": "The two heads get decoupled losses: the DWD head is trained with pixel losses (L1, LPIPS, and adversarial), while the denoising head is anchored to the frozen pretrained model (L2 loss), so the same seed still gives nearly the same content.",
+    "translation": "两个头使用解耦的损失：DWD 头用像素损失（L1、LPIPS 和对抗损失）训练，去噪头则用 L2 损失锚定到冻结的预训练模型，因此同一个 seed 仍会得到几乎相同的内容。"
+  },
+  {
+    "kind": "finding",
+    "quote": "On Wan video generation, it visibly reduces detail distortion and flickering, lowering warping error by 23%.",
+    "translation": "在 Wan 视频生成上，它明显减少了细节失真和闪烁，把 warping error 降低了 23%。"
+  },
+  {
+    "kind": "finding",
+    "quote": "Remarkably, the same separation also improves pixel diffusion models that do not even use a decoder: a final-step DWD head produces substantially better texture detail in text-to-image generation, and improves ImageNet FID from 1.55 to 1.43, a new state of the art among pixel flow models.",
+    "translation": "值得注意的是，同样的分离也改善了根本不用解码器的像素扩散模型：最后一步的 DWD 头在文生图里带来明显更好的纹理细节，并把 ImageNet FID 从 1.55 降到 1.43，刷新了 pixel flow 模型的最优成绩。"
+  },
+  {
+    "kind": "finding",
+    "quote": "A linear head on a finetuned DiT matches or beats the decoder on every model we tested: SiT on ImageNet, FLUX.2 klein (32-step and 4-step), and Wan2.1 14B, where it lowers warping error by 23%.",
+    "translation": "在微调后的 DiT 上，一个线性头在我们测试的每个模型上都匹配或超过了解码器：ImageNet 上的 SiT、FLUX.2 klein（32 步和 4 步）以及 Wan2.1 14B，其中 Wan2.1 的 warping error 降低了 23%。"
+  },
+  {
+    "kind": "finding",
+    "quote": "DWD keeps the latent trajectory nearly intact, so its samples stay close to the base model's for the same seed, at about a third of AsymFlow's training cost.",
+    "translation": "DWD 几乎完整保留了 latent 轨迹，因此相同 seed 下的样本仍接近基座模型，而训练成本约为 AsymFlow 的三分之一。"
+  }
+]

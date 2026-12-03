@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>阅读 · Paper Shelf</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="reader.css" />
+</head>
+<body class="reader-page">
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <header class="reader-top">
+    <div class="reader-top-inner">
+      <a class="reader-back" href="index.html">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>书架</span>
+      </a>
+      <span class="reader-divider" aria-hidden="true"></span>
+      <p class="reader-top-title" id="top-title">正在打开论文…</p>
+      <div class="reader-actions">
+        <a class="ghost-btn" id="download-pdf" href="#" download>
+          <span id="download-label">带批注 PDF</span>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="ghost-link" id="source-link" href="#" target="_blank" rel="noreferrer">原文 ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="reader-main">
+    <div class="reader-grid">
+      <section class="pdf-stage" id="pdf-stage" aria-label="论文 PDF"></section>
+
+      <aside class="notes-panel" id="notes-panel">
+        <div class="notes-head">
+          <div>
+            <p class="eyebrow">ANNOTATIONS</p>
+            <h2 class="notes-title">重点批注</h2>
+          </div>
+          <div class="notes-head-right">
+            <span class="notes-count" id="notes-count">—</span>
+            <button class="notes-close" id="notes-close" type="button" aria-label="关闭批注">×</button>
+          </div>
+        </div>
+        <p class="notes-hint">黄色高亮是原文，点开只显示这句的中文翻译。</p>
+
+        <div class="user-notes" id="user-notes" hidden>
+          <div class="user-notes-head">
+            <span>我的标注 <em id="user-count">00</em></span>
+            <div class="user-notes-actions">
+              <button id="export-notes" type="button">导出</button>
+              <button id="import-notes" type="button">导入</button>
+            </div>
+          </div>
+          <div id="user-notes-list"></div>
+        </div>
+        <input id="import-notes-file" type="file" accept="application/json" hidden />
+
+        <div class="notes-list" id="notes-list"></div>
+        <div class="notes-foot">
+          <span class="foot-dot"></span>
+          <span>批注只显示在本页；下载的是 arXiv 原文 PDF。我的标注保存在本机浏览器，可用上方导出/导入迁移。</span>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <button class="notes-fab" id="notes-toggle" type="button" aria-expanded="false" aria-controls="notes-panel">
+    批注 <span id="notes-fab-count">08</span>
+  </button>
+  <div class="notes-backdrop" id="notes-backdrop" hidden></div>
+
+  <dialog class="note-pop" id="note-pop" aria-label="中文批注">
+    <button class="note-pop-close" id="note-pop-close" type="button" aria-label="关闭批注">×</button>
+    <div class="note-pop-head">
+      <span class="note-pop-kind" id="note-pop-kind"></span>
+      <span class="note-pop-page" id="note-pop-page"></span>
+    </div>
+    <p class="note-pop-cn" id="note-pop-cn"></p>
+  </dialog>
+
+  <script src="reader.js" type="module"></script>
+</body>
+</html>

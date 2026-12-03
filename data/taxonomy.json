@@ -1,0 +1,142 @@
+{
+  "tags": [
+    "去除 VAE / VAE 联合训练",
+    "GRPO",
+    "MoE",
+    "Infra",
+    "Attention",
+    "多模态模型结构",
+    "多模态观点",
+    "VAE / Codec / Token",
+    "音乐生成模型结构",
+    "Condition Scaling"
+  ],
+  "papers": {
+    "2306.06546": {
+      "tag": "VAE / Codec / Token",
+      "goal": "把 44.1kHz 全带宽音频压成 8kbps 离散 token，并让重建音质全面超过 EnCodec。",
+      "method": "在 RVQ-GAN 上引入 factorized codes、L2 归一化码字、Snake 激活和多频带复数 STFT 判别器，并改进 quantizer dropout。",
+      "date": "2023-06-11"
+    },
+    "2409.19283": {
+      "tag": "VAE / Codec / Token",
+      "goal": "解释并缓解同一段音频因上下文不同被编码成不同 token 的「离散表示不一致」问题。",
+      "method": "用切片一致性约束随机片段与整段 latent 一致，再用相位扰动一致性约束编码稳定，两项 MSE 联合训练 RVQ-GAN。",
+      "date": "2024-09-28"
+    },
+    "2505.13211": {
+      "tag": "多模态模型结构",
+      "goal": "让视频扩散模型按时间因果逐块生成，从而支持流式生成长视频，并统一 T2V、I2V 与视频续写。",
+      "method": "把视频切成 24 帧块，按块做单调递增噪声的流匹配；块间用 block-causal 注意力，当前块去噪到一定程度再启动下一块。",
+      "date": "2025-05-19"
+    },
+    "2603.21986": {
+      "tag": "多模态模型结构",
+      "goal": "用更简单的单流架构联合生成同步的视频与音频，并降低训练和推理成本。",
+      "method": "文本、视频、音频进入同一条 token 序列，只用 self-attention 的 15B Transformer 去噪；配合 latent 超分与蒸馏。",
+      "date": "2026-03-23"
+    },
+    "2603.23500": {
+      "tag": "GRPO",
+      "goal": "把「提示词→思考→出图」作为一个整体，用统一 RL 同时提升推理文本与生成图像的质量。",
+      "method": "将整个生成过程建模为 MDP，用同一 GRPO 循环更新语言策略和流匹配策略；训练去掉 CFG，并用速度场 MSE 替代 latent KL。",
+      "date": "2026-03-24"
+    },
+    "2604.28190": {
+      "tag": null,
+      "goal": "证明 Fréchet Distance 可以当训练目标，并直接把生成分布往真实分布推。",
+      "method": "把 FD 估计的总体样本量与梯度 batch 解耦，在表征空间优化 FD，并用于一步生成与少步蒸馏。",
+      "date": "2026-04-30"
+    },
+    "2605.17085": {
+      "tag": "VAE / Codec / Token",
+      "goal": "让连续音频 VAE 能按指定码率训练，从而系统研究压缩率与重建、生成质量的关系。",
+      "method": "把 ELBO 的 KL 项解释成码率，用 (KL−KL_target)^2 直接回归目标 KL；把 DAC 的量化瓶颈换成 KL 瓶颈。",
+      "date": "2026-05-16"
+    },
+    "2606.19584": {
+      "tag": "多模态模型结构",
+      "goal": "让视觉编码器按语言指令动态调整特征，而不是把固定视觉特征硬塞给下游大模型。",
+      "method": "用冻结文本塔的指令嵌入调制 ViT，只训练视觉编码器做对比学习；推理时同一张图可生成面向任务的视觉 embedding。",
+      "date": "2026-06-17"
+    },
+    "2607.11699": {
+      "tag": "音乐生成模型结构",
+      "goal": "生成带完整人声、可控风格的高保真歌曲，并支持文本描述、歌词和参考旋律翻唱。",
+      "method": "25Hz 单码本语义 token + 3B LLM 先做 Melody-CoT 旋律规划，再由 DiT/flow matching 与 Spec-VAE 渲染 48kHz 立体声。",
+      "date": "2026-07-13"
+    },
+    "2607.11738": {
+      "tag": "VAE / Codec / Token",
+      "goal": "做一个低码率、快编码的连续音频 VAE，让大规模文生音频训练更便宜。",
+      "method": "12.5Hz 连续 latent + 非对称编解码器，在 5M 小时音频上训练；用多尺度 STFT 与对抗损失保真，并优化推理吞吐。",
+      "date": "2026-07-13"
+    },
+    "2607.29679": {
+      "tag": "Condition Scaling",
+      "goal": "找出文本条件中真正能预测生成质量的可测量变量，并用它指导提示词与训练。",
+      "method": "用 GPG 与 ED 量化字幕信息量，在固定设置下扫 15 种字幕配置拟合缩放规律；再用结构化 JSON 提示和 LLM prompter 落地。",
+      "date": "2026-07-31"
+    },
+    "2608.25924": {
+      "tag": "多模态观点",
+      "goal": "从视觉中心视角讨论通用智能是否可能，以及应该如何定义和评测视觉通用智能。",
+      "method": "汇集 21 位研究者的十个视角，围绕生成、创造力、空间、记忆、持续学习、具身、物理结构等提出研究议程与评测方向。",
+      "date": "2026-08-26"
+    },
+    "2608.29335": {
+      "tag": "去除 VAE / VAE 联合训练",
+      "goal": "让 VAE 与生成模型端到端联合训练不再发生 latent collapse，并兼顾生成与重建。",
+      "method": "把 KL 拆成 prior fitting 与 entropy，显式保留熵项防止塌缩；再用 generation-first / reconstruction-refinement 的非对称训练顺序。",
+      "date": "2026-08-29"
+    },
+    "2610.17080": {
+      "tag": "多模态模型结构",
+      "goal": "让统一多模态模型在长程交错生成中保持角色、场景与视觉记忆一致。",
+      "method": "用持久角色锚点、场景感知的历史图像检索和 self-rollout 后训练，管理长上下文中的视觉记忆，并用 LongMIG-Bench 评测。",
+      "date": "2026-10-12"
+    },
+    "2611.23226": {
+      "tag": "去除 VAE / VAE 联合训练",
+      "goal": "把自回归视频扩散的交互延迟压到实时，同时不牺牲生成质量。",
+      "method": "剖析推理瓶颈，替换昂贵的 VAE 解码器与 DiT KV 修复，改用轻量 decoder/refiner，并做系统级流水线优化。",
+      "date": "2026-11-17"
+    },
+    "dwd": {
+      "tag": "去除 VAE / VAE 联合训练",
+      "goal": "去掉视频生成中的 VAE 解码器，直接由 DiT 预测像素，同时保持原采样轨迹。",
+      "method": "在 DiT 末层 token 上并行接一个线性 DWD head 预测最终像素，原去噪 head 继续采样；训练时联合优化两个头。",
+      "date": "2026-11-17"
+    },
+    "magi-2-preview": {
+      "tag": "MoE",
+      "goal": "验证超细粒度 MoE、单流音视频架构和分层训练系统能否把视频模型扩到千亿参数级。",
+      "method": "每 token 投影成 12 个 head，各自由 router 从 256 个窄专家选 Top-6；Head Parallel 把固定形状交换放 IB、专家状态放 NVLink。",
+      "date": "2026-08-05"
+    },
+    "magi-attention": {
+      "tag": "Attention",
+      "goal": "为大规模分布式注意力提供灵活的 mask、负载均衡和高效集合通信，支撑长序列训练。",
+      "method": "FFA 系列 mask-flexible kernel + 最小堆 dispatch 分片 + GroupCast/GroupReduce 集合通信 + 多阶段 overlap，并加 B200/FA4 后端。",
+      "date": "2026-03-30"
+    },
+    "magi-compiler": {
+      "tag": "Infra",
+      "goal": "让编译器接管大模型训练、推理的计算调度和显存生命周期，同时提速并降峰值。",
+      "method": "推理做整图捕获，训练按 FSDP 单层权重驻留做整层编译；Compiler as Manager 统一调度，配合启发式重计算与 JIT offload。",
+      "date": "2026-03-30"
+    },
+    "magi-moe": {
+      "tag": "MoE",
+      "goal": "降低视频扩散 MoE 的跨设备通信开销，并给出大规模训练的稳定性配方。",
+      "method": "把主导通信项从约 N·k·H 降到约 N·H；配合 activation cutoff、精度感知训练、timestep sampling 与 Muon 优化器。",
+      "date": "2026-06-10"
+    },
+    "pi-h3": {
+      "tag": "去除 VAE / VAE 联合训练",
+      "goal": "把视频生成压到 2–4 步，并绕过 VAE 解码器直接输出像素。",
+      "method": "用 pi-Flow v2 做少步蒸馏，DWD 头直接预测像素，再用轻量 transformer refiner 替代卷积 refiner；在 B200 上做系统优化。",
+      "date": "2026-11-10"
+    }
+  }
+}

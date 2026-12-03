@@ -1,0 +1,208 @@
+[
+  {
+    "page": 1,
+    "quote": "Their representations are typically static, pre-computed without reference to the specific query they are meant to serve.",
+    "translation": "它们的表征通常是静态的，在预先计算时并不参考它之后要服务的具体查询。",
+    "kind": "motivation",
+    "rects": [
+      [
+        401.8,
+        452.24,
+        504.0,
+        462.31
+      ],
+      [
+        108.0,
+        463.1,
+        479.83,
+        473.24
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 3,
+    "quote": "Instead of a fixed embedding, Elive dynamically processes the image x based on the embedding of a textual instruction q.",
+    "translation": "Elive 不再输出固定 embedding，而是根据文本指令 q 的 embedding 动态处理图像 x。",
+    "kind": "method",
+    "rects": [
+      [
+        436.09,
+        678.72,
+        504.0,
+        688.61
+      ],
+      [
+        108.0,
+        689.39,
+        504.0,
+        700.2
+      ],
+      [
+        108.0,
+        700.35,
+        116.54,
+        710.55
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 4,
+    "quote": "We treat an LLM as an implicit knowledge source that can identify salient aspects of an image and generate relevant questions about them.",
+    "translation": "我们把 LLM 当作隐式知识源，由它识别图像中值得关注的方面，并围绕这些方面生成相关问题。",
+    "kind": "method",
+    "rects": [
+      [
+        165.33,
+        678.45,
+        504.0,
+        688.44
+      ],
+      [
+        108.0,
+        689.35,
+        325.71,
+        699.42
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 7,
+    "quote": "By incorporating instruction-guided modulation, our method achieves a 34-point zero-shot accuracy improvement over prior SOTA methods, highlighting the role of instructions in directing the vision encoder towards relevant signals and reducing hallucinations.",
+    "translation": "通过引入指令引导的调制，我们的方法比此前最佳方法在零样本准确率上高出 34 分，说明指令能把视觉编码器引向相关信号并减少幻觉。",
+    "kind": "finding",
+    "rects": [
+      [
+        179.03,
+        318.72,
+        504.0,
+        328.8
+      ],
+      [
+        108.0,
+        329.75,
+        504.0,
+        339.77
+      ],
+      [
+        108.0,
+        340.75,
+        431.99,
+        350.71
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 8,
+    "quote": "On the GQA benchmark, which requires additional reasoning, LIVE outperforms both LLMs and the strongest generic vision models by 7 points, while using 10 times fewer parameters.",
+    "translation": "在需要额外推理的 GQA 基准上，LIVE 比 LLM 方法和最强的通用视觉模型都高 7 分，而参数量少 10 倍。",
+    "kind": "finding",
+    "rects": [
+      [
+        300.2,
+        611.72,
+        504.0,
+        621.68
+      ],
+      [
+        108.0,
+        622.71,
+        504.0,
+        632.63
+      ],
+      [
+        108.0,
+        633.64,
+        239.73,
+        643.6
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 10,
+    "quote": "Our findings suggest that advancing vision models on targeted tasks relies not only on scaling, but also on making them instruction-aware.",
+    "translation": "我们的结果表明，要让视觉模型在特定任务上进步，不仅靠扩大规模，还要让它们能理解指令。",
+    "kind": "finding",
+    "rects": [
+      [
+        279.17,
+        646.02,
+        504.0,
+        656.08
+      ],
+      [
+        108.0,
+        657.05,
+        442.74,
+        667.02
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 10,
+    "quote": "Replacing LIVE’s specific queries with neutral prompts (e.g., “Caption the image”) collapses GQA accuracy from 67.4 to 13.1, showing that vision encoders require targeted, query-driven guidance.",
+    "translation": "把 LIVE 的具体问题换成中性提示（例如“描述这张图”）后，GQA 准确率从 67.4 暴跌到 13.1，说明视觉编码器需要有针对性的、由查询驱动的引导。",
+    "kind": "finding",
+    "rects": [
+      [
+        462.79,
+        493.1,
+        504.0,
+        503.16
+      ],
+      [
+        108.0,
+        503.89,
+        504.35,
+        514.12
+      ],
+      [
+        108.0,
+        515.08,
+        460.97,
+        525.06
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 10,
+    "quote": "As shown in Table 5, early injection (Layer 1) yields the highest performance on MMVP (69.5), where preserving fine-grained visual details is critical for detecting hallucinations.",
+    "translation": "如表 5 所示，在第 1 层早期注入语言 token 能在 MMVP 上取得最高成绩 69.5；检测幻觉恰恰需要保留细粒度的视觉细节。",
+    "kind": "finding",
+    "rects": [
+      [
+        334.59,
+        421.52,
+        504.17,
+        431.38
+      ],
+      [
+        107.25,
+        432.37,
+        504.0,
+        442.37
+      ],
+      [
+        108.0,
+        443.28,
+        253.44,
+        453.35
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  }
+]

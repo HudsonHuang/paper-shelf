@@ -1,0 +1,202 @@
+[
+  {
+    "page": 1,
+    "quote": "To that end, we introduce a high-fidelity universal neural audio compression algorithm that achieves 90x compression of 44.1 KHz audio into tokens at just 8kbps bandwidth.",
+    "translation": "为此，我们提出一种高保真通用神经音频压缩算法，能把 44.1kHz 音频压成 token，压缩约 90 倍，带宽仅 8kbps。",
+    "kind": "motivation",
+    "rects": [
+      [
+        305.74,
+        328.63,
+        468.48,
+        338.69
+      ],
+      [
+        143.87,
+        339.55,
+        468.13,
+        349.6
+      ],
+      [
+        143.52,
+        350.6,
+        348.01,
+        360.46
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 2,
+    "quote": "Specifically, such models exhibit audio artifacts such as tonal artifacts [29], pitch and periodicity artifacts [25] and imperfectly model high-frequencies leading to audio that are clearly distinguishable from originals.",
+    "translation": "具体来说，这类模型会出现音色伪影、音高与周期性伪影，并且高频建模不完善，导致生成的音频与原始音频一耳朵就能区分。",
+    "kind": "motivation",
+    "rects": [
+      [
+        185.81,
+        188.98,
+        504.0,
+        198.94
+      ],
+      [
+        108.0,
+        199.89,
+        504.35,
+        209.85
+      ],
+      [
+        108.0,
+        210.87,
+        227.82,
+        220.74
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 4,
+    "quote": "Factorization decouples code lookup and code embedding, by performing code lookup in a low-dimensional space (8d or 32d) whereas the code embedding resides in a high dimensional space (1024d).",
+    "translation": "因子分解把码表查找和码字嵌入解耦：在低维空间（8d 或 32d）里查找码字，而码字嵌入仍留在高维空间（1024d）。",
+    "kind": "method",
+    "rects": [
+      [
+        450.53,
+        390.64,
+        504.0,
+        400.7
+      ],
+      [
+        108.0,
+        401.67,
+        504.0,
+        411.57
+      ],
+      [
+        107.67,
+        412.45,
+        457.96,
+        422.52
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 5,
+    "quote": "To address these issues, we use a complex STFT discriminator [46] at multiple time-scales [8] and find that it works better in practice and leads to improved phase modeling.",
+    "translation": "为解决这些问题，我们在多个时间尺度上使用复数 STFT 判别器，发现它在实践中效果更好，也能改善相位建模。",
+    "kind": "method",
+    "rects": [
+      [
+        107.69,
+        277.88,
+        504.0,
+        287.91
+      ],
+      [
+        108.0,
+        288.76,
+        414.49,
+        298.82
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 8,
+    "quote": "We find that adversarial losses are critical to both the quality of the output audio, as well as the bitrate efficiency.",
+    "translation": "我们发现，对抗损失对输出音质和码率效率都至关重要。",
+    "kind": "finding",
+    "rects": [
+      [
+        107.53,
+        167.24,
+        504.0,
+        177.1
+      ],
+      [
+        108.0,
+        177.99,
+        149.56,
+        188.06
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 9,
+    "quote": "We find that our codec achieves much higher MUSHRA scores than EnCodec at all bitrates.",
+    "translation": "我们发现，在所有码率上，我们的编解码器 MUSHRA 分数都远高于 EnCodec。",
+    "kind": "finding",
+    "rects": [
+      [
+        217.82,
+        351.16,
+        504.0,
+        361.22
+      ],
+      [
+        108.0,
+        362.07,
+        205.26,
+        372.13
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 8,
+    "quote": "When training with only reconstruction loss, the bitrate efficiency drops from 99% to 62%, and the SI-SDR drops from 9.12 to 1.07.",
+    "translation": "只用重建损失训练时，码率效率从 99% 掉到 62%，SI-SDR 从 9.12 掉到 1.07。",
+    "kind": "finding",
+    "rects": [
+      [
+        153.84,
+        177.99,
+        504.0,
+        188.06
+      ],
+      [
+        108.0,
+        188.95,
+        294.71,
+        198.95
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 8,
+    "quote": "Finally, we show that we can increase the max bitrate of our model from 8kbps to 24kbps and achieve excellent audio quality, surpassing all other model configurations.",
+    "translation": "最后，我们展示可以把模型的最大码率从 8kbps 提高到 24kbps，取得极佳的音频质量，超过所有其他模型配置。",
+    "kind": "finding",
+    "rects": [
+      [
+        459.39,
+        478.11,
+        504.0,
+        488.12
+      ],
+      [
+        108.0,
+        489.07,
+        504.0,
+        499.01
+      ],
+      [
+        108.0,
+        500.04,
+        327.16,
+        509.9
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  }
+]

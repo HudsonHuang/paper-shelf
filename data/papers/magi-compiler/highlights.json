@@ -1,0 +1,42 @@
+[
+  {
+    "kind": "motivation",
+    "quote": "Large model developers often face a painful dilemma: optimize for speed, or save memory?",
+    "translation": "大模型开发者常常面临一个痛苦的取舍：优化速度，还是节省显存？"
+  },
+  {
+    "kind": "method",
+    "quote": "MagiCompiler shatters the boundaries of traditional local compilation by achieving Whole-Graph capture during inference and FSDP-Aware Whole-Layer compilation during training.",
+    "translation": "MagiCompiler 打破了传统局部编译的边界：推理时做整图捕获，训练时做 FSDP 感知的整层编译。"
+  },
+  {
+    "kind": "method",
+    "quote": "More importantly, we introduce the innovative concept of \"Compiler as Manager.\" Upgrading the compiler from a mere \"operator optimizer\" to a global manager, it fully takes over computation scheduling and memory lifecycles, providing a system-level solution to the compute and memory walls.",
+    "translation": "更重要的是，我们引入了「Compiler as Manager」这一新概念：把编译器从单纯的「算子优化器」升级为全局管理者，全面接管计算调度和显存生命周期，从系统层面解决算力墙和显存墙。"
+  },
+  {
+    "kind": "finding",
+    "quote": "This directly brings a 45% speedup in training.",
+    "translation": "这直接带来训练 45% 的加速。"
+  },
+  {
+    "kind": "finding",
+    "quote": "At the same time, thanks to the heuristic recompute strategy, the memory peak drops by 6.2%, and the model accuracy aligns perfectly with the Baseline.",
+    "translation": "同时，借助启发式重计算策略，显存峰值下降 6.2%，模型精度与 Baseline 完全对齐。"
+  },
+  {
+    "kind": "finding",
+    "quote": "Without manually tweaking any low-level logic, MagiCompiler automatically fixes severe CPU scheduling bottlenecks and operator fragmentation in the Baseline.",
+    "translation": "无需手动调整任何底层逻辑，MagiCompiler 就自动修复了 Baseline 中严重的 CPU 调度瓶颈和算子碎片化问题。"
+  },
+  {
+    "kind": "finding",
+    "quote": "When running mainstream open-source video generation models on a single NVIDIA H100, MagiCompiler achieves further breakthroughs compared to current SOTA solutions (like LightX2V), with an extra speedup of 9% to 26%.",
+    "translation": "在单张 NVIDIA H100 上运行主流开源视频生成模型时，MagiCompiler 相比当时的 SOTA 方案（如 LightX2V）进一步突破，额外加速 9% 到 26%。"
+  },
+  {
+    "kind": "method",
+    "quote": "It pulls weights at the absolute \"last millisecond\" before computation, ensuring the GPU never hoards unnecessary weights, thereby completely eliminating pipeline bubbles.",
+    "translation": "它在计算前的「最后一毫秒」才拉取权重，确保 GPU 不会囤积不必要的权重，从而彻底消除流水线气泡。"
+  }
+]

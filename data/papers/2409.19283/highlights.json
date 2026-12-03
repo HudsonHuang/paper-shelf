@@ -1,0 +1,214 @@
+[
+  {
+    "page": 2,
+    "quote": "Although audio with or without contextual audio is encoded into different discrete audio token sequences, both sequences can be used to reconstruct the original audio information, which leads to a many-to-one mapping problem that becomes more complex as the sequence length increases.",
+    "translation": "虽然带不带上下文音频都会被编码成不同的离散音频 token 序列，但两种序列都能重建原始音频信息，这就形成了一个多对一映射问题，而且序列越长越复杂。",
+    "kind": "motivation",
+    "rects": [
+      [
+        108.0,
+        503.13,
+        504.0,
+        513.09
+      ],
+      [
+        108.0,
+        514.09,
+        504.0,
+        524.05
+      ],
+      [
+        108.0,
+        525.05,
+        504.0,
+        535.01
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 2,
+    "quote": "Our quantitative analyses reveal that the existing audio tokenizers suffer from low consistency.",
+    "translation": "我们的定量分析显示，现有音频 tokenizer 的一致性很低。",
+    "kind": "finding",
+    "rects": [
+      [
+        178.76,
+        464.27,
+        504.0,
+        474.24
+      ],
+      [
+        108.0,
+        475.23,
+        156.18,
+        485.2
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 2,
+    "quote": "To achieve this objective, we introduce the slice-consistency method, wherein a segment of audio is randomly sliced, and the encoded representation from this segment is required to closely approximate the corresponding representation obtained from the entire audio.",
+    "translation": "为了实现这个目标，我们提出切片一致性方法：随机切出一段音频，要求这段音频的编码表示逼近从整段音频中得到的对应表示。",
+    "kind": "method",
+    "rects": [
+      [
+        219.43,
+        612.63,
+        504.0,
+        622.68
+      ],
+      [
+        108.0,
+        623.68,
+        504.0,
+        633.64
+      ],
+      [
+        108.0,
+        634.64,
+        492.63,
+        644.6
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 5,
+    "quote": "It is evident that the perturbation-consistency method differs from audio-based data augmentation methods.",
+    "translation": "显然，扰动一致性方法与基于音频的数据增强方法不同。",
+    "kind": "method",
+    "rects": [
+      [
+        108.0,
+        689.43,
+        504.0,
+        699.39
+      ],
+      [
+        108.0,
+        700.39,
+        144.25,
+        710.35
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 4,
+    "quote": "Furthermore, we find that with deeper layers of codebooks, neural audio codecs demonstrate lower consistency.",
+    "translation": "此外，我们发现码本层数越深，神经音频编解码器的一致性越低。",
+    "kind": "finding",
+    "rects": [
+      [
+        352.39,
+        455.73,
+        504.0,
+        465.69
+      ],
+      [
+        108.0,
+        466.69,
+        405.87,
+        476.65
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 9,
+    "quote": "Compared to the VALL-E model without the consistency constraint, our method can help VALL-E achieve significant improvement in intelligibility and similarity, with 3.72% WER reduction and 5.68% SIM improvement.",
+    "translation": "与没有一致性约束的 VALL-E 相比，我们的方法帮助 VALL-E 在可懂度和相似度上显著提升：WER 降低 3.72%，SIM 提升 5.68%。",
+    "kind": "finding",
+    "rects": [
+      [
+        222.84,
+        422.11,
+        504.0,
+        432.07
+      ],
+      [
+        108.0,
+        433.06,
+        504.0,
+        443.03
+      ],
+      [
+        108.0,
+        444.02,
+        321.02,
+        453.99
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 3,
+    "quote": "Experiments show that our method achieves an average consistency improvement of 21.47%, 29.17%, and 36.29% in the first layer, the first 3 layers, and the first 8 layers, respectively.",
+    "translation": "实验表明，我们的方法在第一层、前 3 层和前 8 层分别取得 21.47%、29.17% 和 36.29% 的平均一致性提升。",
+    "kind": "finding",
+    "rects": [
+      [
+        143.87,
+        399.59,
+        504.0,
+        409.55
+      ],
+      [
+        143.87,
+        410.54,
+        504.0,
+        420.51
+      ],
+      [
+        143.87,
+        421.5,
+        193.45,
+        431.47
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 8,
+    "quote": "The results presented in Table 1 demonstrate that the neural audio codec based on our method can reconstruct speech with superior consistency accuracy compared to baseline models, achieving 71.03% across all layers at the bandwidth setting of 4.0 kbps and 90.66% across the first 3 layers at the bandwidth setting of 8.0 kbps.",
+    "translation": "表 1 的结果表明，基于我们方法的神经音频编解码器在一致性准确率上优于基线模型：4.0kbps 下全层达到 71.03%，8.0kbps 下前 3 层达到 90.66%。",
+    "kind": "finding",
+    "rects": [
+      [
+        289.17,
+        398.52,
+        504.0,
+        408.48
+      ],
+      [
+        108.0,
+        409.48,
+        504.0,
+        419.44
+      ],
+      [
+        108.0,
+        420.44,
+        504.0,
+        430.4
+      ],
+      [
+        108.0,
+        431.4,
+        435.09,
+        441.36
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  }
+]

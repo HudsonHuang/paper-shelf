@@ -1,0 +1,42 @@
+[
+  {
+    "kind": "motivation",
+    "quote": "The demand for ultra-long context window (reaching 4M+ tokens) is reshaping the landscape of Large Language Models and Video Generation.",
+    "translation": "对超长上下文窗口（已达 4M+ token）的需求，正在重塑大语言模型与视频生成的格局。"
+  },
+  {
+    "kind": "motivation",
+    "quote": "However, as sequences grow, researchers face a \"double whammy\": the quadratic complexity of Attention compute and the massive communication overhead in distributed clusters.",
+    "translation": "然而随着序列变长，研究者面临「双重打击」：注意力计算的二次复杂度，以及分布式集群中巨大的通信开销。"
+  },
+  {
+    "kind": "method",
+    "quote": "It maintains Flash-Attention-level MFU while supporting arbitrary, complex masking patterns.",
+    "translation": "它在支持任意复杂掩码模式的同时，保持 FlashAttention 级别的 MFU。"
+  },
+  {
+    "kind": "method",
+    "quote": "Dispatch Solver: A high-precision scheduler using a Min-Heap greedy algorithm to shard heterogeneous masks across CP ranks, ensuring perfectly balanced workloads and eliminating idle \"bubbles.\"",
+    "translation": "Dispatch Solver：一个高精度调度器，用最小堆贪心算法把异构掩码切分到各个 CP rank 上，保证负载完全均衡、消除空闲气泡。"
+  },
+  {
+    "kind": "finding",
+    "quote": "While standard kernels drop significantly in throughput when facing irregular masks (Varlen Block Causal), FFA maintains near-constant performance, offering a \"mask-agnostic\" compute experience.",
+    "translation": "标准 kernel 面对不规则掩码（Varlen Block Causal）时吞吐会明显下降，而 FFA 能保持接近恒定的性能，带来一种「与掩码无关」的计算体验。"
+  },
+  {
+    "kind": "finding",
+    "quote": "With the Native Group Collective backend, the performance advantage widens as the CP size scales, effectively neutralizing the communication bottleneck.",
+    "translation": "使用原生 Group Collective 后端时，性能优势会随 CP 规模扩大而增大，从而有效抵消通信瓶颈。"
+  },
+  {
+    "kind": "finding",
+    "quote": "HSTU Function Representation: Supports arbitrary masks on B200 without major changes to the FA4 core logic, maintaining performance within 5% of standard masks.",
+    "translation": "HSTU 函数表示：在 B200 上支持任意掩码，且无需对 FA4 核心逻辑做大改，性能与标准掩码的差距保持在 5% 以内。"
+  },
+  {
+    "kind": "finding",
+    "quote": "Data is transferred across nodes only once via RDMA and then redistributed via high-bandwidth NVLink internally, reducing cross-node traffic by several folds.",
+    "translation": "数据只通过 RDMA 跨节点传输一次，随后在节点内通过高带宽 NVLink 重新分发，把跨节点流量降低数倍。"
+  }
+]

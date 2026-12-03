@@ -1,0 +1,42 @@
+[
+  {
+    "kind": "motivation",
+    "quote": "Under dense scaling, increasing model size means every token must pass through the full larger model.",
+    "translation": "在稠密扩展下，增大模型意味着每个 token 都必须穿过完整的大模型。"
+  },
+  {
+    "kind": "motivation",
+    "quote": "MoE[1,2] is a natural direction for model scaling: it can increase total model capacity without increasing active compute proportionally.",
+    "translation": "MoE 是模型扩展的一个自然方向：它可以在不按比例增加激活计算的情况下提升模型总容量。"
+  },
+  {
+    "kind": "method",
+    "quote": "Through carefully designed routing constraints and expert placement, we reduce the amount of cross-device communication induced by routing, improve load balance, and make the communication pattern more predictable.",
+    "translation": "通过精心设计的路由约束和专家放置，我们减少了路由引发的跨设备通信量，改善了负载均衡，并让通信模式更可预测。"
+  },
+  {
+    "kind": "method",
+    "quote": "The main idea is not to add stability fixes after the model becomes unstable, but to make stability a first-class constraint throughout architecture design, numerical design, training setup, and experiment monitoring.",
+    "translation": "核心思路不是在模型失稳之后才补稳定性补丁，而是把稳定性作为一等约束，贯穿架构设计、数值设计、训练配置和实验监控。"
+  },
+  {
+    "kind": "finding",
+    "quote": "With this recipe, our large-scale runs remain effectively zero-spike.",
+    "translation": "借助这套配方，我们的大规模训练基本保持零 loss spike。"
+  },
+  {
+    "kind": "finding",
+    "quote": "With enough capacity and stable optimization, the mode-covering stage becomes much more effective.",
+    "translation": "当容量足够且优化稳定时，覆盖模式（mode-covering）阶段会有效得多。"
+  },
+  {
+    "kind": "finding",
+    "quote": "Once communication becomes the bottleneck, adding more experts no longer automatically improves the scaling trade-off.",
+    "translation": "一旦通信成为瓶颈，增加专家数量就不再自动改善扩展权衡。"
+  },
+  {
+    "kind": "finding",
+    "quote": "In large video diffusion models, instability often appears before quality saturates.",
+    "translation": "在大型视频扩散模型中，不稳定性往往在质量饱和之前就出现了。"
+  }
+]

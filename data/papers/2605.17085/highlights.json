@@ -1,0 +1,226 @@
+[
+  {
+    "page": 1,
+    "quote": "The quality of the latent space can have an effect on the quality of any downstream generative model that uses that latent space.",
+    "translation": "latent 空间的质量会影响任何使用该空间的下游生成模型的质量。",
+    "kind": "motivation",
+    "rects": [
+      [
+        145.4,
+        584.25,
+        298.2,
+        593.21
+      ],
+      [
+        54.43,
+        594.66,
+        298.2,
+        603.62
+      ],
+      [
+        54.43,
+        605.07,
+        115.08,
+        614.03
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 1,
+    "quote": "However, over-regularized latents have poor reconstruction quality, unnecessarily putting a ceiling on the generative model.",
+    "translation": "然而，正则化过强的 latent 重建质量很差，等于给生成模型无谓地设了上限。",
+    "kind": "motivation",
+    "rects": [
+      [
+        176.55,
+        625.89,
+        298.2,
+        634.86
+      ],
+      [
+        54.43,
+        636.3,
+        298.2,
+        645.27
+      ],
+      [
+        54.43,
+        646.71,
+        132.1,
+        655.68
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 2,
+    "quote": "A key observation we make in this work is that the KL term in the ELBO also admits an interpretation in terms of coding cost or “rate” in the context of rate-distortion theory [15, 16, 17].",
+    "translation": "本文的一个关键观察是：ELBO 中的 KL 项也可以解释为编码代价，也就是率失真理论里的「率」。",
+    "kind": "method",
+    "rects": [
+      [
+        69.37,
+        321.96,
+        298.21,
+        330.93
+      ],
+      [
+        54.42,
+        332.37,
+        298.2,
+        341.34
+      ],
+      [
+        54.42,
+        342.78,
+        265.89,
+        351.75
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 2,
+    "quote": "Target-KL regularization allows us to rigorously study the trade-off between reconstruction quality and latent regularization by training Audio VAEs at different fixed bitrates.",
+    "translation": "Target-KL 正则让我们可以训练不同固定码率的音频 VAE，从而严格研究重建质量与 latent 正则之间的取舍。",
+    "kind": "method",
+    "rects": [
+      [
+        315.21,
+        599.81,
+        558.99,
+        608.78
+      ],
+      [
+        315.21,
+        610.23,
+        558.99,
+        619.19
+      ],
+      [
+        315.21,
+        620.64,
+        456.08,
+        629.6
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 3,
+    "quote": "We find that other VAEs - SpectroStream and Stable Audio VAE - do not perform as well as DAC-VAE at similar bitrates, and both are “off” the pareto curve.",
+    "translation": "我们发现其他 VAE——SpectroStream 和 Stable Audio VAE——在相近码率下不如 DAC-VAE，两者都偏离了帕累托曲线。",
+    "kind": "finding",
+    "rects": [
+      [
+        330.16,
+        494.31,
+        558.99,
+        503.27
+      ],
+      [
+        315.21,
+        504.72,
+        558.99,
+        513.68
+      ],
+      [
+        315.21,
+        515.13,
+        410.46,
+        524.1
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 4,
+    "quote": "Diffusion models trained on lower-bitrate VAEs generally achieved lower word error rates (WER) and higher speaker similarity (SSIM), whereas higher bitrates often led to increased pronunciation errors.",
+    "translation": "在低码率 VAE 上训练的扩散模型通常获得更低的词错误率和更高的说话人相似度，而更高码率往往导致更多发音错误。",
+    "kind": "finding",
+    "rects": [
+      [
+        54.43,
+        127.29,
+        298.2,
+        136.25
+      ],
+      [
+        54.43,
+        137.7,
+        298.2,
+        146.66
+      ],
+      [
+        54.43,
+        148.11,
+        298.2,
+        157.08
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 1,
+    "quote": "We evaluate the impact of target-kl regularization on text-to-sound generation and find that sweeping compression rates is helpful in identifying the optimal generation setting.",
+    "translation": "我们在文生音效任务上评估 target-KL 正则的影响，发现扫描压缩率有助于找到最优的生成配置。",
+    "kind": "finding",
+    "rects": [
+      [
+        240.76,
+        327.38,
+        298.2,
+        336.35
+      ],
+      [
+        54.43,
+        337.79,
+        298.2,
+        346.76
+      ],
+      [
+        54.43,
+        348.2,
+        298.2,
+        357.17
+      ],
+      [
+        54.43,
+        358.61,
+        150.31,
+        367.58
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 4,
+    "quote": "Interestingly, we also noted an exception: certain high-bitrate VAEs produced lower WER.",
+    "translation": "有趣的是，我们也发现一个例外：某些高码率 VAE 反而产生了更低的 WER。",
+    "kind": "finding",
+    "rects": [
+      [
+        54.43,
+        158.52,
+        298.2,
+        167.49
+      ],
+      [
+        54.43,
+        168.93,
+        134.19,
+        177.9
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "kind": "motivation",
+    "quote": "For a generative model, the central challenge is not merely to produce realistic images, but to learn the structures that evolve together across large-scale video data and turn them into generative, composable world knowledge.",
+    "translation": "对生成模型来说，核心挑战不只是生成逼真的图像，而是学习大规模视频数据中共同演化的结构，并把这些结构转化为可生成、可组合的世界知识。"
+  },
+  {
+    "kind": "motivation",
+    "quote": "Yet public evidence remains limited on whether scale can translate consistently into better complex motion, physical plausibility, long-term consistency, and audio-video synchronization.",
+    "translation": "但公开证据仍然有限：我们还不确定规模能否稳定地转化为更好的复杂运动、物理合理性、长时一致性和音视频同步。"
+  },
+  {
+    "kind": "method",
+    "quote": "Following this approach, Magi-2 scales to approximately 114B total parameters while keeping the number of activated parameters at approximately 6B per token.",
+    "translation": "沿着这条路线，Magi-2 把总参数扩到约 114B，同时把每个 token 的激活参数控制在约 6B。"
+  },
+  {
+    "kind": "method",
+    "quote": "InfiniBand therefore handles fixed-shape head-activation exchange, while NVLink handles high-bandwidth gathering and resharding of expert states.",
+    "translation": "于是 InfiniBand 负责固定形状的 head 激活交换，NVLink 负责专家状态的高带宽聚集与重分片。"
+  },
+  {
+    "kind": "finding",
+    "quote": "When training data is continually simplified to fit the current model, the data itself becomes the capability ceiling of a stronger model.",
+    "translation": "当训练数据不断被简化以适应当前模型时，数据本身就变成了更强模型的能力上限。"
+  },
+  {
+    "kind": "finding",
+    "quote": "With more multi-shot data, identities are more likely to remain consistent across different shots.",
+    "translation": "随着多镜头数据增多，人物身份在不同镜头间更容易保持一致。"
+  },
+  {
+    "kind": "finding",
+    "quote": "When subtitled data is retained, we also observe samples in which character dialogue or songs appear together with corresponding subtitle effects.",
+    "translation": "当保留带字幕的数据时，我们还观察到样本中的人物对白或歌曲会与相应的字幕特效一起出现。"
+  },
+  {
+    "kind": "finding",
+    "quote": "If data is continually trimmed to match the capability boundary of a small model, a larger model still sees a simplified world and has little new structure from which to learn.",
+    "translation": "如果数据不断被裁剪以匹配小模型的能力边界，更大的模型仍然只能看到一个被简化的世界，几乎没有新结构可学。"
+  }
+]

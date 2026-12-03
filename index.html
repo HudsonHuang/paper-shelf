@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Paper Shelf · 论文书架</title>
+  <meta name="description" content="一个本地论文书架：正文图片、白话摘要，以及带中文批注的高亮 PDF。" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-grain" aria-hidden="true"></div>
+
+  <header class="masthead wrap">
+    <a class="brand" href="./">
+      <span class="brand-dot"></span>
+      <span class="brand-word">Paper Shelf</span>
+    </a>
+    <p class="masthead-note">论文很多，先读重点。</p>
+    <div class="shelf-status">
+      <span class="status-dot"></span>
+      <span>本地书架</span>
+      <span class="status-sep"></span>
+      <span id="paper-count">— 篇</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">RECENTLY SHELVED</p>
+        <h1 class="section-title">最近入库</h1>
+      </div>
+      <div class="section-tools">
+        <p class="section-aside">图片来自论文正文，附录已排除。<br />黄色高亮只留动机、方法与关键发现。</p>
+        <div class="view-toggle" role="tablist" aria-label="切换视图">
+          <button class="view-btn is-active" type="button" data-view="cards" role="tab" aria-selected="true">卡片</button>
+          <button class="view-btn" type="button" data-view="table" role="tab" aria-selected="false">表格</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="library" class="library" aria-live="polite">
+      <div class="loading-card">
+        <span class="loading-dot"></span>
+        <span>正在整理书架…</span>
+      </div>
+    </div>
+
+    <section id="table-view" class="table-view" hidden aria-label="方法归类表">
+      <div class="table-mobile-bar">
+        <button class="table-mobile-back" id="table-back" type="button">← 卡片</button>
+        <span>按方法归类</span>
+        <button class="table-mobile-rotate" id="table-rotate" type="button">横屏</button>
+      </div>
+      <div class="table-head">
+        <div>
+          <p class="eyebrow">METHOD INDEX</p>
+          <h2 class="table-title">按方法归类</h2>
+          <p class="table-sub">每篇只保留一个主 tag；没有合适分类的留空。</p>
+        </div>
+        <span class="table-total" id="table-total">—</span>
+      </div>
+      <div class="tag-filter" id="tag-filter" aria-label="按 tag 筛选"></div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="方法归类表，可横向滚动">
+        <table class="paper-table">
+          <thead>
+            <tr>
+              <th class="col-time">时间</th>
+              <th class="col-tag">Tag</th>
+              <th class="col-name">名字</th>
+              <th class="col-link">Link</th>
+              <th class="col-goal">主要目标</th>
+              <th class="col-method">主要方法</th>
+            </tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot wrap">
+    <div class="foot-brand">
+      <span class="brand-dot"></span>
+      <span>Paper Shelf</span>
+    </div>
+    <p>本地优先。论文与批注都留在这台机器上。</p>
+    <p class="foot-meta">正文图片 · 白话摘要 · 中文批注 PDF</p>
+  </footer>
+
+  <div id="lightbox" class="lightbox" hidden>
+    <button class="lightbox-close" aria-label="关闭">×</button>
+    <figure class="lightbox-inner">
+      <img id="lightbox-img" alt="" />
+      <figcaption id="lightbox-cap"></figcaption>
+    </figure>
+  </div>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>

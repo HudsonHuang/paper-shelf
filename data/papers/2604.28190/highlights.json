@@ -1,0 +1,190 @@
+[
+  {
+    "page": 1,
+    "quote": "We show that Fréchet Distance (FD), long considered impractical as a training objective, can in fact be effectively optimized in the representation space.",
+    "translation": "我们证明，长期被认为不适合作为训练目标的 Fréchet 距离（FD），其实可以在表示空间中有效优化。",
+    "kind": "motivation",
+    "rects": [
+      [
+        143.4,
+        449.43,
+        468.13,
+        459.49
+      ],
+      [
+        143.87,
+        460.34,
+        447.58,
+        470.4
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 2,
+    "quote": "Our idea is simple (Fig. 2): decouple the population size used for FD estimation from the batch size used for gradient computation.",
+    "translation": "我们的想法很简单（图 2）：把估计 FD 所用的总体规模与计算梯度所用的批量大小解耦。",
+    "kind": "method",
+    "rects": [
+      [
+        397.73,
+        219.41,
+        505.39,
+        229.36
+      ],
+      [
+        108.0,
+        230.21,
+        505.74,
+        240.25
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 1,
+    "quote": "Second, the same FD-loss repurposes multi-step generators into strong one-step generators without teacher distillation, adversarial training or per-sample targets.",
+    "translation": "其次，同一个 FD-loss 能把多步生成器改造成强单步生成器，无需教师蒸馏、对抗训练或逐样本目标。",
+    "kind": "finding",
+    "rects": [
+      [
+        280.12,
+        525.77,
+        468.13,
+        535.81
+      ],
+      [
+        143.87,
+        536.6,
+        468.13,
+        546.74
+      ],
+      [
+        143.87,
+        547.61,
+        267.85,
+        557.67
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 7,
+    "quote": "These results already indicate that lower FID and better overall quality are not always the same objective.",
+    "translation": "这些结果已经表明，更低的 FID 与更好的整体质量并不总是同一个目标。",
+    "kind": "finding",
+    "rects": [
+      [
+        107.69,
+        454.4,
+        504.0,
+        464.64
+      ],
+      [
+        108.0,
+        465.5,
+        147.32,
+        475.55
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 10,
+    "quote": "Under these perspectives, our findings with FD-loss are, in hindsight, a natural outcome: once population size and gradient size are decoupled, a distributional distance can serve directly as a training loss.",
+    "translation": "从这个角度看，我们在 FD-loss 上的发现事后看来是自然结果：一旦把总体规模与梯度规模解耦，分布距离就能直接充当训练损失。",
+    "kind": "finding",
+    "rects": [
+      [
+        389.12,
+        580.36,
+        504.17,
+        590.23
+      ],
+      [
+        108.0,
+        591.09,
+        504.0,
+        601.14
+      ],
+      [
+        108.0,
+        602.11,
+        393.2,
+        612.07
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 9,
+    "quote": "Our FD-loss post-trained models push FID below all prior systems and drive FDr6 substantially lower.",
+    "translation": "我们的 FD-loss 后训练模型把 FID 压到此前所有系统之下，并把 FDr6 大幅拉低。",
+    "kind": "finding",
+    "rects": [
+      [
+        453.3,
+        242.16,
+        504.0,
+        252.36
+      ],
+      [
+        108.0,
+        251.37,
+        477.11,
+        263.28
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 7,
+    "quote": "This reveals that CNN-based representations tend to improve FID, while ViT-based ones improve the broader FDr6 more.",
+    "translation": "这说明基于 CNN 的表示往往改善 FID，而基于 ViT 的表示更多地改善更全面的 FDr6。",
+    "kind": "finding",
+    "rects": [
+      [
+        290.0,
+        427.29,
+        504.0,
+        437.35
+      ],
+      [
+        108.0,
+        436.35,
+        381.79,
+        448.23
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 6,
+    "quote": "Both studies confirm that FD-loss needs a population larger than the optimization batch, but not so large that staleness dominates.",
+    "translation": "两项研究都确认，FD-loss 需要比优化批量更大的总体，但不能大到让陈旧统计主导。",
+    "kind": "finding",
+    "rects": [
+      [
+        108.0,
+        646.29,
+        504.0,
+        656.47
+      ],
+      [
+        108.0,
+        657.41,
+        229.02,
+        667.37
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  }
+]

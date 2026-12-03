@@ -1,0 +1,202 @@
+[
+  {
+    "page": 1,
+    "quote": "FPS alone does not establish whether a model can respond to user inputs in real time.",
+    "translation": "单看 FPS 并不能说明模型能否实时响应用户输入。",
+    "kind": "motivation",
+    "rects": [
+      [
+        341.5,
+        597.79,
+        541.11,
+        607.75
+      ],
+      [
+        70.87,
+        609.74,
+        239.73,
+        619.7
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 5,
+    "quote": "We first target the VAE decoder since it accounts for more than half of the end-to-end inference latency and alone exceeds our real-time budget 3×.",
+    "translation": "我们首先针对 VAE 解码器，因为它占端到端推理延迟的一半以上，单这一项就超出实时预算 3 倍。",
+    "kind": "method",
+    "rects": [
+      [
+        70.36,
+        404.01,
+        541.08,
+        413.97
+      ],
+      [
+        70.87,
+        415.97,
+        240.8,
+        425.93
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 5,
+    "quote": "The total number of parameters is comparable (63.9M for ours vs. 73.3M), yet two orders of magnitude faster (1 ms vs. 147 ms).",
+    "translation": "两者的参数量相当（我们的 63.9M 对 73.3M），但速度快了两个数量级（1ms 对 147ms）。",
+    "kind": "method",
+    "rects": [
+      [
+        183.64,
+        607.25,
+        541.14,
+        617.21
+      ],
+      [
+        70.87,
+        619.21,
+        269.05,
+        629.17
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 6,
+    "quote": "We design a KV refinement network with a shared feature extractor and per-layer KV-repair heads.",
+    "translation": "我们设计了一个 KV 精修网络，由一个共享特征提取器和逐层 KV 修复头组成。",
+    "kind": "method",
+    "rects": [
+      [
+        527.28,
+        653.13,
+        541.11,
+        663.1
+      ],
+      [
+        70.87,
+        665.09,
+        486.37,
+        675.05
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 9,
+    "quote": "In contrast, FastFrames-S attains a latency of 36 ms (27.8 RPS) on a single B200 GPU and FastFrames-L attains 45 ms (22.2 RPS) on an 8-GPU node.",
+    "translation": "相比之下，FastFrames-S 在单张 B200 上达到 36ms（27.8 RPS）的延迟，FastFrames-L 在 8 卡节点上达到 45ms（22.2 RPS）。",
+    "kind": "finding",
+    "rects": [
+      [
+        418.37,
+        448.16,
+        541.16,
+        460.31
+      ],
+      [
+        70.87,
+        460.11,
+        542.31,
+        472.26
+      ],
+      [
+        70.87,
+        474.26,
+        154.89,
+        484.22
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 9,
+    "quote": "Between FastFrames-S and CF++, which use the same DiT weights, we attribute the higher visual quality to end-to-end adversarial training in pixel space, which boosts realism and sharpness.",
+    "translation": "FastFrames-S 与使用同一组 DiT 权重的 CF++ 相比画质更高，我们把这一点归因于像素空间的端到端对抗训练，它提升了真实感和锐度。",
+    "kind": "finding",
+    "rects": [
+      [
+        288.37,
+        394.36,
+        541.12,
+        406.51
+      ],
+      [
+        70.87,
+        408.5,
+        541.12,
+        418.47
+      ],
+      [
+        70.87,
+        420.46,
+        200.16,
+        430.42
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 12,
+    "quote": "Participants judged our model more responsive in 72% of trials, more controllable in 47%, and more suitable for interactive applications in 49%, while most rated the two as equally photorealistic (54%; Tab. 3).",
+    "translation": "参与者认为我们的模型在 72% 的试次中响应更快、47% 中更可控、49% 中更适合交互应用，而大多数人认为两者在照片真实感上相当（54%；表 3）。",
+    "kind": "finding",
+    "rects": [
+      [
+        183.8,
+        119.77,
+        541.12,
+        129.73
+      ],
+      [
+        70.52,
+        131.72,
+        541.14,
+        141.68
+      ],
+      [
+        69.7,
+        143.68,
+        132.3,
+        153.64
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 10,
+    "quote": "Beyond VBench, our KV refinement network yields steadier video than the DiT evaluation it replaces: with the DiT evaluation instead, optical-flow warping error increases by about 10% and FVD by about 29 (Tab. 2), consistently across seed sets.",
+    "translation": "除 VBench 之外，我们的 KV 精修网络比它所替代的 DiT 评估产生更稳定的视频：若改用 DiT 评估，光流 warp 误差增加约 10%，FVD 增加约 29（表 2），且在不同随机种子集上一致。",
+    "kind": "finding",
+    "rects": [
+      [
+        70.87,
+        337.23,
+        541.1,
+        347.2
+      ],
+      [
+        70.87,
+        349.19,
+        542.52,
+        359.15
+      ],
+      [
+        70.87,
+        361.14,
+        192.9,
+        371.11
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  }
+]

@@ -1,0 +1,226 @@
+[
+  {
+    "page": 2,
+    "quote": "The central technical challenge is the mismatch between semantic composition and acoustic rendering.",
+    "translation": "核心的技术难题，是语义层面的作曲与声学层面的渲染之间存在错配。",
+    "kind": "motivation",
+    "rects": [
+      [
+        70.56,
+        234.56,
+        526.15,
+        244.58
+      ]
+    ],
+    "page_width": 595.28,
+    "page_height": 841.89
+  },
+  {
+    "page": 1,
+    "quote": "Qwen-Music-Tokenizer compresses audio into a 25 Hz single-codebook stream of Music Semantic Tokens that preserve semantic and melodic information for LLM prediction.",
+    "translation": "Qwen-Music-Tokenizer 把音频压缩成 25 Hz 的单码本音乐语义 token 流，保留供 LLM 预测的语义与旋律信息。",
+    "kind": "method",
+    "rects": [
+      [
+        327.41,
+        233.79,
+        488.54,
+        243.86
+      ],
+      [
+        106.73,
+        244.75,
+        488.54,
+        254.81
+      ],
+      [
+        106.73,
+        255.71,
+        352.53,
+        265.77
+      ]
+    ],
+    "page_width": 595.28,
+    "page_height": 841.89
+  },
+  {
+    "page": 7,
+    "quote": "To address this, we introduce Melody-CoT, a melody-token-based chain-of-thought for explicit melody planning: before generating full-mixture Music Semantic Tokens, the model is trained to produce an intermediate sequence of melody tokens that describes a coarse-grained vocal melody contour.",
+    "translation": "为此我们提出 Melody-CoT——一种基于旋律 token 的思维链，用来显式规划旋律：在生成完整混音的语义 token 之前，模型先产生一段描述粗粒度人声旋律轮廓的中间旋律 token 序列。",
+    "kind": "method",
+    "rects": [
+      [
+        325.75,
+        369.74,
+        525.65,
+        379.9
+      ],
+      [
+        70.87,
+        380.79,
+        524.41,
+        390.86
+      ],
+      [
+        70.87,
+        391.75,
+        524.41,
+        401.81
+      ],
+      [
+        70.87,
+        402.71,
+        312.04,
+        412.77
+      ]
+    ],
+    "page_width": 595.28,
+    "page_height": 841.89
+  },
+  {
+    "page": 8,
+    "quote": "The first stage is a Diffusion Transformer (DiT) (Peebles & Xie, 2023; Liu et al., 2023; Lipman et al., 2023) that, conditioned on the discrete tokens together with the textual musical tags and lyrics, produces a continuous latent through conditional flow matching.",
+    "translation": "第一阶段是一个扩散 Transformer（DiT），它以离散 token 连同文本音乐标签和歌词为条件，通过条件流匹配生成连续的声学 latent。",
+    "kind": "method",
+    "rects": [
+      [
+        157.87,
+        633.31,
+        525.65,
+        643.54
+      ],
+      [
+        70.87,
+        644.48,
+        524.41,
+        654.49
+      ],
+      [
+        70.87,
+        655.42,
+        390.82,
+        665.45
+      ]
+    ],
+    "page_width": 595.28,
+    "page_height": 841.89
+  },
+  {
+    "page": 3,
+    "quote": "Objective evaluation in Section 4 further shows that Qwen-Music obtains the best result on 13 out of 16 text-to-music metrics across SongBench (Wu et al., 2026), SongEval (Yao et al., 2025), and AudioBox-Aesthetic (Tjandra et al., 2025), while cover song generation results demonstrate strong reference-melody preservation, stylistic adaptation, and vocal controllability.",
+    "translation": "第 4 节的客观评测进一步表明，在 SongBench、SongEval 和 AudioBox-Aesthetic 的 16 项文本到音乐指标中，Qwen-Music 有 13 项取得最佳结果；翻唱生成结果也展现出很强的参考旋律保持、风格适配和人声可控性。",
+    "kind": "finding",
+    "rects": [
+      [
+        341.85,
+        613.16,
+        524.61,
+        623.22
+      ],
+      [
+        70.87,
+        624.15,
+        524.41,
+        634.16
+      ],
+      [
+        70.54,
+        635.13,
+        524.61,
+        645.11
+      ],
+      [
+        70.87,
+        646.17,
+        524.41,
+        656.04
+      ],
+      [
+        70.87,
+        657.06,
+        134.13,
+        667.02
+      ]
+    ],
+    "page_width": 595.28,
+    "page_height": 841.89
+  },
+  {
+    "page": 14,
+    "quote": "It achieves a 59.1% win rate against MiniMax Music 2.5+, 66.7% against MiniMax Music 2.6, 58.3% against Mureka V8, and 55.4% against Suno V5.",
+    "translation": "它对 MiniMax Music 2.5+ 的胜率为 59.1%，对 MiniMax Music 2.6 为 66.7%，对 Mureka V8 为 58.3%，对 Suno V5 为 55.4%。",
+    "kind": "finding",
+    "rects": [
+      [
+        469.49,
+        674.7,
+        524.41,
+        684.75
+      ],
+      [
+        70.87,
+        685.66,
+        524.41,
+        695.71
+      ],
+      [
+        70.51,
+        696.61,
+        211.56,
+        706.67
+      ]
+    ],
+    "page_width": 595.28,
+    "page_height": 841.89
+  },
+  {
+    "page": 16,
+    "quote": "On the AI-generated reference set (Table 6), section-level Melody-CoT achieves the lowest Melody MAE, indicating stronger direct reference-melody cloning, while unique-section-level conditioning substantially improves tag following over the section-level mode.",
+    "translation": "在 AI 生成的参考歌曲集（表 6）上，段落级 Melody-CoT 取得最低的 Melody MAE，说明它能更直接地克隆参考旋律；而唯一段落级条件则在标签跟随上明显优于段落级模式。",
+    "kind": "finding",
+    "rects": [
+      [
+        70.87,
+        617.7,
+        524.8,
+        627.77
+      ],
+      [
+        70.87,
+        628.66,
+        524.41,
+        638.72
+      ],
+      [
+        70.87,
+        639.63,
+        363.46,
+        649.68
+      ]
+    ],
+    "page_width": 595.28,
+    "page_height": 841.89
+  },
+  {
+    "page": 18,
+    "quote": "Compared with Spec-VAE alone, the refiner improves all reported metrics, with the largest gain on Mel Distance (0.572 to 0.461).",
+    "translation": "与单独使用 Spec-VAE 相比，Band-Mode Refiner 改善了所有报告的指标，其中 Mel Distance 的提升最大（0.572 降至 0.461）。",
+    "kind": "finding",
+    "rects": [
+      [
+        405.03,
+        657.72,
+        524.41,
+        667.78
+      ],
+      [
+        70.87,
+        668.68,
+        526.16,
+        678.74
+      ]
+    ],
+    "page_width": 595.28,
+    "page_height": 841.89
+  }
+]

@@ -1,0 +1,208 @@
+[
+  {
+    "page": 2,
+    "quote": "For general audio generation, a good autoencoder must satisfy three requirements at once.",
+    "translation": "对于通用音频生成来说，一个好的自编码器必须同时满足三项要求。",
+    "kind": "motivation",
+    "rects": [
+      [
+        70.87,
+        73.44,
+        475.6,
+        83.67
+      ]
+    ],
+    "page_width": 595.28,
+    "page_height": 841.89
+  },
+  {
+    "page": 3,
+    "quote": "The encoder downsamples the waveform by 480× to 50 Hz, and the bottleneck compresses it by a further 4×, for a total 1920× reduction to a 12.5 Hz latent.",
+    "translation": "编码器把波形降采样 480 倍到 50 Hz，瓶颈再压缩 4 倍，总共压缩 1920 倍，得到 12.5 Hz 的 latent。",
+    "kind": "method",
+    "rects": [
+      [
+        406.8,
+        191.43,
+        524.41,
+        201.36
+      ],
+      [
+        70.87,
+        201.26,
+        524.29,
+        212.35
+      ],
+      [
+        70.87,
+        213.21,
+        197.28,
+        223.29
+      ]
+    ],
+    "page_width": 595.28,
+    "page_height": 841.89
+  },
+  {
+    "page": 5,
+    "quote": "The three steps compound to a 3.62× speedup (1957→541 ms) at almost unchanged reconstruction quality, making fast encoding a core practical advantage: it shortens offline latent extraction and enables larger text-to-audio batches at the same step time.",
+    "translation": "这三步叠加带来 3.62 倍加速（1957→541 ms），而重建质量几乎不变，使快速编码成为一项核心实用优势：它缩短离线 latent 提取，并让同样的步进时间能跑更大的文本到音频 batch。",
+    "kind": "method",
+    "rects": [
+      [
+        70.56,
+        249.92,
+        524.41,
+        261.01
+      ],
+      [
+        70.59,
+        262.01,
+        524.41,
+        271.93
+      ],
+      [
+        70.87,
+        272.88,
+        292.73,
+        282.92
+      ]
+    ],
+    "page_width": 595.28,
+    "page_height": 841.89
+  },
+  {
+    "page": 7,
+    "quote": "On LibriSpeech, Qwen-Audio-VAE is the best low-frame-rate model on every metric (Mel 0.513, MR-STFT 0.715, PESQ 3.975, STOI 0.980) while operating at only 12.5 Hz.",
+    "translation": "在 LibriSpeech 上，Qwen-Audio-VAE 在每一项指标上都是最佳的低帧率模型（Mel 0.513、MR-STFT 0.715、PESQ 3.975、STOI 0.980），而帧率只有 12.5 Hz。",
+    "kind": "finding",
+    "rects": [
+      [
+        70.87,
+        644.51,
+        524.72,
+        654.38
+      ],
+      [
+        70.87,
+        655.33,
+        353.39,
+        665.39
+      ]
+    ],
+    "page_width": 595.28,
+    "page_height": 841.89
+  },
+  {
+    "page": 9,
+    "quote": "At a fixed throughput of ∼1 step/s, removing the encoding bottleneck lets the accelerated model use a 4× larger batch (64 vs. 16) and process 4× more audio per step, which lifts AudioCaps CLAP from 0.29 to 0.33 under the same wall-clock budget (Table 9).",
+    "translation": "在约 1 步/秒的固定吞吐下，去掉编码瓶颈让加速后的模型能用 4 倍大的 batch（64 对 16）、每步处理 4 倍音频，从而在相同实际耗时内把 AudioCaps 的 CLAP 从 0.29 提到 0.33（表 9）。",
+    "kind": "finding",
+    "rects": [
+      [
+        481.4,
+        472.08,
+        524.41,
+        482.05
+      ],
+      [
+        70.87,
+        481.94,
+        524.61,
+        493.02
+      ],
+      [
+        70.87,
+        492.9,
+        524.41,
+        503.99
+      ],
+      [
+        70.87,
+        504.89,
+        267.7,
+        514.95
+      ]
+    ],
+    "page_width": 595.28,
+    "page_height": 841.89
+  },
+  {
+    "page": 8,
+    "quote": "On SongDescriber, Qwen-Audio-VAE surpasses Stable Audio Open on all four metrics, showing that its compact latent also captures musical harmonic and timbral structure; among high-frame-rate systems the music-oriented Hunyuan-Foley is strongest, as expected for a 50 Hz model tuned for music.",
+    "translation": "在 SongDescriber 上，Qwen-Audio-VAE 在全部四项指标上都超过 Stable Audio Open，说明它的紧凑 latent 同样能保留音乐的和声与音色结构；在高帧率系统中，面向音乐的 Hunyuan-Foley 最强，这对一个为音乐调校的 50 Hz 模型来说也在意料之中。",
+    "kind": "finding",
+    "rects": [
+      [
+        70.87,
+        417.67,
+        524.4,
+        427.6
+      ],
+      [
+        70.87,
+        428.68,
+        524.41,
+        438.54
+      ],
+      [
+        70.87,
+        439.57,
+        473.57,
+        449.53
+      ]
+    ],
+    "page_width": 595.28,
+    "page_height": 841.89
+  },
+  {
+    "page": 9,
+    "quote": "The more strongly regularized latent degrades generation on all three metrics.",
+    "translation": "更强正则化的 latent 会让三项生成指标全部变差。",
+    "kind": "finding",
+    "rects": [
+      [
+        386.37,
+        688.98,
+        524.41,
+        699.04
+      ],
+      [
+        70.87,
+        699.89,
+        269.27,
+        709.95
+      ]
+    ],
+    "page_width": 595.28,
+    "page_height": 841.89
+  },
+  {
+    "page": 9,
+    "quote": "Notably, Stable Audio Open is slower than our optimized encoder despite running at a higher 20 Hz frame rate, confirming that the two properties are independent advantages rather than a single speed-versus-rate trade-off.",
+    "translation": "值得注意的是，Stable Audio Open 虽然运行在更高的 20 Hz 帧率上，却比我们优化后的编码器更慢，这证明两项优势彼此独立，而不是速度与帧率之间的单一取舍。",
+    "kind": "finding",
+    "rects": [
+      [
+        385.17,
+        382.16,
+        524.41,
+        392.22
+      ],
+      [
+        70.87,
+        393.25,
+        524.41,
+        403.12
+      ],
+      [
+        70.57,
+        404.15,
+        454.32,
+        414.11
+      ]
+    ],
+    "page_width": 595.28,
+    "page_height": 841.89
+  }
+]

@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+
+<html lang="en-US">
+<head><base href="https://hanshengchen.com/blog/pi-h3/"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta charset="utf-8"/><title>pi-H3: Video Generation in 2–4 Steps Without a VAE Decoder</title>
+<meta content="pi-H3 is the fastest MiniMax H3 ever: 2- or 4-step video generation with no video VAE decoder, generating a 5-second 768p video in 3.8 s on a single B200, faster than it plays." name="description"/>
+<meta content="Hansheng Chen, Shengqu Cai, Jiaming Song, Gordon Wetzstein, Xinchen Yan, Leonidas Guibas" name="author"/>
+<link href="https://hanshengchen.com/blog/pi-h3/" rel="canonical"/>
+<meta content="index, follow" name="robots"/>
+<!-- Google Scholar (Highwire Press tags) -->
+<meta content="pi-H3: Video Generation in 2–4 Steps Without a VAE Decoder" name="citation_title"/>
+<meta content="Hansheng Chen" name="citation_author"/>
+<meta content="Stanford University" name="citation_author_institution"/>
+<meta content="Shengqu Cai" name="citation_author"/>
+<meta content="Stanford University" name="citation_author_institution"/>
+<meta content="Jiaming Song" name="citation_author"/>
+<meta content="Gordon Wetzstein" name="citation_author"/>
+<meta content="Stanford University" name="citation_author_institution"/>
+<meta content="Xinchen Yan" name="citation_author"/>
+<meta content="Leonidas Guibas" name="citation_author"/>
+<meta content="Stanford University" name="citation_author_institution"/>
+<meta content="2026/11/10" name="citation_publication_date"/>
+<meta content="https://hanshengchen.com/blog/pi-h3/" name="citation_fulltext_html_url"/>
+<!-- Social cards -->
+<meta content="article" property="og:type"/>
+<meta content="Hansheng Chen 陈涵晟" property="og:site_name"/>
+<meta content="pi-H3: Video Generation in 2–4 Steps Without a VAE Decoder" property="og:title"/>
+<meta content="pi-H3 is the fastest MiniMax H3 ever: 2- or 4-step video generation with no video VAE decoder, generating a 5-second 768p video in 3.8 s on a single B200, faster than it plays." property="og:description"/>
+<meta content="https://hanshengchen.com/blog/pi-h3/" property="og:url"/>
+<meta content="2026-11-10T00:00:00+00:00" property="article:published_time"/>
+<meta content="https://hanshengchen.com/blog/pi-h3/teaser.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="pi-H3: 2-step video with audio and no VAE decoder, over a scene of a fire-breathing dragon." property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="https://hanshengchen.com/blog/pi-h3/teaser.jpg" name="twitter:image"/>
+<meta content="pi-H3: 2-step video with audio and no VAE decoder, over a scene of a fire-breathing dragon." name="twitter:image:alt"/>
+<meta content="pi-H3: Video Generation in 2–4 Steps Without a VAE Decoder" name="twitter:title"/>
+<meta content="pi-H3 is the fastest MiniMax H3 ever: 2- or 4-step video generation with no video VAE decoder, generating a 5-second 768p video in 3.8 s on a single B200, faster than it plays." name="twitter:description"/>
+<meta content="@HanshengCh" name="twitter:creator"/>
+
+
+
+
+
+
+
+<link href="https://hanshengchen.com/assets/css/main.css?v=1796258948" rel="stylesheet"/>
+<link href="https://hanshengchen.com/assets/libs/academicons/css/academicons.min.css" rel="stylesheet"/>
+<link href="https://hanshengchen.com/assets/css/hanshengchen.css?v=1796258948" rel="stylesheet"/>
+<link href="https://hanshengchen.com/assets/libs/bootstrap/bootstrap.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://hanshengchen.com/assets/css/blog.css?v=1796258948" rel="stylesheet"/>
+<link href="https://hanshengchen.com/assets/apple-icon-152x152.png" rel="apple-touch-icon" sizes="152x152"/>
+<link href="https://hanshengchen.com/assets/favicon.ico" rel="shortcut icon"/>
+<link href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://hudsonhuang.github.io/paper-shelf/web-highlight.css" rel="stylesheet"/><script>window.__PS_PAPER__ = {"slug": "pi-h3", "url": "https://hanshengchen.com/blog/pi-h3/", "origin": "https://hudsonhuang.github.io/paper-shelf", "highlightsUrl": "https://hudsonhuang.github.io/paper-shelf/data/papers/pi-h3/highlights.json"};</script><script defer="" src="https://hudsonhuang.github.io/paper-shelf/web-highlight.js"></script></head>
+<body class="blog-page">
+<div id="blog-progress"></div>
+<div class="container" style="max-width:1600px;min-width:320px">
+<div class="col-lg-8 mx-auto p-3 py-md-5">
+<header class="d-flex flex-column flex-md-row align-items-center pb-3 mb-5 border-bottom">
+<div>
+<a class="d-flex mt-1 text-decoration-none" href="https://hanshengchen.com/" style="color: #363636;">
+<span class="fs-4 fw-bold">Hansheng Chen 陈涵晟</span>
+</a>
+<!-- <a href="/" class="d-flex align-items-center text-decoration-none" style="color: #363636;">
+      <span></span>
+    </a> -->
+</div>
+<nav class="d-inline-flex mt-0 pt-2 mt-md-0 ms-md-auto">
+<a class="me-2 ms-2 text-decoration-none" href="https://hanshengchen.com/research" style="color: #363636;">Publications</a>
+<a class="me-2 ms-2 text-decoration-none" href="https://hanshengchen.com/blog/" style="color: #363636;">Blog</a>
+<a class="me-2 ms-2 text-decoration-none" href="https://hanshengchen.com/engineering_art" style="color: #363636;">Engineering &amp; Art</a>
+<a class="me-2 ms-2 text-decoration-none" href="https://hanshengchen.com/assets/cv.pdf" rel="noopener" style="color: #363636;" target="_blank">CV</a>
+</nav>
+</header>
+<div class="blog-main">
+<aside aria-label="On this page" class="blog-toc">
+<div class="blog-toc-label">On this page</div>
+<ol id="blog-toc-list"></ol>
+</aside>
+<article class="blog-article">
+<header class="blog-head">
+<p class="blog-eyebrow">
+<a href="https://hanshengchen.com/blog/">Blog</a><span class="sep">/</span><span>Announcement</span>
+</p>
+<h1 class="blog-title">pi-H3: Video Generation in 2–4 Steps Without a VAE Decoder</h1>
+<div class="blog-byline">
+<div class="byline-col byline-people">
+<div class="byline-label">Authors</div>
+<div class="byline-authors">
+<span class="byline-name"><a href="https://hanshengchen.com" rel="noopener" target="_blank">Hansheng Chen</a><sup>1*</sup></span><span class="byline-sep">,</span>
+<span class="byline-name"><a href="https://primecai.github.io/" rel="noopener" target="_blank">Shengqu Cai</a><sup>1</sup></span><span class="byline-sep">,</span>
+<span class="byline-name"><a href="https://tsong.me/" rel="noopener" target="_blank">Jiaming Song</a><sup>†</sup></span><span class="byline-sep">,</span>
+<span class="byline-name"><a href="https://web.stanford.edu/~gordonwz/" rel="noopener" target="_blank">Gordon Wetzstein</a><sup>1</sup></span><span class="byline-sep">,</span>
+<span class="byline-name"><a href="https://sites.google.com/site/skywalkeryxc" rel="noopener" target="_blank">Xinchen Yan</a><sup>†</sup></span><span class="byline-sep">,</span>
+<span class="byline-name"><a href="https://geometry.stanford.edu/?member=guibas" rel="noopener" target="_blank">Leonidas Guibas</a><sup>1</sup></span>
+</div>
+<div class="byline-affs">
+<span><sup>1</sup>Stanford University</span>
+</div>
+<div class="byline-note">
+<span><sup>*</sup>Part of work done during an internship at Luma AI</span>
+<span><sup>†</sup>Work done while at Luma AI</span>
+</div>
+</div>
+<div class="byline-col">
+<div class="byline-label">Published</div>
+<time datetime="2026-11-10T00:00:00+00:00">November 10, 2026</time>
+</div>
+<div class="byline-col">
+<div class="byline-label">Cite</div>
+<a href="#citation">BibTeX</a>
+</div>
+</div>
+<div class="blog-actions">
+<a class="blog-btn primary" href="https://huggingface.co/spaces/Lakonik/pi-H3" rel="noopener" target="_blank"><i class="fa-solid fa-play"></i><span>Try the demo</span>
+</a>
+<a class="blog-btn" href="https://huggingface.co/Lakonik/pi-H3" rel="noopener" target="_blank"><span aria-hidden="true" class="blog-btn-emoji">🤗</span><span>Models</span>
+</a>
+<a class="blog-btn" href="https://github.com/Lakonik/LakonLab/blob/main/docs/piH3.md" rel="noopener" target="_blank"><i class="fa-brands fa-github"></i><span>Code</span>
+</a>
+<a class="blog-btn" href="https://github.com/Lakonik/ComfyUI-piFlow/blob/main/docs/piH3.md" rel="noopener" target="_blank"><i class="fa-brands fa-github"></i><span>ComfyUI</span>
+</a>
+<a class="blog-btn" href="https://hanshengchen.com/dwd" rel="noopener" target="_blank"><i class="fa-regular fa-file-lines"></i><span>DWD</span>
+</a>
+</div>
+</header><figure class="blog-hero-media">
+<video autoplay="" controls="" muted="" playsinline="" poster="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/ab4922c40935a22a.jpg" preload="metadata" src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/933767b92158411e.mp4"></video>
+</figure>
+<div class="blog-body">
+<p>We announce <strong>pi-H3</strong>, the fastest version of MiniMax H3 <span class="cite">[<a href="#ref-minimaxh3" title="MiniMax. MiniMax H3: An Open Model Breaking the Boundaries Between Tasks and Modalities. MiniMax Research Blog, 2026.">1</a>]</span> yet. pi-H3 generates video in just <strong>2 or 4 sampling steps</strong> and <strong>directly predicts pixels</strong> at the final step, skipping the video VAE decoder.
+On a single B200 it produces 5-second HD videos in 3.8 seconds (sub real-time) and 15-second videos in 18.6 seconds, more than twice as fast as Sol-H3 <span class="cite">[<a href="#ref-solh3" title="Sol-H3: Recursive Self-Improvement for MiniMax-H3 Inference Acceleration on Sol-Engine across Cloud and Edge">4</a>]</span>.</p>
+<p>pi-H3 is an open-source research project. The Hugging Face <a href="https://huggingface.co/spaces/Lakonik/pi-H3">demo</a>, the <a href="https://huggingface.co/Lakonik/pi-H3">model weights</a> and the inference code in <a href="https://github.com/Lakonik/LakonLab">LakonLab</a> <span class="cite">[<a href="#ref-lakonlab" title="Hansheng Chen. LakonLab. GitHub repository, 2026.">2</a>]</span> are available now, with ComfyUI support through the <a href="https://github.com/Lakonik/ComfyUI-piFlow">ComfyUI-piFlow</a> <span class="cite">[<a href="#ref-comfyui-piflow" title="Hansheng Chen. ComfyUI-piFlow. GitHub repository, 2026.">3</a>]</span> extension. The training code will follow in LakonLab.</p>
+<h2 id="releases">Releases</h2>
+<ol class="timeline">
+<li class="done"><span>Nov 10</span><a href="https://huggingface.co/spaces/Lakonik/pi-H3">Demo</a> on Hugging Face (pi-H3 0.9)</li>
+<li class="done"><span>Nov 21</span>Model weights, inference code and ComfyUI support (pi-H3 1.0)</li>
+<li><span>Coming soon</span>Training code, once we finish cleaning up the codebase</li>
+</ol>
+<ul>
+<li>
+<p><strong>pi-H3 1.5</strong> (Dec 2) improves image-to-video consistency and slightly reduces flickering over pi-H3 1.0.</p>
+<p>pi-H3 1.5 updates both pi-Flow v2 and DWD training. With the retuned pi-Flow v2, image-to-video results drift much less from the input image over the course of the video. For DWD, pi-H3 1.0 learned only from the native VAE decoder, which carried over its flicker; pi-H3 1.5 mitigates this by adding the experimental self-distillation from the DWD paper. Overall quality is higher, but pi-H3 1.5 is more sensitive to the prompt. Detailed prompts in the <a href="https://huggingface.co/MiniMaxAI/MiniMax-H3#prompting-guidance">official MiniMax H3 format</a> give the best results, while short or loosely formatted prompts can turn out worse than with pi-H3 1.0.</p>
+</li>
+<li>
+<p><strong>pi-H3 1.0</strong> (Nov 21) has better fine-detail motion and improved 2-step coherence than pi-H3 0.9.</p>
+<p>Each MiniMax H3 token covers 4×32×32×3 = 12288 pixel values, more than twice the DiT’s hidden size of 5376, so a linear DWD head produces blurry frames. To fix this, pi-H3 adds a small refiner on the denoiser features, still far lighter than a VAE decoder. pi-H3 0.9 used the convolutional refiner from the DWD paper, which sharpens the frames but uses a lot of VRAM and causes aliasing. pi-H3 1.0 replaces it with a transformer refiner with windowed attention, which uses 8 of the 24 blocks of the Sol-H3-VAE <span class="cite">[<a href="#ref-solh3" title="Sol-H3: Recursive Self-Improvement for MiniMax-H3 Inference Acceleration on Sol-Engine across Cloud and Edge">4</a>]</span> decoder and is tuned end to end. The new refiner is also slightly faster than the convolutional one.</p>
+</li>
+<li>
+<p><strong>pi-H3 0.9</strong> (Nov 10) is the initial demo, used for all videos and benchmarks in this post.</p>
+</li>
+</ul>
+<h2 id="end-to-end-generation-speed">End-to-end generation speed</h2>
+<p>Measured end to end on a single NVIDIA B200, pi-H3 generates a 5-second 768p video with stereo audio in 3.8 s with 2 steps, and a 10-second video in 9.2 s, both faster than the video plays. The chart below compares complete requests, from text encoding to decoded video and audio, against Sol-H3 <span class="cite">[<a href="#ref-solh3" title="Sol-H3: Recursive Self-Improvement for MiniMax-H3 Inference Acceleration on Sol-Engine across Cloud and Edge">4</a>]</span>. Across 5–15 s videos, pi-H3 is 2.4–2.7× faster with 2 steps and 1.2–1.4× faster with 4 steps. The speedup comes from fewer denoising steps, decoder removal, and FP8 quantization.</p>
+<table class="side-by-side">
+<thead>
+<tr>
+<th> </th>
+<th>Sol-H3 (official, from its paper)</th>
+<th><span class="ours-name">pi-H3</span> (ours)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPU</td>
+<td>1 NVIDIA GB200 GPU</td>
+<td>1 NVIDIA B200 GPU</td>
+</tr>
+<tr>
+<td>Sampling steps</td>
+<td>4</td>
+<td>2 or 4</td>
+</tr>
+<tr>
+<td>Attention</td>
+<td>Sol-Attn <span class="cite">[<a href="#ref-solattn" title="Sol-Attn: Accelerating Video Generation Inference via On-the-Fly Attention Sparsification">5</a>]</span> on cuDNN BSA</td>
+<td>Sol-Attn <span class="cite">[<a href="#ref-solattn" title="Sol-Attn: Accelerating Video Generation Inference via On-the-Fly Attention Sparsification">5</a>]</span> on cuDNN BSA</td>
+</tr>
+<tr>
+<td>Linear layers</td>
+<td>MXFP8 W8A8 in DiT blocks 2–⁠46; boundary blocks, AdaLN, refiners and text encoder in BF16</td>
+<td>FP8 W8A8 in all DiT blocks and the text encoder; AdaLN and output layers in BF16</td>
+</tr>
+<tr>
+<td>Video output</td>
+<td>Sol-H3-VAE <span class="cite">[<a href="#ref-solh3" title="Sol-H3: Recursive Self-Improvement for MiniMax-H3 Inference Acceleration on Sol-Engine across Cloud and Edge">4</a>]</span> decoder</td>
+<td>pixels from the last denoising step (DWD), no VAE decoder</td>
+</tr>
+</tbody>
+</table>
+<figure class="sbar numbered">
+<div class="sbar-head">
+<div class="sbar-legend">
+<span><i style="background:#2a78d6"></i>pi-H3</span>
+<span><i style="background:#9aa3b2"></i>Sol-H3</span>
+</div>
+<div aria-label="Workload" class="sbar-switch" role="group">
+<button aria-pressed="true" class="active" data-key="f124" type="button">5 s</button>
+<button aria-pressed="false" data-key="f243" type="button">10 s</button>
+<button aria-pressed="false" data-key="f362" type="button">15 s</button>
+</div>
+</div>
+<div class="sbar-panel" data-key="f124">
+<div class="sbar-rows">
+<div class="sbar-row ours">
+<div class="sbar-label"><b>pi-H3</b> <span>2-step</span></div>
+<div class="sbar-track"><span class="sbar-marker" style="left:calc((100% - 3.6rem) * 54.533 / 100)"></span>
+<div class="sbar-bar" style="width:40.244%"><span aria-label="pi-H3: 3.8 s" class="sbar-seg" data-tip="pi-H3: 3.8 s" style="flex-grow:3813.1;background:#2a78d6" tabindex="0"></span>
+</div>
+<span class="sbar-total">3.81 s</span>
+</div>
+</div>
+<div class="sbar-row ours">
+<div class="sbar-label"><b>pi-H3</b> <span>4-step</span></div>
+<div class="sbar-track"><span class="sbar-marker" style="left:calc((100% - 3.6rem) * 54.533 / 100)"></span>
+<div class="sbar-bar" style="width:77.084%"><span aria-label="pi-H3: 7.3 s" class="sbar-seg" data-tip="pi-H3: 7.3 s" style="flex-grow:7303.7;background:#2a78d6" tabindex="0"></span>
+</div>
+<span class="sbar-total">7.3 s</span>
+</div>
+</div>
+<div class="sbar-row">
+<div class="sbar-label"><b>Sol-H3</b> <span>4-step</span></div>
+<div class="sbar-track"><span class="sbar-marker" style="left:calc((100% - 3.6rem) * 54.533 / 100)"></span>
+<div class="sbar-bar" style="width:100.0%"><span aria-label="Sol-H3: 9.5 s" class="sbar-seg" data-tip="Sol-H3: 9.5 s" style="flex-grow:9475.0;background:#9aa3b2" tabindex="0"></span>
+</div>
+<span class="sbar-total">9.48 s</span>
+</div>
+</div>
+<div></div>
+<div class="sbar-axis"><div>
+<span style="left:0.0%">0 s</span>
+<span style="left:21.108%">2 s</span>
+<span style="left:42.216%">4 s</span>
+<span style="left:63.325%">6 s</span>
+<span style="left:84.433%">8 s</span><b class="sbar-marker-label" style="left:54.533%">5.2 s of video</b>
+</div></div>
+</div>
+<details class="sbar-table">
+<summary>Show numbers</summary>
+<table>
+<thead><tr><th>Method</th><th>pi-H3</th><th>Sol-H3</th><th>Total</th></tr></thead>
+<tbody>
+<tr><td>pi-H3 2-step</td><td>3.813 s</td><td>–</td>
+<td><b>3.81 s</b></td></tr>
+<tr><td>pi-H3 4-step</td><td>7.304 s</td><td>–</td>
+<td><b>7.3 s</b></td></tr>
+<tr><td>Sol-H3 4-step</td><td>–</td><td>9.475 s</td>
+<td><b>9.48 s</b></td></tr>
+</tbody>
+</table>
+</details>
+</div>
+<div class="sbar-panel" data-key="f243" hidden="">
+<div class="sbar-rows">
+<div class="sbar-row ours">
+<div class="sbar-label"><b>pi-H3</b> <span>2-step</span></div>
+<div class="sbar-track"><span class="sbar-marker" style="left:calc((100% - 3.6rem) * 41.651 / 100)"></span>
+<div class="sbar-bar" style="width:37.686%"><span aria-label="pi-H3: 9.2 s" class="sbar-seg" data-tip="pi-H3: 9.2 s" style="flex-grow:9161.2;background:#2a78d6" tabindex="0"></span>
+</div>
+<span class="sbar-total">9.16 s</span>
+</div>
+</div>
+<div class="sbar-row ours">
+<div class="sbar-label"><b>pi-H3</b> <span>4-step</span></div>
+<div class="sbar-track"><span class="sbar-marker" style="left:calc((100% - 3.6rem) * 41.651 / 100)"></span>
+<div class="sbar-bar" style="width:72.246%"><span aria-label="pi-H3: 17.6 s" class="sbar-seg" data-tip="pi-H3: 17.6 s" style="flex-grow:17562.2;background:#2a78d6" tabindex="0"></span>
+</div>
+<span class="sbar-total">17.56 s</span>
+</div>
+</div>
+<div class="sbar-row">
+<div class="sbar-label"><b>Sol-H3</b> <span>4-step</span></div>
+<div class="sbar-track"><span class="sbar-marker" style="left:calc((100% - 3.6rem) * 41.651 / 100)"></span>
+<div class="sbar-bar" style="width:100.0%"><span aria-label="Sol-H3: 24.3 s" class="sbar-seg" data-tip="Sol-H3: 24.3 s" style="flex-grow:24309.0;background:#9aa3b2" tabindex="0"></span>
+</div>
+<span class="sbar-total">24.31 s</span>
+</div>
+</div>
+<div></div>
+<div class="sbar-axis"><div>
+<span style="left:0.0%">0 s</span>
+<span style="left:20.569%">5 s</span>
+<span style="left:41.137%">10 s</span>
+<span style="left:61.706%">15 s</span>
+<span style="left:82.274%">20 s</span><b class="sbar-marker-label" style="left:41.651%">10.1 s of video</b>
+</div></div>
+</div>
+<details class="sbar-table">
+<summary>Show numbers</summary>
+<table>
+<thead><tr><th>Method</th><th>pi-H3</th><th>Sol-H3</th><th>Total</th></tr></thead>
+<tbody>
+<tr><td>pi-H3 2-step</td><td>9.161 s</td><td>–</td>
+<td><b>9.16 s</b></td></tr>
+<tr><td>pi-H3 4-step</td><td>17.562 s</td><td>–</td>
+<td><b>17.56 s</b></td></tr>
+<tr><td>Sol-H3 4-step</td><td>–</td><td>24.309 s</td>
+<td><b>24.31 s</b></td></tr>
+</tbody>
+</table>
+</details>
+</div>
+<div class="sbar-panel" data-key="f362" hidden="">
+<div class="sbar-rows">
+<div class="sbar-row ours">
+<div class="sbar-label"><b>pi-H3</b> <span>2-step</span></div>
+<div class="sbar-track"><span class="sbar-marker" style="left:calc((100% - 3.6rem) * 33.549 / 100)"></span>
+<div class="sbar-bar" style="width:41.33%"><span aria-label="pi-H3: 18.6 s" class="sbar-seg" data-tip="pi-H3: 18.6 s" style="flex-grow:18581.1;background:#2a78d6" tabindex="0"></span>
+</div>
+<span class="sbar-total">18.58 s</span>
+</div>
+</div>
+<div class="sbar-row ours">
+<div class="sbar-label"><b>pi-H3</b> <span>4-step</span></div>
+<div class="sbar-track"><span class="sbar-marker" style="left:calc((100% - 3.6rem) * 33.549 / 100)"></span>
+<div class="sbar-bar" style="width:80.979%"><span aria-label="pi-H3: 36.4 s" class="sbar-seg" data-tip="pi-H3: 36.4 s" style="flex-grow:36406.5;background:#2a78d6" tabindex="0"></span>
+</div>
+<span class="sbar-total">36.41 s</span>
+</div>
+</div>
+<div class="sbar-row">
+<div class="sbar-label"><b>Sol-H3</b> <span>4-step</span></div>
+<div class="sbar-track"><span class="sbar-marker" style="left:calc((100% - 3.6rem) * 33.549 / 100)"></span>
+<div class="sbar-bar" style="width:100.0%"><span aria-label="Sol-H3: 45.0 s" class="sbar-seg" data-tip="Sol-H3: 45.0 s" style="flex-grow:44958.0;background:#9aa3b2" tabindex="0"></span>
+</div>
+<span class="sbar-total">44.96 s</span>
+</div>
+</div>
+<div></div>
+<div class="sbar-axis"><div>
+<span style="left:0.0%">0 s</span>
+<span style="left:22.243%">10 s</span>
+<span style="left:44.486%">20 s</span>
+<span style="left:66.729%">30 s</span>
+<span style="left:88.972%">40 s</span><b class="sbar-marker-label" style="left:33.549%">15.1 s of video</b>
+</div></div>
+</div>
+<details class="sbar-table">
+<summary>Show numbers</summary>
+<table>
+<thead><tr><th>Method</th><th>pi-H3</th><th>Sol-H3</th><th>Total</th></tr></thead>
+<tbody>
+<tr><td>pi-H3 2-step</td><td>18.581 s</td><td>–</td>
+<td><b>18.58 s</b></td></tr>
+<tr><td>pi-H3 4-step</td><td>36.407 s</td><td>–</td>
+<td><b>36.41 s</b></td></tr>
+<tr><td>Sol-H3 4-step</td><td>–</td><td>44.958 s</td>
+<td><b>44.96 s</b></td></tr>
+</tbody>
+</table>
+</details>
+</div>
+<figcaption>End-to-end latency for one 1344×768, 24 fps video with stereo audio (switch the length above the chart). pi-H3 measures the median of seven requests, covering text encoding, all denoising steps, DWD pixel output, RGB conversion, and audio decoding. Model loading, compilation, warm-up and MP4 encoding are excluded. Sol-H3 uses official results from its paper (Table 1), covering the same end-to-end process. The dashed line marks the length of the video itself.</figcaption>
+</figure>
+
+<h2 id="model-latency-breakdown">Model latency breakdown</h2>
+<p>We time each stage of the pipeline separately on a single NVIDIA H100 80GB (batch size 1) and add up the per-stage medians. All methods share the same text encoder, audio decoder and FP8 MiniMax H3 denoiser with Sol-Attn <span class="cite">[<a href="#ref-solattn" title="Sol-Attn: Accelerating Video Generation Inference via On-the-Fly Attention Sparsification">5</a>]</span>, so the differences come from the number of denoising steps and from the video decoder. pi-H3 decodes pixels within its last denoising step (DWD), which removes the video VAE decoder from the pipeline.</p>
+<figure class="sbar numbered">
+<div class="sbar-head">
+<div class="sbar-legend">
+<span><i style="background:#eda100"></i>Text encoder</span>
+<span><i style="background:#2a78d6"></i>Denoiser (all steps)</span>
+<span><i style="background:#eb6834"></i>Video decoder</span>
+<span><i style="background:#1baf7a"></i>Audio decoder</span>
+</div>
+<div aria-label="Workload" class="sbar-switch" role="group">
+<button aria-pressed="true" class="active" data-key="1344x768_124" type="button">768p · 5 s</button>
+<button aria-pressed="false" data-key="1344x768_345" type="button">768p · 14 s</button>
+<button aria-pressed="false" data-key="832x480_124" type="button">480p · 5 s</button>
+<button aria-pressed="false" data-key="832x480_345" type="button">480p · 14 s</button>
+</div>
+</div>
+<div class="sbar-panel" data-key="1344x768_124">
+<div class="sbar-rows">
+<div class="sbar-group">2 steps</div>
+<div class="sbar-row ours">
+<div class="sbar-label"><b>pi-H3</b> <span>2-step DWD</span></div>
+<div class="sbar-track">
+<div class="sbar-bar" style="width:47.668%"><span aria-label="Text encoder: 37 ms" class="sbar-seg" data-tip="Text encoder: 37 ms" style="flex-grow:37.317;background:#eda100" tabindex="0"></span><span aria-label="Denoiser (all steps): 6.1 s" class="sbar-seg" data-tip="Denoiser (all steps): 6.1 s (2 steps, last step includes pixel DWD)" style="flex-grow:6125.145;background:#2a78d6" tabindex="0"><em>6.1 s</em></span><span aria-label="Audio decoder: 32 ms" class="sbar-seg" data-tip="Audio decoder: 32 ms" style="flex-grow:31.586;background:#1baf7a" tabindex="0"></span>
+</div>
+<span class="sbar-total">6.2 s</span>
+</div>
+</div>
+<div class="sbar-row">
+<div class="sbar-label"><b>PDMD</b> <span>2-step + H3 VAE</span></div>
+<div class="sbar-track">
+<div class="sbar-bar" style="width:75.965%"><span aria-label="Text encoder: 37 ms" class="sbar-seg" data-tip="Text encoder: 37 ms" style="flex-grow:37.317;background:#eda100" tabindex="0"></span><span aria-label="Denoiser (all steps): 5.8 s" class="sbar-seg" data-tip="Denoiser (all steps): 5.8 s (2 steps)" style="flex-grow:5830.044;background:#2a78d6" tabindex="0"><em>5.8 s</em></span><span aria-label="Video decoder: 4.0 s" class="sbar-seg" data-tip="Video decoder: 4.0 s (H3 VAE)" style="flex-grow:3972.103;background:#eb6834" tabindex="0"><em>4.0 s</em></span><span aria-label="Audio decoder: 32 ms" class="sbar-seg" data-tip="Audio decoder: 32 ms" style="flex-grow:31.586;background:#1baf7a" tabindex="0"></span>
+</div>
+<span class="sbar-total">9.9 s</span>
+</div>
+</div>
+<div class="sbar-group">4 steps</div>
+<div class="sbar-row ours">
+<div class="sbar-label"><b>pi-H3</b> <span>4-step DWD</span></div>
+<div class="sbar-track">
+<div class="sbar-bar" style="width:92.534%"><span aria-label="Text encoder: 37 ms" class="sbar-seg" data-tip="Text encoder: 37 ms" style="flex-grow:37.317;background:#eda100" tabindex="0"></span><span aria-label="Denoiser (all steps): 12.0 s" class="sbar-seg" data-tip="Denoiser (all steps): 12.0 s (4 steps, last step includes pixel DWD)" style="flex-grow:11955.189;background:#2a78d6" tabindex="0"><em>12.0 s</em></span><span aria-label="Audio decoder: 32 ms" class="sbar-seg" data-tip="Audio decoder: 32 ms" style="flex-grow:31.586;background:#1baf7a" tabindex="0"></span>
+</div>
+<span class="sbar-total">12.0 s</span>
+</div>
+</div>
+<div class="sbar-row">
+<div class="sbar-label"><b>Sol-H3</b> <span>4-step + Sol-H3-VAE</span></div>
+<div class="sbar-track">
+<div class="sbar-bar" style="width:97.032%"><span aria-label="Text encoder: 37 ms" class="sbar-seg" data-tip="Text encoder: 37 ms" style="flex-grow:37.317;background:#eda100" tabindex="0"></span><span aria-label="Denoiser (all steps): 11.7 s" class="sbar-seg" data-tip="Denoiser (all steps): 11.7 s (4 steps)" style="flex-grow:11660.088;background:#2a78d6" tabindex="0"><em>11.7 s</em></span><span aria-label="Video decoder: 880 ms" class="sbar-seg" data-tip="Video decoder: 880 ms (Sol-H3-VAE)" style="flex-grow:879.531;background:#eb6834" tabindex="0"></span><span aria-label="Audio decoder: 32 ms" class="sbar-seg" data-tip="Audio decoder: 32 ms" style="flex-grow:31.586;background:#1baf7a" tabindex="0"></span>
+</div>
+<span class="sbar-total">12.6 s</span>
+</div>
+</div>
+<div class="sbar-row">
+<div class="sbar-label"><b>LightX2V</b> <span>4-step + LightVAE-Lite</span></div>
+<div class="sbar-track">
+<div class="sbar-bar" style="width:100.0%"><span aria-label="Text encoder: 37 ms" class="sbar-seg" data-tip="Text encoder: 37 ms" style="flex-grow:37.317;background:#eda100" tabindex="0"></span><span aria-label="Denoiser (all steps): 11.7 s" class="sbar-seg" data-tip="Denoiser (all steps): 11.7 s (4 steps)" style="flex-grow:11660.088;background:#2a78d6" tabindex="0"><em>11.7 s</em></span><span aria-label="Video decoder: 1.3 s" class="sbar-seg" data-tip="Video decoder: 1.3 s (LightVAE-Lite)" style="flex-grow:1265.181;background:#eb6834" tabindex="0"></span><span aria-label="Audio decoder: 32 ms" class="sbar-seg" data-tip="Audio decoder: 32 ms" style="flex-grow:31.586;background:#1baf7a" tabindex="0"></span>
+</div>
+<span class="sbar-total">13.0 s</span>
+</div>
+</div>
+<div></div>
+<div class="sbar-axis"><div>
+<span style="left:0.0%">0 s</span>
+<span style="left:38.479%">5 s</span>
+<span style="left:76.958%">10 s</span>
+</div></div>
+</div>
+<details class="sbar-table">
+<summary>Show numbers</summary>
+<table>
+<thead><tr><th>Method</th><th>Text encoder</th><th>Denoiser (all steps)</th><th>Video decoder</th><th>Audio decoder</th><th>Total</th></tr></thead>
+<tbody>
+<tr><td>pi-H3 2-step DWD</td><td>0.037 s</td><td>6.125 s</td><td>–</td><td>0.032 s</td>
+<td><b>6.19 s</b></td></tr>
+<tr><td>PDMD 2-step + H3 VAE</td><td>0.037 s</td><td>5.83 s</td><td>3.972 s</td><td>0.032 s</td>
+<td><b>9.87 s</b></td></tr>
+<tr><td>pi-H3 4-step DWD</td><td>0.037 s</td><td>11.955 s</td><td>–</td><td>0.032 s</td>
+<td><b>12.02 s</b></td></tr>
+<tr><td>Sol-H3 4-step + Sol-H3-VAE</td><td>0.037 s</td><td>11.66 s</td><td>0.88 s</td><td>0.032 s</td>
+<td><b>12.61 s</b></td></tr>
+<tr><td>LightX2V 4-step + LightVAE-Lite</td><td>0.037 s</td><td>11.66 s</td><td>1.265 s</td><td>0.032 s</td>
+<td><b>12.99 s</b></td></tr>
+</tbody>
+</table>
+</details>
+</div>
+<div class="sbar-panel" data-key="1344x768_345" hidden="">
+<div class="sbar-rows">
+<div class="sbar-group">2 steps</div>
+<div class="sbar-row ours">
+<div class="sbar-label"><b>pi-H3</b> <span>2-step DWD</span></div>
+<div class="sbar-track">
+<div class="sbar-bar" style="width:48.545%"><span aria-label="Text encoder: 37 ms" class="sbar-seg" data-tip="Text encoder: 37 ms" style="flex-grow:37.317;background:#eda100" tabindex="0"></span><span aria-label="Denoiser (all steps): 26.6 s" class="sbar-seg" data-tip="Denoiser (all steps): 26.6 s (2 steps, last step includes pixel DWD)" style="flex-grow:26558.989;background:#2a78d6" tabindex="0"><em>26.6 s</em></span><span aria-label="Audio decoder: 76 ms" class="sbar-seg" data-tip="Audio decoder: 76 ms" style="flex-grow:76.236;background:#1baf7a" tabindex="0"></span>
+</div>
+<span class="sbar-total">26.7 s</span>
+</div>
+</div>
+<div class="sbar-row">
+<div class="sbar-label"><b>PDMD</b> <span>2-step + H3 VAE</span></div>
+<div class="sbar-track">
+<div class="sbar-bar" style="width:67.489%"><span aria-label="Text encoder: 37 ms" class="sbar-seg" data-tip="Text encoder: 37 ms" style="flex-grow:37.317;background:#eda100" tabindex="0"></span><span aria-label="Denoiser (all steps): 25.6 s" class="sbar-seg" data-tip="Denoiser (all steps): 25.6 s (2 steps)" style="flex-grow:25606.554;background:#2a78d6" tabindex="0"><em>25.6 s</em></span><span aria-label="Video decoder: 11.4 s" class="sbar-seg" data-tip="Video decoder: 11.4 s (H3 VAE)" style="flex-grow:11361.233;background:#eb6834" tabindex="0"><em>11.4 s</em></span><span aria-label="Audio decoder: 76 ms" class="sbar-seg" data-tip="Audio decoder: 76 ms" style="flex-grow:76.236;background:#1baf7a" tabindex="0"></span>
+</div>
+<span class="sbar-total">37.1 s</span>
+</div>
+</div>
+<div class="sbar-group">4 steps</div>
+<div class="sbar-row ours">
+<div class="sbar-label"><b>pi-H3</b> <span>4-step DWD</span></div>
+<div class="sbar-track">
+<div class="sbar-bar" style="width:95.149%"><span aria-label="Text encoder: 37 ms" class="sbar-seg" data-tip="Text encoder: 37 ms" style="flex-grow:37.317;background:#eda100" tabindex="0"></span><span aria-label="Denoiser (all steps): 52.2 s" class="sbar-seg" data-tip="Denoiser (all steps): 52.2 s (4 steps, last step includes pixel DWD)" style="flex-grow:52165.543;background:#2a78d6" tabindex="0"><em>52.2 s</em></span><span aria-label="Audio decoder: 76 ms" class="sbar-seg" data-tip="Audio decoder: 76 ms" style="flex-grow:76.236;background:#1baf7a" tabindex="0"></span>
+</div>
+<span class="sbar-total">52.3 s</span>
+</div>
+</div>
+<div class="sbar-row">
+<div class="sbar-label"><b>Sol-H3</b> <span>4-step + Sol-H3-VAE</span></div>
+<div class="sbar-track">
+<div class="sbar-bar" style="width:98.125%"><span aria-label="Text encoder: 37 ms" class="sbar-seg" data-tip="Text encoder: 37 ms" style="flex-grow:37.317;background:#eda100" tabindex="0"></span><span aria-label="Denoiser (all steps): 51.2 s" class="sbar-seg" data-tip="Denoiser (all steps): 51.2 s (4 steps)" style="flex-grow:51213.108;background:#2a78d6" tabindex="0"><em>51.2 s</em></span><span aria-label="Video decoder: 2.6 s" class="sbar-seg" data-tip="Video decoder: 2.6 s (Sol-H3-VAE)" style="flex-grow:2587.553;background:#eb6834" tabindex="0"></span><span aria-label="Audio decoder: 76 ms" class="sbar-seg" data-tip="Audio decoder: 76 ms" style="flex-grow:76.236;background:#1baf7a" tabindex="0"></span>
+</div>
+<span class="sbar-total">53.9 s</span>
+</div>
+</div>
+<div class="sbar-row">
+<div class="sbar-label"><b>LightX2V</b> <span>4-step + LightVAE-Lite</span></div>
+<div class="sbar-track">
+<div class="sbar-bar" style="width:100.0%"><span aria-label="Text encoder: 37 ms" class="sbar-seg" data-tip="Text encoder: 37 ms" style="flex-grow:37.317;background:#eda100" tabindex="0"></span><span aria-label="Denoiser (all steps): 51.2 s" class="sbar-seg" data-tip="Denoiser (all steps): 51.2 s (4 steps)" style="flex-grow:51213.108;background:#2a78d6" tabindex="0"><em>51.2 s</em></span><span aria-label="Video decoder: 3.6 s" class="sbar-seg" data-tip="Video decoder: 3.6 s (LightVAE-Lite)" style="flex-grow:3617.604;background:#eb6834" tabindex="0"></span><span aria-label="Audio decoder: 76 ms" class="sbar-seg" data-tip="Audio decoder: 76 ms" style="flex-grow:76.236;background:#1baf7a" tabindex="0"></span>
+</div>
+<span class="sbar-total">54.9 s</span>
+</div>
+</div>
+<div></div>
+<div class="sbar-axis"><div>
+<span style="left:0.0%">0 s</span>
+<span style="left:18.2%">10 s</span>
+<span style="left:36.401%">20 s</span>
+<span style="left:54.601%">30 s</span>
+<span style="left:72.801%">40 s</span>
+<span style="left:91.001%">50 s</span>
+</div></div>
+</div>
+<details class="sbar-table">
+<summary>Show numbers</summary>
+<table>
+<thead><tr><th>Method</th><th>Text encoder</th><th>Denoiser (all steps)</th><th>Video decoder</th><th>Audio decoder</th><th>Total</th></tr></thead>
+<tbody>
+<tr><td>pi-H3 2-step DWD</td><td>0.037 s</td><td>26.559 s</td><td>–</td><td>0.076 s</td>
+<td><b>26.67 s</b></td></tr>
+<tr><td>PDMD 2-step + H3 VAE</td><td>0.037 s</td><td>25.607 s</td><td>11.361 s</td><td>0.076 s</td>
+<td><b>37.08 s</b></td></tr>
+<tr><td>pi-H3 4-step DWD</td><td>0.037 s</td><td>52.166 s</td><td>–</td><td>0.076 s</td>
+<td><b>52.28 s</b></td></tr>
+<tr><td>Sol-H3 4-step + Sol-H3-VAE</td><td>0.037 s</td><td>51.213 s</td><td>2.588 s</td><td>0.076 s</td>
+<td><b>53.91 s</b></td></tr>
+<tr><td>LightX2V 4-step + LightVAE-Lite</td><td>0.037 s</td><td>51.213 s</td><td>3.618 s</td><td>0.076 s</td>
+<td><b>54.94 s</b></td></tr>
+</tbody>
+</table>
+</details>
+</div>
+<div class="sbar-panel" data-key="832x480_124" hidden="">
+<div class="sbar-rows">
+<div class="sbar-group">2 steps</div>
+<div class="sbar-row ours">
+<div class="sbar-label"><b>pi-H3</b> <span>2-step DWD</span></div>
+<div class="sbar-track">
+<div class="sbar-bar" style="width:47.337%"><span aria-label="Text encoder: 37 ms" class="sbar-seg" data-tip="Text encoder: 37 ms" style="flex-grow:37.317;background:#eda100" tabindex="0"></span><span aria-label="Denoiser (all steps): 2.0 s" class="sbar-seg" data-tip="Denoiser (all steps): 2.0 s (2 steps, last step includes pixel DWD)" style="flex-grow:1950.133;background:#2a78d6" tabindex="0"><em>2.0 s</em></span><span aria-label="Audio decoder: 32 ms" class="sbar-seg" data-tip="Audio decoder: 32 ms" style="flex-grow:31.586;background:#1baf7a" tabindex="0"></span>
+</div>
+<span class="sbar-total">2.0 s</span>
+</div>
+</div>
+<div class="sbar-row">
+<div class="sbar-label"><b>PDMD</b> <span>2-step + H3 VAE</span></div>
+<div class="sbar-track">
+<div class="sbar-bar" style="width:84.711%"><span aria-label="Text encoder: 37 ms" class="sbar-seg" data-tip="Text encoder: 37 ms" style="flex-grow:37.317;background:#eda100" tabindex="0"></span><span aria-label="Denoiser (all steps): 1.8 s" class="sbar-seg" data-tip="Denoiser (all steps): 1.8 s (2 steps)" style="flex-grow:1825.22;background:#2a78d6" tabindex="0"><em>1.8 s</em></span><span aria-label="Video decoder: 1.7 s" class="sbar-seg" data-tip="Video decoder: 1.7 s (H3 VAE)" style="flex-grow:1718.986;background:#eb6834" tabindex="0"><em>1.7 s</em></span><span aria-label="Audio decoder: 32 ms" class="sbar-seg" data-tip="Audio decoder: 32 ms" style="flex-grow:31.586;background:#1baf7a" tabindex="0"></span>
+</div>
+<span class="sbar-total">3.6 s</span>
+</div>
+</div>
+<div class="sbar-group">4 steps</div>
+<div class="sbar-row ours">
+<div class="sbar-label"><b>pi-H3</b> <span>4-step DWD</span></div>
+<div class="sbar-track">
+<div class="sbar-bar" style="width:90.13%"><span aria-label="Text encoder: 37 ms" class="sbar-seg" data-tip="Text encoder: 37 ms" style="flex-grow:37.317;background:#eda100" tabindex="0"></span><span aria-label="Denoiser (all steps): 3.8 s" class="sbar-seg" data-tip="Denoiser (all steps): 3.8 s (4 steps, last step includes pixel DWD)" style="flex-grow:3775.353;background:#2a78d6" tabindex="0"><em>3.8 s</em></span><span aria-label="Audio decoder: 32 ms" class="sbar-seg" data-tip="Audio decoder: 32 ms" style="flex-grow:31.586;background:#1baf7a" tabindex="0"></span>
+</div>
+<span class="sbar-total">3.8 s</span>
+</div>
+</div>
+<div class="sbar-row">
+<div class="sbar-label"><b>Sol-H3</b> <span>4-step + Sol-H3-VAE</span></div>
+<div class="sbar-track">
+<div class="sbar-bar" style="width:95.1%"><span aria-label="Text encoder: 37 ms" class="sbar-seg" data-tip="Text encoder: 37 ms" style="flex-grow:37.317;background:#eda100" tabindex="0"></span><span aria-label="Denoiser (all steps): 3.7 s" class="sbar-seg" data-tip="Denoiser (all steps): 3.7 s (4 steps)" style="flex-grow:3650.44;background:#2a78d6" tabindex="0"><em>3.7 s</em></span><span aria-label="Video decoder: 337 ms" class="sbar-seg" data-tip="Video decoder: 337 ms (Sol-H3-VAE)" style="flex-grow:336.894;background:#eb6834" tabindex="0"></span><span aria-label="Audio decoder: 32 ms" class="sbar-seg" data-tip="Audio decoder: 32 ms" style="flex-grow:31.586;background:#1baf7a" tabindex="0"></span>
+</div>
+<span class="sbar-total">4.1 s</span>
+</div>
+</div>
+<div class="sbar-row">
+<div class="sbar-label"><b>LightX2V</b> <span>4-step + LightVAE-Lite</span></div>
+<div class="sbar-track">
+<div class="sbar-bar" style="width:100.0%"><span aria-label="Text encoder: 37 ms" class="sbar-seg" data-tip="Text encoder: 37 ms" style="flex-grow:37.317;background:#eda100" tabindex="0"></span><span aria-label="Denoiser (all steps): 3.7 s" class="sbar-seg" data-tip="Denoiser (all steps): 3.7 s (4 steps)" style="flex-grow:3650.44;background:#2a78d6" tabindex="0"><em>3.7 s</em></span><span aria-label="Video decoder: 546 ms" class="sbar-seg" data-tip="Video decoder: 546 ms (LightVAE-Lite)" style="flex-grow:545.88;background:#eb6834" tabindex="0"><em>546 ms</em></span><span aria-label="Audio decoder: 32 ms" class="sbar-seg" data-tip="Audio decoder: 32 ms" style="flex-grow:31.586;background:#1baf7a" tabindex="0"></span>
+</div>
+<span class="sbar-total">4.3 s</span>
+</div>
+</div>
+<div></div>
+<div class="sbar-axis"><div>
+<span style="left:0.0%">0 s</span>
+<span style="left:23.445%">1 s</span>
+<span style="left:46.891%">2 s</span>
+<span style="left:70.336%">3 s</span>
+<span style="left:93.782%">4 s</span>
+</div></div>
+</div>
+<details class="sbar-table">
+<summary>Show numbers</summary>
+<table>
+<thead><tr><th>Method</th><th>Text encoder</th><th>Denoiser (all steps)</th><th>Video decoder</th><th>Audio decoder</th><th>Total</th></tr></thead>
+<tbody>
+<tr><td>pi-H3 2-step DWD</td><td>0.037 s</td><td>1.95 s</td><td>–</td><td>0.032 s</td>
+<td><b>2.02 s</b></td></tr>
+<tr><td>PDMD 2-step + H3 VAE</td><td>0.037 s</td><td>1.825 s</td><td>1.719 s</td><td>0.032 s</td>
+<td><b>3.61 s</b></td></tr>
+<tr><td>pi-H3 4-step DWD</td><td>0.037 s</td><td>3.775 s</td><td>–</td><td>0.032 s</td>
+<td><b>3.84 s</b></td></tr>
+<tr><td>Sol-H3 4-step + Sol-H3-VAE</td><td>0.037 s</td><td>3.65 s</td><td>0.337 s</td><td>0.032 s</td>
+<td><b>4.06 s</b></td></tr>
+<tr><td>LightX2V 4-step + LightVAE-Lite</td><td>0.037 s</td><td>3.65 s</td><td>0.546 s</td><td>0.032 s</td>
+<td><b>4.27 s</b></td></tr>
+</tbody>
+</table>
+</details>
+</div>
+<div class="sbar-panel" data-key="832x480_345" hidden="">
+<div class="sbar-rows">
+<div class="sbar-group">2 steps</div>
+<div class="sbar-row ours">
+<div class="sbar-label"><b>pi-H3</b> <span>2-step DWD</span></div>
+<div class="sbar-track">
+<div class="sbar-bar" style="width:47.267%"><span aria-label="Text encoder: 37 ms" class="sbar-seg" data-tip="Text encoder: 37 ms" style="flex-grow:37.317;background:#eda100" tabindex="0"></span><span aria-label="Denoiser (all steps): 6.8 s" class="sbar-seg" data-tip="Denoiser (all steps): 6.8 s (2 steps, last step includes pixel DWD)" style="flex-grow:6807.459;background:#2a78d6" tabindex="0"><em>6.8 s</em></span><span aria-label="Audio decoder: 76 ms" class="sbar-seg" data-tip="Audio decoder: 76 ms" style="flex-grow:76.236;background:#1baf7a" tabindex="0"></span>
+</div>
+<span class="sbar-total">6.9 s</span>
+</div>
+</div>
+<div class="sbar-row">
+<div class="sbar-label"><b>PDMD</b> <span>2-step + H3 VAE</span></div>
+<div class="sbar-track">
+<div class="sbar-bar" style="width:78.177%"><span aria-label="Text encoder: 37 ms" class="sbar-seg" data-tip="Text encoder: 37 ms" style="flex-grow:37.317;background:#eda100" tabindex="0"></span><span aria-label="Denoiser (all steps): 6.5 s" class="sbar-seg" data-tip="Denoiser (all steps): 6.5 s (2 steps)" style="flex-grow:6483.674;background:#2a78d6" tabindex="0"><em>6.5 s</em></span><span aria-label="Video decoder: 4.8 s" class="sbar-seg" data-tip="Video decoder: 4.8 s (H3 VAE)" style="flex-grow:4849.783;background:#eb6834" tabindex="0"><em>4.8 s</em></span><span aria-label="Audio decoder: 76 ms" class="sbar-seg" data-tip="Audio decoder: 76 ms" style="flex-grow:76.236;background:#1baf7a" tabindex="0"></span>
+</div>
+<span class="sbar-total">11.4 s</span>
+</div>
+</div>
+<div class="sbar-group">4 steps</div>
+<div class="sbar-row ours">
+<div class="sbar-label"><b>pi-H3</b> <span>4-step DWD</span></div>
+<div class="sbar-track">
+<div class="sbar-bar" style="width:91.547%"><span aria-label="Text encoder: 37 ms" class="sbar-seg" data-tip="Text encoder: 37 ms" style="flex-grow:37.317;background:#eda100" tabindex="0"></span><span aria-label="Denoiser (all steps): 13.3 s" class="sbar-seg" data-tip="Denoiser (all steps): 13.3 s (4 steps, last step includes pixel DWD)" style="flex-grow:13291.133;background:#2a78d6" tabindex="0"><em>13.3 s</em></span><span aria-label="Audio decoder: 76 ms" class="sbar-seg" data-tip="Audio decoder: 76 ms" style="flex-grow:76.236;background:#1baf7a" tabindex="0"></span>
+</div>
+<span class="sbar-total">13.4 s</span>
+</div>
+</div>
+<div class="sbar-row">
+<div class="sbar-label"><b>Sol-H3</b> <span>4-step + Sol-H3-VAE</span></div>
+<div class="sbar-track">
+<div class="sbar-bar" style="width:95.725%"><span aria-label="Text encoder: 37 ms" class="sbar-seg" data-tip="Text encoder: 37 ms" style="flex-grow:37.317;background:#eda100" tabindex="0"></span><span aria-label="Denoiser (all steps): 13.0 s" class="sbar-seg" data-tip="Denoiser (all steps): 13.0 s (4 steps)" style="flex-grow:12967.348;background:#2a78d6" tabindex="0"><em>13.0 s</em></span><span aria-label="Video decoder: 935 ms" class="sbar-seg" data-tip="Video decoder: 935 ms (Sol-H3-VAE)" style="flex-grow:935.494;background:#eb6834" tabindex="0"></span><span aria-label="Audio decoder: 76 ms" class="sbar-seg" data-tip="Audio decoder: 76 ms" style="flex-grow:76.236;background:#1baf7a" tabindex="0"></span>
+</div>
+<span class="sbar-total">14.0 s</span>
+</div>
+</div>
+<div class="sbar-row">
+<div class="sbar-label"><b>LightX2V</b> <span>4-step + LightVAE-Lite</span></div>
+<div class="sbar-track">
+<div class="sbar-bar" style="width:100.0%"><span aria-label="Text encoder: 37 ms" class="sbar-seg" data-tip="Text encoder: 37 ms" style="flex-grow:37.317;background:#eda100" tabindex="0"></span><span aria-label="Denoiser (all steps): 13.0 s" class="sbar-seg" data-tip="Denoiser (all steps): 13.0 s (4 steps)" style="flex-grow:12967.348;background:#2a78d6" tabindex="0"><em>13.0 s</em></span><span aria-label="Video decoder: 1.6 s" class="sbar-seg" data-tip="Video decoder: 1.6 s (LightVAE-Lite)" style="flex-grow:1561.52;background:#eb6834" tabindex="0"></span><span aria-label="Audio decoder: 76 ms" class="sbar-seg" data-tip="Audio decoder: 76 ms" style="flex-grow:76.236;background:#1baf7a" tabindex="0"></span>
+</div>
+<span class="sbar-total">14.6 s</span>
+</div>
+</div>
+<div></div>
+<div class="sbar-axis"><div>
+<span style="left:0.0%">0 s</span>
+<span style="left:34.147%">5 s</span>
+<span style="left:68.295%">10 s</span>
+</div></div>
+</div>
+<details class="sbar-table">
+<summary>Show numbers</summary>
+<table>
+<thead><tr><th>Method</th><th>Text encoder</th><th>Denoiser (all steps)</th><th>Video decoder</th><th>Audio decoder</th><th>Total</th></tr></thead>
+<tbody>
+<tr><td>pi-H3 2-step DWD</td><td>0.037 s</td><td>6.807 s</td><td>–</td><td>0.076 s</td>
+<td><b>6.92 s</b></td></tr>
+<tr><td>PDMD 2-step + H3 VAE</td><td>0.037 s</td><td>6.484 s</td><td>4.85 s</td><td>0.076 s</td>
+<td><b>11.45 s</b></td></tr>
+<tr><td>pi-H3 4-step DWD</td><td>0.037 s</td><td>13.291 s</td><td>–</td><td>0.076 s</td>
+<td><b>13.4 s</b></td></tr>
+<tr><td>Sol-H3 4-step + Sol-H3-VAE</td><td>0.037 s</td><td>12.967 s</td><td>0.935 s</td><td>0.076 s</td>
+<td><b>14.02 s</b></td></tr>
+<tr><td>LightX2V 4-step + LightVAE-Lite</td><td>0.037 s</td><td>12.967 s</td><td>1.562 s</td><td>0.076 s</td>
+<td><b>14.64 s</b></td></tr>
+</tbody>
+</table>
+</details>
+</div>
+<figcaption>Per-stage latency for one video on a single NVIDIA H100 80GB (switch the workload above the chart). Each bar sums the measured median of every stage. Model loading, compilation, and warm-up are excluded. pi-H3’s last denoising step costs slightly more than a regular step because it also produces pixels, replacing the video decoder. Hover a segment for its time.</figcaption>
+</figure>
+
+<h2 id="uncompromised-fidelity-at-24-steps">Uncompromised fidelity at 2–4 steps</h2>
+<p>pi-H3 offers superior motion, texture, and audio fidelity compared to other few-step MiniMax H3 models, while maintaining structural coherence. The following comparisons show results from the same prompts and Gaussian noise for each model, without seed cherry-picking.</p>
+<p>At 4 steps, pi-H3 delivers the best overall quality among the 4–8-step MiniMax H3 models we compared: LightX2V Turbo <span class="cite">[<a href="#ref-lightx2v" title="LightX2V Contributors. LightX2V: Light Video Generation Inference Framework. GitHub repository, 2025.">7</a>]</span>, FastH3 Dense/DataFree <span class="cite">[<a href="#ref-fasth3" title="FastVideo Team. FastH3 Preview v1: Four Open-Weight H3 Models in Four Steps. Blog post, 2026.">8</a>]</span>, and larryvrh’s H3-Turbo v4 <span class="cite">[<a href="#ref-larryvrh" title="LarryVRH. MiniMax-H3 Turbo Lora. Hugging Face model repository, 2026.">9</a>]</span>. It generates more dynamic, vivid movement, whereas the other models tend toward reduced, mechanical motion. Frames are sharper overall, with richer texture and finer detail. On the audio side, pi-H3 produces high-fidelity sound with full bass and crisp speech, while the other models sometimes generate broken audio or lose the bass.</p>
+<figure class="cmp numbered" data-media="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3">
+
+<div class="cmp-ui"></div>
+<figcaption>Few-step MiniMax H3 models with 4–8 steps. Every model gets the same text embeddings and Gaussian noise and runs its official schedule. All evaluations use the same FP8 Sol-Attn inference stack with the native H3 VAE decoder. pi-H3 is outlined in blue. Use the speaker button to hear a clip, and double-click a clip (or use its expand button) to view it fullscreen.</figcaption>
+</figure>
+
+<p>The same strengths carry over to the 2-step setting: pi-H3 delivers more dynamic, realistic visuals and higher-fidelity audio compared to the 3-step TaoMate-H3 <span class="cite">[<a href="#ref-taomate" title="TaoMate: Anchor-Guided Memory Bridging Evolving and Reference States for Real-Time Audio-Video Digital Human Generation">10</a>]</span> and 2-step PDMD <span class="cite">[<a href="#ref-pdmd" title="PDMD: Projected Distribution Matching Distillation for Video Diffusion Models">11</a>]</span>. At this quality level, 2-step generation is already sufficient for simpler scenes.</p>
+<figure class="cmp numbered" data-media="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3">
+
+<div class="cmp-ui"></div>
+<figcaption>Few-step MiniMax H3 models with 2–3 steps. Every model gets the same text embeddings and Gaussian noise and runs its official schedule. All evaluations use the same FP8 Sol-Attn inference stack with the native H3 VAE decoder. pi-H3 is outlined in blue. Use the speaker button to hear a clip, and double-click a clip (or use its expand button) to view it fullscreen.</figcaption>
+</figure>
+
+<h2 id="direct-pixel-output-without-video-decoding">Direct pixel output without video decoding</h2>
+<p>pi-H3 adopts <a href="https://hanshengchen.com/dwd">DWD</a>, a novel method that produces pixels directly from the last denoising step, bypassing the heavy VAE decoder. For few-step generation, this yields a massive speedup. The following comparison shows pi-H3 DWD output alongside non-DWD pi-H3 latents decoded by the native H3 VAE, Sol-H3-VAE <span class="cite">[<a href="#ref-solh3" title="Sol-H3: Recursive Self-Improvement for MiniMax-H3 Inference Acceleration on Sol-Engine across Cloud and Edge">4</a>]</span>, and LightVAE-Lite <span class="cite">[<a href="#ref-lightvae" title="LightVAE: Towards Compact and Efficient Video Autoencoders">12</a>, <a href="#ref-lightx2v" title="LightX2V Contributors. LightX2V: Light Video Generation Inference Framework. GitHub repository, 2025.">7</a>]</span>.</p>
+<figure class="cmp numbered" data-media="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3">
+
+<div class="cmp-ui"></div>
+<figcaption>Decoding methods. DWD generates video without a VAE decoder, from the same prompt and noise as the others. H3 VAE, Sol-H3-VAE and LightVAE-Lite decode the same pi-H3 latents, so their frames line up pixel for pixel. Drag the slider to compare any two; switch to <em>Grid</em> to see all four.</figcaption>
+</figure>
+
+<h2 id="how-it-works">How it works</h2>
+<p>pi-H3 combines two novel techniques: pi-Flow v2 and DWD.</p>
+<p><strong>pi-Flow v2</strong> is a full upgrade of pi-Flow <span class="cite">[<a href="#ref-piflow" title="pi-Flow: Policy-Based Few-Step Generation via Imitation Distillation">13</a>]</span> for data-free few-step distillation. It retains pi-Flow’s strength of producing rich texture while substantially improving structural coherence, especially in the 2-step setting. It also simplifies inference: pi-Flow v2 models typically produce straight trajectories, removing the complexity of pi-Flow’s substep integration. More details will be revealed in upcoming releases.</p>
+<p><strong><a href="https://hanshengchen.com/dwd">DWD</a></strong> (<strong>D</strong>ecoding <strong>W</strong>ithout a <strong>D</strong>ecoder) removes the video decoder from the pipeline entirely. Instead of passing final latents through a separate VAE decoder network, DWD re-uses the denoiser itself to predict clean pixels at the last step. DWD on MiniMax H3 is still experimental: H3 uses an unusually large compression ratio (4×32×32 3-channel pixels per token), and we have not yet had enough compute to fully optimize for it, leaving room for further improvement.</p>
+<h2 id="gallery">Gallery</h2>
+<p>All videos below are generated by pi-H3 with 2 or 4 sampling steps, without the video VAE decoder, at up to 768p with stereo audio. Open a gallery, then click any video to watch it with sound and read its full prompt.</p>
+<figure class="gal gal-collapsed" data-task="Text to video">
+<div class="gal-inner">
+<div class="gal-head"><span class="gal-title">Text to video · 2 steps</span><span class="gal-count">12 videos</span>
+<button aria-label="Full width / fold" class="cmp-icon-btn gal-toggle" type="button"><i class="fa-solid fa-up-right-and-down-left-from-center"></i><i class="fa-solid fa-down-left-and-up-right-to-center"></i></button></div>
+<div class="gal-cols">
+<button aria-label="Underwater jazz club" class="gal-tile" data-i="0" data-inputs="[]" data-meta="2 steps · 1344×768 · 14 s" data-prompt="integrated_multimodal_description: [Shot 1] Surreal cinematic realism. Inside an elegant underwater jazz club, a small stage is set in front of enormous floor-to-ceiling aquarium windows that reveal the dark blue ocean outside. On stage, a black-and-white penguin in a white dinner jacket stands on the left playing a golden saxophone, a polished silver humanoid robot stands in the center playing an upright bass, and a large calm capybara wearing a red bow tie sits on the right at a compact drum kit. Small café tables and shaded lamps occupy the foreground, while warm amber stage lights illuminate the trio against the cool blue water beyond the glass. The shot begins from the audience side in a medium-wide view that includes the nearest empty table in the foreground and the full band on stage. The camera slowly dollies forward and slightly to the right, moving past the foreground table and settling into a cleaner, more centered view of the trio as they perform lively swing jazz. The penguin sways while playing the melody, the robot plucks the upright bass with precise steady rhythm, and the capybara keeps time with relaxed brushwork on the snare and cymbal.
+
+[Shot 2] At 00:07.500, cut to a medium shot from stage right, angled across the drum kit toward the penguin and robot. The capybara and its cymbals occupy the right foreground, the robot and upright bass are in the midground, and the penguin stands farther left in the background, still clearly visible. The capybara begins a short drum fill, lifting both brushes and tapping across the snare and toms with unexpected finesse. As the fill ends, the penguin leans into the saxophone phrase and the robot continues its steady bass line. At the same time, a huge glowing jellyfish drifts past the aquarium window behind them, washing the stage in shifting pink and violet light. The capybara glances toward the window for a moment without missing the beat, then resumes its calm focused expression as the trio continues playing.
+
+overall_soundscape: Lively acoustic swing jazz performed by saxophone, upright bass, and drums. The saxophone carries a bright melodic line, the upright bass plays a walking bass accompaniment, and the drums use brushes with a short tasteful fill in the second half. Natural nightclub reverberation, soft audience ambience without intelligible voices, and subtle underwater hush beyond the glass. No speech.
+
+non_diegetic_music: N/A" data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/33f96221c19665b7.mp4" data-title="Underwater jazz club" data-type="video" style="--ar: 1.75" type="button">
+<span class="gal-media"><video data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/33f96221c19665b7.mp4" loop="" muted="" playsinline="" poster="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/5772f093fff931b8.jpg" preload="none"></video><span class="gal-inputs"></span></span>
+</button>
+<button aria-label="Best man's toast" class="gal-tile" data-i="1" data-inputs="[]" data-meta="2 steps · 1536×672 · 5 s" data-prompt="integrated_multimodal_description: [Shot 1] Live-action, cinematic, warm evening light in a banquet hall, a medium shot frames a best man in his thirties, in a navy suit and a loosened tie, standing at the center-left of the frame with a wireless microphone in his right hand and a champagne flute in his left. At the right, a head table holds a bride in a white dress and a groom in a black tuxedo, slightly out of focus, and round tables of seated guests line the foreground. The camera trucks right with small amplitude at slow speed. The microphone squeals with feedback and he winces. The best man with a nervous, warm, slightly shaky voice (S1) says: &lt;d&gt;[English] To Mark and Elena, who found each other without GPS.&lt;/d&gt; [Shot 2] At 00:03.500, the camera cuts to a medium two-shot of the bride and groom at the head table, centered in the frame, as the bride covers her mouth, laughing, and the groom claps, beaming.
+
+overall_soundscape: Microphone feedback squeals briefly at the start and subsides. A ripple of laughter and clinking glasses rises from the guests as chairs scrape softly.
+
+non_diegetic_music: N/A" data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/0f8bc31624581965.mp4" data-title="Best man's toast" data-type="video" style="--ar: 2.2857" type="button">
+<span class="gal-media"><video data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/0f8bc31624581965.mp4" loop="" muted="" playsinline="" poster="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/6039150119c18950.jpg" preload="none"></video><span class="gal-inputs"></span></span>
+</button>
+<button aria-label="Claymation sumo" class="gal-tile" data-i="2" data-inputs="[]" data-meta="2 steps · 1536×672 · 5 s" data-prompt="integrated_multimodal_description: [Shot 1] Claymation with a visible fingerprint texture, a medium wide shot at ring level frames a circular clay dohyo ringed by a twisted straw rope at the center, with a wrestler in a red mawashi at the left and a wrestler in a blue mawashi at the right, their round clay bellies pressed together at the center of the ring. A tiny clay referee in a green robe holding a paper fan stands in the back center of the frame. The camera pushes in with small amplitude at slow speed as both wrestlers grunt and shove, their bellies squashing flat against each other with the jittery rhythm of stop motion. The referee with a high, squeaky, excited voice (S1) says: &lt;d&gt;[Japanese] はっけよい、のこった!&lt;/d&gt; [Shot 2] At 00:03.000, the camera cuts to a low close-up at the straw rope on the right side of the ring, where the blue wrestler's heel slides across the rope, leaving a smeared clay trail, and he tips backward off the ring toward the right of the frame with his belly wobbling, while the red wrestler stands at the left edge with his fist raised.
+
+overall_soundscape: Soft clay squelches and wet slaps accompany each shove while small grunts puff from both wrestlers. A rope creaks as the heel slides across it and a clay body lands on the floor with a soft thump.
+
+non_diegetic_music: A taiko drum strikes at a slow tempo, with a single wooden clapper hit on the cut." data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/f3f20b56d531ec0e.mp4" data-title="Claymation sumo" data-type="video" style="--ar: 2.2857" type="button">
+<span class="gal-media"><video data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/f3f20b56d531ec0e.mp4" loop="" muted="" playsinline="" poster="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/1ddadd8f5dd63a39.jpg" preload="none"></video><span class="gal-inputs"></span></span>
+</button>
+<button aria-label="Korean convenience store" class="gal-tile" data-i="3" data-inputs="[]" data-meta="2 steps · 1344×768 · 5 s" data-prompt="integrated_multimodal_description: [Shot 1] Live-action, cinematic, a straight-on medium shot across the counter of a fluorescent-lit Korean convenience store at night, a young cashier in a green vest stands behind the counter at the center-left of the frame looking exhausted, with shelves of instant-noodle cups behind him and a sign on the wall reading &quot;24시 편의점&quot;. At the right of the frame, a raccoon sits upright on top of the counter, holding a triangle kimbap in its left paw, with a small pile of coins on the counter in front of it. The camera holds a static shot. The cashier with a tired, flat voice and a mumbling pace (S1) says: &lt;d&gt;[Korean] 봉투 필요하세요?&lt;/d&gt; The raccoon stares at him and slowly pushes one shiny coin along the counter toward him with its right paw. [Shot 2] At 00:03.000, the shot cuts to a close-up of the counter edge, where the raccoon's right paw pushes a second coin onto the first and its wet nose twitches at the right, while the cashier's hand enters from the left and takes the coins.
+
+overall_soundscape: Fluorescent lights hum steadily over the quiet store while coins clink against the counter. The kimbap wrapper crinkles and the raccoon chews in small, quick bites.
+
+non_diegetic_music: N/A" data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/4177da05405a7cc0.mp4" data-title="Korean convenience store" data-type="video" style="--ar: 1.75" type="button">
+<span class="gal-media"><video data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/4177da05405a7cc0.mp4" loop="" muted="" playsinline="" poster="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/22dba23a2083d175.jpg" preload="none"></video><span class="gal-inputs"></span></span>
+</button>
+<button aria-label="Clay baker" class="gal-tile" data-i="4" data-inputs="[]" data-meta="2 steps · 1344×768 · 5 s" data-prompt="integrated_multimodal_description: [Shot 1] Claymation with a visible fingerprint texture, a medium shot from a fixed camera frames a tiny clay baker in a round white hat and a flour-dusted apron, standing at the center of a miniature kitchen counter. Behind him a toy oven glows orange. He lifts a lopsided clay loaf with both hands, and his movement has the slightly jittery frame-by-frame rhythm of stop motion. The tiny baker with a cheerful, squeaky voice (S1) says: &lt;d&gt;[English] Perfectly burnt!&lt;/d&gt; [Shot 2] At 00:03.000, the shot cuts to a close-up of the loaf, where a thin curl of clay smoke rises from its crust and the baker's small thumb pats it once, leaving a visible dent.
+
+overall_soundscape: Soft clay squelches and taps accompany each movement while the oven ticks quietly as it cools. A tiny bell dings once at the moment of the cut.
+
+non_diegetic_music: Plucked strings and a xylophone play a bouncing melody at a brisk tempo, with light hand percussion marking the beat." data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/17c9b09246b1ca0e.mp4" data-title="Clay baker" data-type="video" style="--ar: 1.75" type="button">
+<span class="gal-media"><video data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/17c9b09246b1ca0e.mp4" loop="" muted="" playsinline="" poster="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/32557b056bf4543f.jpg" preload="none"></video><span class="gal-inputs"></span></span>
+</button>
+<button aria-label="Goldfish bowl" class="gal-tile" data-i="5" data-inputs="[]" data-meta="2 steps · 896×1184 · 5 s" data-prompt="integrated_multimodal_description: [Shot 1] Live-action, cinematic, a medium shot at table height looks through a round glass fishbowl centered in the frame, in which an orange goldfish hovers facing the lens, with the curved glass slightly distorting the living room behind it. Beyond the bowl in soft focus, a couple sits at opposite ends of a beige sofa, a man in a grey sweatshirt on the left and a woman in a green sweater on the right, with a cushion between them, both gesturing sharply at each other in silence. The camera pushes in with small amplitude at slow speed. The goldfish with a dry, weary, deadpan voice (S1) says: &lt;d&gt;[English] Day nine hundred. They're still arguing about the dishwasher.&lt;/d&gt; Its mouth opens and closes slowly, releasing a single bubble that rises past its eye. [Shot 2] At 00:03.500, the camera cuts to an extreme close-up of the goldfish's eye, where the tiny curved reflection of the arguing couple is visible, as the fish turns slowly away and swims behind a small plastic castle on the right, leaving a thin stream of bubbles.
+
+overall_soundscape: A water filter hums softly and bubbles pop at the surface. Fabric rustles on the sofa and a gentle glass tap sounds as the fish brushes the bowl.
+
+non_diegetic_music: A muted upright bass walks at a slow tempo under a single soft brush-snare pattern." data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/b9fe189a1c8f550a.mp4" data-title="Goldfish bowl" data-type="video" style="--ar: 0.7568" type="button">
+<span class="gal-media"><video data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/b9fe189a1c8f550a.mp4" loop="" muted="" playsinline="" poster="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/3ab8893d813bd4ff.jpg" preload="none"></video><span class="gal-inputs"></span></span>
+</button>
+<button aria-label="Selfie vlog" class="gal-tile gal-cut" data-i="6" data-inputs="[]" data-meta="2 steps · 1344×768 · 5 s" data-prompt="integrated_multimodal_description: [Shot 1] Live-action, handheld smartphone selfie video, a close medium shot with the camera held at arm's length slightly above eye level, a young man in an orange beanie and a green rain jacket fills the left 40 percent of the frame and looks straight into the lens. Behind him, a lakeside campsite glows at golden hour, with a yellow tent at the right edge of the background and a dark treeline above the shore. The camera shakes slightly. The young man with a cheerful, breathy voice (S1) says: &lt;d&gt;[English] Day two of camping, and the vibes are immaculate.&lt;/d&gt; While he speaks without noticing, a large brown bear steps out of the treeline in the right background and walks along the shore toward the camera, growing larger in the frame. It stops directly behind him and lowers its huge head onto his shoulder nearest the right edge of the frame, so that its snout reaches into the right half of the frame beside his ear. His smile freezes in place and his eyes slide sideways toward the bear without his head moving.
+
+overall_soundscape: Wind hisses across the lake while gravel crunches under heavy, slow paws. The bear lets out a long, warm huff beside the microphone and his nylon jacket rustles as he goes rigid.
+
+non_diegetic_music: N/A" data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/f0923703c9cd9be3.mp4" data-title="Selfie vlog" data-type="video" style="--ar: 1.75" type="button">
+<span class="gal-media"><video data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/f0923703c9cd9be3.mp4" loop="" muted="" playsinline="" poster="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/1e0037e34c5d619c.jpg" preload="none"></video><span class="gal-inputs"></span></span>
+</button>
+<button aria-label="Street food" class="gal-tile gal-cut" data-i="7" data-inputs="[]" data-meta="2 steps · 1344×768 · 5 s" data-prompt='integrated_multimodal_description: [Shot 1] Live-action, handheld documentary look, a medium shot frames a middle-aged female street vendor in a blue apron and a red headband, centered behind a steaming cart in a rain-slicked night market alley. A red neon sign above the cart reads "老张小面" in glowing characters, and colorful paper lanterns hang in the blurred background. She lifts a bundle of noodles from boiling water with long chopsticks and shakes it, and steam billows up past her face. The camera pushes in with small amplitude at slow speed. The vendor with a warm, loud, friendly voice (S1) says: &lt;d&gt;[Mandarin] 小心烫,趁热吃!&lt;/d&gt; [Shot 2] At 00:03.000, the shot cuts to a close-up of the noodles landing in a white bowl as a ladle pours dark red chili broth over them, with droplets splashing the rim.
+
+overall_soundscape: The pot boils with a rolling, bubbling sound and chopsticks clack against its rim. Distant chatter and scooter engines murmur through the alley while rain patters on a metal awning.
+
+non_diegetic_music: N/A' data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/aacef84eb9a74d58.mp4" data-title="Street food" data-type="video" style="--ar: 1.75" type="button">
+<span class="gal-media"><video data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/aacef84eb9a74d58.mp4" loop="" muted="" playsinline="" poster="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/c2f2e5a802e06594.jpg" preload="none"></video><span class="gal-inputs"></span></span>
+</button>
+<button aria-label="T-rex selfie" class="gal-tile gal-cut" data-i="8" data-inputs="[]" data-meta="2 steps · 896×1184 · 5 s" data-prompt="integrated_multimodal_description: [Shot 1] Live-action, cinematic, handheld selfie video shot, a close shot from slightly below frames the huge head of a Tyrannosaurus rex holding a selfie stick, filling the center and right of the frame, its yellow eye looking straight into the lens and its scaly green skin lit by warm late-afternoon sun. At the lower left edge of the frame, one tiny clawed arm holds a black selfie stick that extends toward the lens. Behind the dinosaur, a lush jungle clearing stretches to the upper left, where a glowing orange fireball streaks across the sky, growing larger. The camera shakes slightly. The Tyrannosaurus with a casual voice (S1) says: &lt;d&gt;[English] Hey guys, quick update. The sky looks weird today.&lt;/d&gt; Its jaw moves with each word, and as the fireball swells behind it, orange light spreads across its snout and it blinks once.
+
+overall_soundscape: Wind rushes past the phone microphone while heavy breaths rumble from the dinosaur's chest. A rising, tearing roar builds from the fireball behind it, and the selfie stick rattles in its claw.
+
+non_diegetic_music: N/A" data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/d94e578c2d3b6b69.mp4" data-title="T-rex selfie" data-type="video" style="--ar: 0.7568" type="button">
+<span class="gal-media"><video data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/d94e578c2d3b6b69.mp4" loop="" muted="" playsinline="" poster="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/82e13c2f76d4a6f0.jpg" preload="none"></video><span class="gal-inputs"></span></span>
+</button>
+<button aria-label="Alien at the terminal" class="gal-tile gal-cut" data-i="9" data-inputs="[]" data-meta="2 steps · 768×1344 · 14 s" data-prompt="integrated_multimodal_description: [Shot 1] Vertical 9:16 photorealistic science-fiction comedy. Inside a dimly glowing alien spaceship, a small green extraterrestrial with enormous glossy black eyes and slender fingers sits at a computer terminal. A large holographic screen in front of it displays a CAPTCHA challenge with a grid of ordinary street and traffic light photos and the instruction &quot;SELECT ALL TRAFFIC LIGHTS.&quot; The camera frames the alien's face and upper body from the side, with the holographic screen clearly visible beside its head. The alien studies the challenge intensely, tapping several squares with great care before pressing a glowing SUBMIT button. The screen flashes red: &quot;TRY AGAIN.&quot; The alien blinks in disbelief.
+
+[Shot 2] At 00:07.500, cut to a frontal medium shot of the alien at its workstation, with the holographic monitor occupying the lower foreground. The alien tries again, rapidly tapping the screen with growing frustration. Another red error message flashes across the monitor. The alien slowly turns toward the camera, visibly defeated, and says in a weary robotic voice (S1): &lt;d&gt;[English] I conquered seven galaxies for this?&lt;/d&gt; It slumps forward onto the desk.
+
+overall_soundscape: Soft spaceship machinery hum, electronic interface beeps, repeated error tones, frustrated alien breathing, and one clearly spoken dialogue line. No additional intelligible speech.
+
+non_diegetic_music: Minimal comedic electronic music with light plucked synthesizer notes and a short descending bass phrase at the end." data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/72b43c1d9f53bfcc.mp4" data-title="Alien at the terminal" data-type="video" style="--ar: 0.5714" type="button">
+<span class="gal-media"><video data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/72b43c1d9f53bfcc.mp4" loop="" muted="" playsinline="" poster="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/acc8f55b4a828931.jpg" preload="none"></video><span class="gal-inputs"></span></span>
+</button>
+<button aria-label="Lion at the barber" class="gal-tile gal-cut" data-i="10" data-inputs="[]" data-meta="2 steps · 1344×768 · 14 s" data-prompt="integrated_multimodal_description: [Shot 1] Photorealistic whimsical comedy inside a luxurious vintage barbershop with dark green walls, brass mirrors, and warm afternoon sunlight. A magnificent male lion sits upright in a burgundy leather barber chair, wearing a white barber cape, while a small polished chrome robot barber stands to its right, carefully trimming its enormous golden mane with electric clippers. The camera begins at a medium three-quarter angle facing the lion and slowly tracks sideways toward the barber's side, following the robot as it moves around the chair. Golden fur falls onto the cape while the lion watches the robot's movements with an extremely serious expression.
+
+[Shot 2] At 00:07.500, cut to a frontal view from the mirror's direction, framing the lion's face and the robot standing beside the chair. The robot finishes the haircut, brushes the lion's forehead, and proudly presents its work. The lion examines its perfectly rounded mane, then gives a vigorous shake of its head, making the golden fur expand into an enormous fluffy halo. The robot looks up at the result, pauses, and gives a satisfied thumbs-up. The camera slowly pulls backward, revealing the ridiculous hairstyle and the elegant barbershop surrounding them.
+
+overall_soundscape: Gentle clipper buzzing, soft falling fur, subtle mechanical servo movements, leather chair creaks, and the lion's deep breathing and low contented purr. No speech.
+
+non_diegetic_music: Playful vintage swing jazz with clarinet, upright bass, and light brushed drums. Instrumental only." data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/1492cf3ebce5ff45.mp4" data-title="Lion at the barber" data-type="video" style="--ar: 1.75" type="button">
+<span class="gal-media"><video data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/1492cf3ebce5ff45.mp4" loop="" muted="" playsinline="" poster="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/58d6dd545737b56e.jpg" preload="none"></video><span class="gal-inputs"></span></span>
+</button>
+<button aria-label="String trio" class="gal-tile gal-cut" data-i="11" data-inputs="[]" data-meta="2 steps · 1344×768 · 14 s" data-prompt="integrated_multimodal_description: [Shot 1] Whimsical cinematic realism. In an elegant vintage music room illuminated by warm candlelight, a fluffy orange cat sits upright on a velvet stool playing a tiny violin on the left, a polished silver robot plays a cello in the center, and a cheerful skeleton wearing a black bow tie plays a viola on the right. The trio performs lively Classical-era chamber music in the style of Mozart, with an elegant, playful melody and crisp rhythmic accompaniment. The scene opens in a medium-wide frontal shot showing all three musicians and their instruments. The camera slowly dollies closer toward the cat as it plays the melody with exaggerated elegance, while the robot maintains precise rhythm and the skeleton sways enthusiastically.
+
+[Shot 2] At 00:07.500, the camera cuts to a medium shot of the skeleton from a slight right-side angle, with the robot and cat still visible to its left in the background. The music grows more energetic, and the skeleton begins swaying dramatically with each phrase, its head bobbing enthusiastically to the rhythm. Its skull tilts comically sideways, and it briefly straightens its head with one hand before returning to the viola. The robot turns its head toward the skeleton with a puzzled expression, while the cat continues playing with complete seriousness. The camera gently pulls back to show the entire trio performing together.
+
+overall_soundscape: A clear acoustic string trio performing lively Mozart-style Classical chamber music. The violin carries a bright, playful melody, the viola provides flowing inner harmonies, and the cello plays a rhythmic bass accompaniment. Natural string articulation, coordinated bowing, and warm room reverberation. Subtle mechanical servo sounds from the robot and occasional soft bone rattles from the skeleton. No speech.
+
+non_diegetic_music: N/A" data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/282a4ceed7bd40be.mp4" data-title="String trio" data-type="video" style="--ar: 1.75" type="button">
+<span class="gal-media"><video data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/282a4ceed7bd40be.mp4" loop="" muted="" playsinline="" poster="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/268d68f70f66a675.jpg" preload="none"></video><span class="gal-inputs"></span></span>
+</button>
+</div>
+<button class="gal-open" type="button"><i class="fa-solid fa-up-right-and-down-left-from-center"></i> Open gallery · 12 videos</button>
+</div>
+</figure>
+<figure class="gal gal-collapsed" data-task="Text to video">
+<div class="gal-inner">
+<div class="gal-head"><span class="gal-title">Text to video · 4 steps</span><span class="gal-count">10 videos</span>
+<button aria-label="Full width / fold" class="cmp-icon-btn gal-toggle" type="button"><i class="fa-solid fa-up-right-and-down-left-from-center"></i><i class="fa-solid fa-down-left-and-up-right-to-center"></i></button></div>
+<div class="gal-cols">
+<button aria-label="Smartphone fight" class="gal-tile" data-i="0" data-inputs="[]" data-meta="4 steps · 768×1344 · 10 s" data-prompt="integrated_multimodal_description: [Shot 1] Live-action, raw handheld smartphone footage in bright midday sun with slightly overexposed highlights and mild rolling-shutter wobble, the phone held at chest height on a downtown sidewalk. In the left foreground, a taco truck with a red awning and a hand-painted sign reading &quot;TACOS EL REY&quot; stands at the curb, a short line of customers in front of its window, and a white delivery van is parked at the curb right behind it. His friend, a young man in a yellow t-shirt with a taco in one hand, stands at the center of the frame two meters ahead and grins into the lens. Behind him, a four-lane street crosses the frame, with a city bus stopped at a red light in the right lane at the right of the frame, and a glass-fronted office building rising six stories behind the bus, its upper floors reflecting a white sky. A bystander pushing a stroller walks along the sidewalk at the right edge. The camera shakes slightly. The friend with a cheerful, mouth-full voice (S1) says: &lt;d&gt;[English] Hi, everybody, I'm eating tacos. We're...&lt;/d&gt; His voice is suddenly interrupted by a loud explosion. The camera tilts up at fast speed. A sharp crack splits the air as a man in a black hoodie and white sneakers smashes through a sixth-floor window of the glass building across the street, trailing a blizzard of glass, and plummets onto the roof of the bus, which folds in the middle with a deep metallic groan as its windows blow out sideways. The camera whips right with large amplitude at fast speed, the image smearing and the autofocus hunting, and finds the bus at the right with the man in the black hoodie lying in the dented roof. The friend yells and drops his taco as the people in the taco line scream and dive behind parked cars, and the stroller bystander wheels it backward behind the truck. A woman in a red jacket and blue jeans drops from the same window and hits the road in front of the bus in a crouch, and the impact blasts a ring of dust, loose gravel and litter outward across the asphalt, cracks the road under her feet, her messy hair covering her face. The man in the black hoodie rips himself out of the bus roof, and the woman in the red jacket and the man in the black hoodie launch straight up between the buildings, the sidewalk slabs under both of them shattering and spraying upward. The camera tilts up with large amplitude at fast speed and the image blows out white in the glare as they rise, then the exposure drops and shows them far above the street, a red figure and a black figure colliding against the white sky in a flurry of blows, and each collision lands with a deep thunderclap boom. The two figures in the sky then crashes in to the building on the left. A man in a business suit runs across the foreground and slams into the phone, jolting the frame sideways. The filmer gasps, &lt;d&gt;[English] Oh my God, oh my God, run!&lt;/d&gt; The camera pans left with large amplitude at fast speed in a half-turn, sweeping past the taco truck, until it faces away from the street down the sidewalk, and the image tumbles and bounces as he sprints. Ahead of him, the sidewalk is full of people sprinting away in every direction: the friend in the yellow t-shirt running flat out ten meters ahead with both arms pumping, a woman dropping her shopping bag without breaking stride, and a man in a hat glancing back over his shoulder at the phone with a terrified face and running faster. Suddenly, the woman in the red jacket and the man in the black hoodie breaks out of the building on the right and crashes into the building wall on the left, with large blocks of debris falling down onto the sidewalk. The woman in the red jacket drives the man in the black hoodie down out of the sky and they crash together through the roof of the white van, and the shopfront windows and the running people ahead flash orange as a fireball of crumpled metal and flying crates erupts. A blast of hot air, dust and debris slams into the phone from behind, a hubcap and a splintered crate skid past on the pavement and bounce away down the sidewalk, and the image lurches forward into a hard tilt as the frame fills with dust.
+
+overall_soundscape: Wind distorts the phone microphone while a deafening crash of breaking glass rolls down the street. Screams and shouted panic rise from every direction and car alarms wail. Metal folds with a deep groan, and each collision in the sky lands with a heavy thunderclap boom. Running footsteps pound the pavement, a rising roar closes in from behind, and a final explosion of crumpling metal peaks with a hard blast of wind and cuts off into a muffled ringing.
+
+non_diegetic_music: N/A" data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/7821ced4b18ccda8.mp4" data-title="Smartphone fight" data-type="video" style="--ar: 0.5714" type="button">
+<span class="gal-media"><video data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/7821ced4b18ccda8.mp4" loop="" muted="" playsinline="" poster="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/93e0a3061c731a30.jpg" preload="none"></video><span class="gal-inputs"></span></span>
+</button>
+<button aria-label="Castle siege dragon" class="gal-tile" data-i="1" data-inputs="[]" data-meta="4 steps · 1344×768 · 14 s" data-prompt="integrated_multimodal_description: [Shot 1] Epic live-action fantasy war film. At dusk, a massive stone castle stands under siege as flaming catapult projectiles arc across the sky and explode against the battlements. A female knight in weathered silver armor runs along the top of the wall through smoke, sparks, and falling embers, carrying a sword and shield. Soldiers rush past her in panic while archers fire from behind cover. The camera follows her in a fast handheld tracking shot along the battlements. As she runs, an alarmed soldier shouts from off to the side (S2): &lt;d&gt;[English] Dragon! Dragon above the east wall!&lt;/d&gt; The knight looks up and shouts back with force (S1): &lt;d&gt;[English] Hold your ground! Archers, ready!&lt;/d&gt;
+
+[Shot 2] At 00:04.500, the camera cuts wide as a gigantic black dragon descends through the smoke-filled sky and lands heavily on a tower, crushing stone beneath its claws. The impact throws rubble across the battlements. The knight slides under falling debris, regains her footing, and charges toward the beast while soldiers scatter around her. The dragon opens its jaws and unleashes a sweeping stream of fire across the wall, forcing several soldiers to dive for cover. Amid the chaos, another soldier yells in fear (S3): &lt;d&gt;[English] Fall back! Fall back!&lt;/d&gt; The knight shouts over the flames (S1): &lt;d&gt;[English] No retreat! Keep firing!&lt;/d&gt;
+
+[Shot 3] At 00:08.500, the camera cuts to a low-angle shot beside the knight as she sprints up a collapsed section of masonry and leaps from a broken parapet onto the dragon’s neck. She drives her sword downward between its armored scales while the dragon thrashes violently, beating its wings and sending torn banners, rubble, and sparks into the air. Clinging tightly with one hand and striking with the other, she yells fiercely (S1): &lt;d&gt;[English] Hold the line!&lt;/d&gt; The dragon roars loudly but does not speak.
+
+[Shot 4] At 00:12.000, the dragon launches into the air with the knight clinging to its back. The camera circles around them as they rise above the burning castle and battlefield below. Fires spread across rooftops, smoke billows upward, and torn flags whip in the wind against the orange-red sunset sky. The knight braces herself against the dragon’s scales and shouts one final command toward the soldiers below (S1): &lt;d&gt;[English] Protect the gate!&lt;/d&gt; The dragon roars again as it twists violently in the sky.
+
+overall_soundscape: Explosions, crackling fire, dragon roars, clashing weapons, shouted battle commands, crumbling stone, heavy wingbeats, and rushing wind at high altitude.
+
+non_diegetic_music: Large-scale orchestral battle score with pounding drums, brass swells, and fast string ostinatos, building in intensity as the dragon takes flight." data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/fba37ba925e107f8.mp4" data-title="Castle siege dragon" data-type="video" style="--ar: 1.75" type="button">
+<span class="gal-media"><video data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/fba37ba925e107f8.mp4" loop="" muted="" playsinline="" poster="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/9261301c762b9377.jpg" preload="none"></video><span class="gal-inputs"></span></span>
+</button>
+<button aria-label="Rainy night pursuit" class="gal-tile" data-i="2" data-inputs="[]" data-meta="4 steps · 1536×672 · 14 s" data-prompt="integrated_multimodal_description: [Shot 1] Live-action, cinematic, night in pouring rain on a three-lane downtown avenue, a low handheld tracking shot at bumper height races three meters behind an orange low-slung supercar in the left lane and a red mid-engine supercar in the right lane, both cars moving away from the camera, their taillights streaking and rooster tails of spray whipping into the lens, neon signs and lit storefronts streaking past in long horizontal smears on both sides. Police sirens blare in the distance behind the camera. The camera shakes strongly. A white box truck appears ahead in the center lane, growing huge in a half-second, and both cars split around it without braking, the orange one diving left and the red one diving right. The truck's horn blasts. [Shot 2] At 00:02.500, the camera cuts to a tight shot through the rain-streaked windshield of a black-and-white police muscle car with a long hood, night, from a dash-mounted angle looking out past the officer's knuckles white on the steering wheel at the bottom of the frame. The car's own siren rings loud directly overhead, filling the cabin. Through the glass, the white flank of the box truck rushes at the windshield and whips past the right edge in a blur as the officer swerves left, and the two supercars' taillights reappear ahead, already small and pulling away down the wet night avenue. The officer with a hoarse, furious, shouting voice (S1) yells: &lt;d&gt;[English] They're splitting up, stay on the red one!&lt;/d&gt; The camera shakes strongly as the muscle car accelerates. [Shot 3] At 00:05.000, the camera cuts to a handheld shot racing behind the red car at night as it dives off the avenue into a narrow alley between two brick buildings, dumpsters and stacked pallets streaking past on both sides close enough to scrape, a single bare bulb on the left wall whipping past. Police sirens echo off the brick walls behind the camera, muffled but getting closer. The car's brake lights never come on. A chain-link fence fills the end of the alley. The red car punches through the fence without slowing, wire and posts bursting apart, and launches off a loading-dock ramp, the camera following it off the edge and tilting up as the car rises against the dark night sky. [Shot 4] At 00:08.500, the camera cuts to a low handheld tracking shot at night racing alongside the orange car on a wet cross street, close enough to see rain beading on the glass and neon reflections sliding across the wet bodywork, the camera shaking strongly as lit shopfronts, parked cars and lampposts whip past in the background at high speed, their lights streaking. The red car drops in from above at the left edge of the frame, slams onto the road with sparks bursting from its undercarriage, and slides into the lane beside the orange car's tail, its front splitter crumpled and dragging. Through the red car's wet windshield, the woman driver in sunglasses and a red racing jacket grips the wheel. The woman with a breathless, reckless, laughing voice (S2) shouts: &lt;d&gt;[English] Still here!&lt;/d&gt; Behind and between the two cars, the police muscle car's headlights and red and blue strobes appear, with three police SUVs fanning out behind it, all lights flashing and painting the wet night road, their sirens growing louder and overlapping as they close the gap. [Shot 5] At 00:12.000, the camera cuts to a low handheld shot at night racing three meters behind the two supercars as they barrel toward the dark mouth of a highway tunnel under a concrete overpass, the orange one at the left and the red one at the right with sparks still streaming from its splitter, wet tunnel walls closing in on both sides. Police sirens blare behind the camera and begin bouncing off the tunnel entrance. Both cars plunge into the tunnel side by side, their engines roaring off the concrete, and the police muscle car and three SUVs flood in behind them a second later, their red and blue strobes painting the tunnel walls and ceiling in rapid pulses as every taillight shrinks into the dark.
+
+overall_soundscape: Engines roar at staggered pitches with the nearest car always loudest, shifting as the camera changes position. Rain hammers the lens and tires hiss and aquaplane at high speed. Police sirens blare continuously, distant at first and building to a layered chorus by the final shot. The chain-link fence tears apart with a sharp metallic rip and the red car's undercarriage slams the road with a heavy bang on landing. The tunnel entrance swallows the sound into a deep, compressed roar.
+
+non_diegetic_music: N/A" data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/dfec4911a5e18f58.mp4" data-title="Rainy night pursuit" data-type="video" style="--ar: 2.2857" type="button">
+<span class="gal-media"><video data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/dfec4911a5e18f58.mp4" loop="" muted="" playsinline="" poster="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/2c191a85bbcf0be5.jpg" preload="none"></video><span class="gal-inputs"></span></span>
+</button>
+<button aria-label="Night pit stop" class="gal-tile" data-i="3" data-inputs="[]" data-meta="4 steps · 1344×768 · 8 s" data-prompt="integrated_multimodal_description: [Shot 1] Live-action, cinematic, cold night-race floodlights over a wet pit lane, a wide side-on shot at chest height frames a long-tailed endurance prototype in blue and white livery with its nose pointing left, rolling to a stop on its painted box at the center of the frame, its helmeted driver still seated in the cockpit. Mechanics in matching blue race suits and helmets crouch at all four wheels, each holding a wheel gun, with a fresh wheel waiting on the ground beside each one. A team manager in a headset stands at the pit wall in the right foreground. The camera holds a static shot. The car lifts a hand's height off the ground and the four wheel guns whine as the nuts come off, and the mechanics pull all four old wheels from the car and roll them aside, leaving four bare axles. The team manager with a loud, steady, commanding voice (S1) shouts: &lt;d&gt;[English] Go, go, go!&lt;/d&gt; [Shot 2] At 00:03.000, the camera cuts to a close-up of the bare front-left axle, with no wheel mounted on it, while the blurred blue car body and the lit pit lane fill the background. A mechanic's gloved hands enter from the right edge of the frame and push a fresh wheel onto the axle, and his gun spins the nut tight with a whine before he raises his hand. In the background, all four mechanics raise their hands in unison, the car drops back to the ground, and it launches forward out of the frame to the left.
+
+overall_soundscape: Wheel guns scream in rapid bursts and the old wheels clatter onto the wet ground. The car drops with a hard thump and the engine roars away.
+
+non_diegetic_music: N/A" data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/3b0ffad0a1f7a2d7.mp4" data-title="Night pit stop" data-type="video" style="--ar: 1.75" type="button">
+<span class="gal-media"><video data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/3b0ffad0a1f7a2d7.mp4" loop="" muted="" playsinline="" poster="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/7166b99c4708ec8e.jpg" preload="none"></video><span class="gal-inputs"></span></span>
+</button>
+<button aria-label="Lion dance on poles" class="gal-tile" data-i="4" data-inputs="[]" data-meta="4 steps · 1344×768 · 5 s" data-prompt="integrated_multimodal_description: [Shot 1] Live-action, cinematic, golden festival light in a courtyard hung with red lanterns, a wide shot at ground level frames seven steel poles of varied heights rising from the stone ground across the frame, a red-and-gold lion dance costume with two performers inside standing on the shortest pole at the left. At the far left foreground, a drummer in a black tunic beats a large barrel drum. The camera tilts up with medium amplitude at slow speed as the lion crouches, then leaps from pole to pole toward the tallest pole at the right, its tail whipping behind it and its mane flaring out. The drummer with a loud, rough, rhythmic voice (S1) shouts: &lt;d&gt;[Mandarin] 起!&lt;/d&gt; [Shot 2] At 00:03.000, the camera cuts to a medium close-up from below of the lion standing on the tallest pole at the right, its head turned toward the camera and its mouth opening to unfurl a red banner reading &quot;发财&quot; that drops down beside its jaw, while the crowd's lanterns blur behind it.
+
+overall_soundscape: A heavy drum beat and bright cymbal crashes drive a steady rhythm that quickens during the leaps. Feet land with a soft metallic thud on each steel pole and the costume's fabric whips through the air.
+
+non_diegetic_music: N/A" data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/9a588c4d6bd6ea09.mp4" data-title="Lion dance on poles" data-type="video" style="--ar: 1.75" type="button">
+<span class="gal-media"><video data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/9a588c4d6bd6ea09.mp4" loop="" muted="" playsinline="" poster="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/94cac789dd50c8f2.jpg" preload="none"></video><span class="gal-inputs"></span></span>
+</button>
+<button aria-label="Anime basketball" class="gal-tile" data-i="5" data-inputs="[]" data-meta="4 steps · 1536×672 · 5 s" data-prompt="integrated_multimodal_description: [Shot 1] 2D-animated Japanese anime style with bold speed lines and warm orange sunset light, a wide shot at court level frames an outdoor basketball court behind a chain-link fence, a point guard in a white number 7 jersey at the left of the frame dribbling toward a hoop at the right edge, with a defender in a red number 4 jersey standing directly in front of him. On the courtside bench at the far left, a teammate in a hoodie leans forward. The camera tracks right at fast speed as the point guard slams a crossover dribble from his right hand to his left, the defender stumbling and falling to the ground, and he surges forward and leaps. The teammate on the bench with a loud, hoarse, excited voice (S1) shouts: &lt;d&gt;[Japanese] 行け、七番!&lt;/d&gt; [Shot 2] At 00:02.500, the camera cuts to a low angle looking up from beneath the hoop, as the point guard slams the ball down through the rim with both hands, the rim shaking, the net whipping upward, and the orange sun blazing directly behind the backboard.
+
+overall_soundscape: Sneakers squeak and the ball pounds the asphalt in a rapid rhythm as the defender's palms slap the ground. The rim rattles with a metallic clang and the net snaps with a sharp whip.
+
+non_diegetic_music: A fast electric guitar riff and a driving drum kit play at an upbeat tempo, with a rising cymbal swell into the dunk." data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/ebd7cac2e59021d5.mp4" data-title="Anime basketball" data-type="video" style="--ar: 2.2857" type="button">
+<span class="gal-media"><video data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/ebd7cac2e59021d5.mp4" loop="" muted="" playsinline="" poster="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/01c1f2d9b3c97079.jpg" preload="none"></video><span class="gal-inputs"></span></span>
+</button>
+<button aria-label="1940s cartoon" class="gal-tile gal-cut" data-i="6" data-inputs="[]" data-meta="4 steps · 1184×896 · 10 s" data-prompt="integrated_multimodal_description: [Shot 1] 1940s American cel animation with visible film grain, slight frame flicker, thick black ink outlines, and flat gouache-painted backgrounds with soft edges, shot on twos. A wide shot of a simple kitchen with a pale green wall, a tan counter along the back, a black cast-iron stove at the right with a tall silver pipe going up, and a red and white checkered floor. A small round-headed white rabbit in blue overalls stands on the counter at the center-left, holding a carrot nearly as big as itself. A tall skinny orange fox in a black bow tie creeps in through an open door at the right, hunched over with its long nose pointing at the rabbit, its legs stretching in a long exaggerated tiptoe. The camera holds a static shot. The fox lunges across the frame with its whole body stretching into a long arc. The rabbit drops through an open drawer below it and the fox sails past and crashes snout-first into a stack of tin pans on the counter, the pans flying up and landing one by one on the fox's head, stacking into a tall tower on top of its skull. The fox stands there wobbling under the pans with its eyes spinning in opposite directions. [Shot 2] At 00:03.500, the camera cuts to a wide shot of the full kitchen, static camera. The rabbit sits on the windowsill at the left, nibbling the carrot with its legs dangling. The fox shakes the pans off its head, spots the rabbit, and charges across the checkered floor on all fours toward the windowsill. The rabbit finishes the carrot, waves at the fox, and hops backward out the open window. The fox dives headfirst through the window after it and disappears completely outside. A loud crash and a splash come from outside. [Shot 3] At 00:07.000, the camera cuts to a wide shot of the outside of the house, static shot. A white picket fence runs across the background with green grass behind it. Below the kitchen window, the fox lies flat on its back in a muddy brown puddle with small yellow birds circling its head and its eyes spinning. The rabbit sits on the windowsill above the fox, legs dangling outside, nibbling a new carrot and looking down at the fox. The camera holds a static shot. A hand-painted iris wipe closes to a small circle at the center of the frame and holds for a beat before closing fully to black.
+
+overall_soundscape: A xylophone plays rapid ascending notes during the tiptoe, a loud clang for each pan landing on the fox's head, and fast footstep sounds as the fox charges across the floor. The window slams shut with a sharp wooden clap. A single sad tuba note plays on the iris wipe.
+
+non_diegetic_music: A small jazz combo with a muted trumpet, a standup bass, a snare brush, and a clarinet playing a fast bouncy chase melody that follows the action, pausing on each impact and restarting with a pickup note." data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/509d473806a3e6c3.mp4" data-title="1940s cartoon" data-type="video" style="--ar: 1.3214" type="button">
+<span class="gal-media"><video data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/509d473806a3e6c3.mp4" loop="" muted="" playsinline="" poster="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/e1270682e09270c7.jpg" preload="none"></video><span class="gal-inputs"></span></span>
+</button>
+<button aria-label="Figure skating" class="gal-tile gal-cut" data-i="7" data-inputs="[]" data-meta="4 steps · 1536×672 · 5 s" data-prompt="integrated_multimodal_description: [Shot 1] Live-action, cinematic, cold white arena lighting with a single warm spotlight on the ice, a wide shot at boards level frames a female figure skater in a dark blue costume with silver sequins at the center of the rink, with the blurred crowd in dark tiers behind the boards. A solo piano waltz from the arena speakers plays at a moderate tempo. The camera tracks to the right at fast speed alongside her as she glides backward across the ice, bends her knees, steps forward onto her left outside edge, and launches into a triple axel, spinning three and a half times with her arms pulled tight against her chest. She lands on her right leg with her arms flung wide, a plume of fine ice crystals spraying from her blade across the lower foreground. No one speaks.
+
+overall_soundscape: Blades hiss steadily over the ice and the takeoff lands with a sharp cut and scrape. A wave of applause rises from the crowd as she finishes.
+
+non_diegetic_music: N/A" data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/202cc7da27b4b3f3.mp4" data-title="Figure skating" data-type="video" style="--ar: 2.2857" type="button">
+<span class="gal-media"><video data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/202cc7da27b4b3f3.mp4" loop="" muted="" playsinline="" poster="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/c82b2e96b24453e6.jpg" preload="none"></video><span class="gal-inputs"></span></span>
+</button>
+<button aria-label="Wingsuit over the Alps" class="gal-tile gal-cut" data-i="8" data-inputs="[]" data-meta="4 steps · 1536×672 · 14 s" data-prompt="integrated_multimodal_description: [Shot 1] Photorealistic aerial documentary footage in the Swiss Alps at sunrise. A professional wingsuit pilot in a bright orange suit stands at the edge of a towering limestone cliff, overlooking a breathtaking valley filled with low morning clouds. The pilot leaps forward and drops vertically before spreading their arms and legs, the wingsuit inflating as they transition into stable horizontal flight. The camera follows closely from another wingsuit flyer, capturing the sudden acceleration and immense scale of the mountains.
+
+[Shot 2] At 00:04.000, the camera cuts to a breathtaking first-person perspective from the pilot's helmet as they fly just above a steep rocky ridge, passing enormous jagged stone formations at incredible speed. The terrain rushes beneath them while the valley opens up ahead. They bank sharply left, skimming past a cliff face before diving into a narrow mountain gap.
+
+[Shot 3] At 00:09.000, a wide aerial tracking shot reveals the tiny orange wingsuit threading through a dramatic canyon between sheer rock walls. The pilot emerges into brilliant sunlight above a blanket of clouds, spreading their arms wide as the camera sweeps around them. The mountains glow gold in the distance.
+
+overall_soundscape: Calm, peaceful.
+
+non_diegetic_music: Epic synthesizer music with deep bass, building as the pilot emerges above the clouds." data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/f5cc3e0f6e4779b5.mp4" data-title="Wingsuit over the Alps" data-type="video" style="--ar: 2.2857" type="button">
+<span class="gal-media"><video data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/f5cc3e0f6e4779b5.mp4" loop="" muted="" playsinline="" poster="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/6ea7691b33a35311.jpg" preload="none"></video><span class="gal-inputs"></span></span>
+</button>
+<button aria-label="Jungle temple collapse" class="gal-tile gal-cut" data-i="9" data-inputs="[]" data-meta="4 steps · 1344×768 · 14 s" data-prompt="integrated_multimodal_description: [Shot 1] Cinematic adventure film in a dense tropical jungle at golden hour. A treasure hunter holding a glowing relic sprints through the interior of an ancient stone temple as the floor collapses behind him. Vines swing from the ceiling, dust pours through cracks, and carved statues topple as the entire structure begins to break apart. The camera follows him in a rapid handheld shot from the front as he runs toward camera.
+
+[Shot 2] At 00:03.500, he leaps over a widening chasm in the temple floor and lands hard on a crumbling platform. A huge stone guardian statue awakens behind him, smashing through a wall in a shower of rock fragments. He glances back in panic and mutters (S1): &lt;d&gt;[English] That was a terrible idea.&lt;/d&gt;
+
+[Shot 3] At 00:07.500, the camera cuts to a sweeping side shot as he slides down a collapsing staircase, grabs a hanging vine, and swings across a chamber filled with falling columns and clouds of dust. Sunbeams cut through the debris-filled air while the glowing relic pulses brightly in his hand.
+
+[Shot 4] At 00:11.500, he bursts out of the temple entrance just as the entire structure collapses behind him into the jungle canopy. He tumbles down mossy steps, regains his footing, and turns to watch a shockwave of dust and birds explode outward into the orange sunset sky.
+
+overall_soundscape: Cracking stone, falling debris, rushing footsteps, jungle birds scattering, rumbling collapse, and the echoing impact of huge stone blocks.
+
+non_diegetic_music: Fast-paced orchestral adventure music with driving percussion, urgent brass, and soaring strings." data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/b351b2f70f99f431.mp4" data-title="Jungle temple collapse" data-type="video" style="--ar: 1.75" type="button">
+<span class="gal-media"><video data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/b351b2f70f99f431.mp4" loop="" muted="" playsinline="" poster="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/ce8c4fa5b090e8b0.jpg" preload="none"></video><span class="gal-inputs"></span></span>
+</button>
+</div>
+<button class="gal-open" type="button"><i class="fa-solid fa-up-right-and-down-left-from-center"></i> Open gallery · 10 videos</button>
+</div>
+</figure>
+<figure class="gal gal-collapsed" data-task="Image to video">
+<div class="gal-inner">
+<div class="gal-head"><span class="gal-title">Image to video</span><span class="gal-count">3 videos</span>
+<button aria-label="Full width / fold" class="cmp-icon-btn gal-toggle" type="button"><i class="fa-solid fa-up-right-and-down-left-from-center"></i><i class="fa-solid fa-down-left-and-up-right-to-center"></i></button></div>
+<div class="gal-cols">
+<button aria-label="Basketball music video" class="gal-tile" data-i="0" data-inputs='[{"label":"First frame","src":"https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/95816380972e28a4.jpg"}]' data-meta="4 steps · 1344×768 · 10 s" data-prompt='For the target video, at 0.00 seconds into the target video, &lt;Picture 1&gt; (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action, studio music video with bright flat lighting, the young man shown in &lt;Picture 1&gt; in a black turtleneck sweater with white suspenders, grey trousers, black shoes, and a silver chain necklace, mid-dribble with a basketball in his right hand, leaning to his right with his left hand extended, preserving his pose and the studio set: a white wall with a diagonal cyan and blue stripe on the left and a blue logo with "100" at the upper right, light wooden floor. The camera holds a static shot. He crosses the ball between his legs to his left hand, spins on his left foot, and transitions the spin directly into a body roll, letting the ball roll down his extended right arm from shoulder to fingertips. [Shot 2] At 00:02.000, the camera cuts to a low-angle medium shot from floor level looking up at him, same studio. He bounces the ball hard off the floor, catches it behind his back, and hits a sharp isolation with his chest popping forward and his head snapping to the right on the beat. He rolls the ball across the back of his neck from his right shoulder to his left shoulder while stepping into a smooth moonwalk backward across the wooden floor. [Shot 3] At 00:04.500, the camera cuts to a wide shot from the front, same studio, his full body visible. He tosses the ball straight up above his head, drops into a fast footwork sequence with his arms loose at his sides, hitting sharp angles with his knees and elbows on each beat, then catches the ball without looking up as it drops back into his right hand. [Shot 4] At 00:07.000, the camera cuts to a tight medium shot from the waist up, slightly to his left. He holds the ball out in his left hand, spins it on his index finger, and leans his head toward it as if listening to it. He flicks the spinning ball up off his finger, lets it bounce once, and catches it in a cradle against his chest while hitting a wave that rolls from his right hand through his shoulders to his left hand. [Shot 5] At 00:09.500, the camera cuts to a wide shot from a high angle looking down at him and the floor. He drops the ball and lets it bounce away to the left. Both hands free now, he launches into a full dance break: a fast tutting sequence with his hands and arms making sharp geometric frames in front of his face, then a drop to one knee, then he pops back up into a full spin. The ball rolls back into the frame from the left and he stops it under his foot without looking down. [Shot 6] At 00:12.500, the camera cuts to a medium shot from the front at chest height. He flips the ball up off his foot with a kick, catches it in his right hand above his head, and freezes in a pose: right arm raised holding the ball, left arm extended to the side, chin tilted up, feet crossed. He holds the freeze as the music ends. He breaks the pose with a grin.
+
+overall_soundscape: The basketball pounds the wooden floor with a sharp, rhythmic bounce that stays on beat. Sneakers squeak on the wood during the footwork and the spins. The ball rolls with a low rumble when it leaves his hands.
+
+non_diegetic_music: A K-pop beat at about 120 beats per minute with a punchy kick drum, snappy snare claps, a bright synthesizer melody, and a deep 808 bass line. The beat drops out for the ball spin in shot 4, then comes back hard for the dance break in shot 5.' data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/fe1a33aa6f133201.mp4" data-title="Basketball music video" data-type="video" style="--ar: 1.75" type="button">
+<span class="gal-media"><video data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/fe1a33aa6f133201.mp4" loop="" muted="" playsinline="" poster="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/a230879e87815a61.jpg" preload="none"></video><span class="gal-inputs"><img alt="First frame" loading="lazy" src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/95816380972e28a4.jpg" title="First frame"/></span></span>
+</button>
+<button aria-label="Distracted boyfriend" class="gal-tile" data-i="1" data-inputs='[{"label":"First frame","src":"https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/56796ff536cd4c9b.jpg"}]' data-meta="2 steps · 1344×768 · 5 s" data-prompt="For the target video, at 0.00 seconds into the target video, &lt;Picture 1&gt; (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action, candid street photography look with shallow depth of field, the three people shown in &lt;Picture 1&gt; walk along a sunlit European city street, preserving their exact positions: the woman in the red sleeveless top at the left foreground walking away from the camera, the young man in the blue plaid short-sleeve shirt at the center with his head turned back over his left shoulder toward the woman in red, and his girlfriend in the light blue sleeveless top at the right, staring at him with her mouth open in disbelief. The blurred stone buildings and warm afternoon light are preserved. The camera holds a static shot. The man's head keeps turning further toward the woman in red, his whole upper body twisting now, and he stumbles slightly on the pavement as he stops watching where he's walking. His girlfriend's expression sharpens, she yanks her hand free from his and smacks him on the upper arm with her open palm. The girlfriend with an offended, sharp, loud voice (S1) says: &lt;d&gt;[Spanish] ¿En serio?&lt;/d&gt; He flinches and snaps his head back toward her, raising both hands in front of his chest. The woman in red glances back over her right shoulder with a small smirk and keeps walking out of the left edge of the frame.
+
+overall_soundscape: Footsteps on stone pavement, distant city traffic, the slap of a palm on a cloth sleeve, and a faint murmur of pedestrians in the background.
+
+non_diegetic_music: N/A" data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/d4d4236867db5c45.mp4" data-title="Distracted boyfriend" data-type="video" style="--ar: 1.75" type="button">
+<span class="gal-media"><video data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/d4d4236867db5c45.mp4" loop="" muted="" playsinline="" poster="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/cee3cb5de0cc8dbb.jpg" preload="none"></video><span class="gal-inputs"><img alt="First frame" loading="lazy" src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/56796ff536cd4c9b.jpg" title="First frame"/></span></span>
+</button>
+<button aria-label="Waking up" class="gal-tile" data-i="2" data-inputs='[{"label":"First frame","src":"https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/e722544890cc43e8.jpg"}]' data-meta="2 steps · 768×1344 · 10 s" data-prompt="For the target video, at 0.00 seconds into the target video, &lt;Picture 1&gt; (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action, raw smartphone selfie footage looking down at the man shown in &lt;Picture 1&gt; lying in bed, preserving his position: shirtless with messy dark hair sticking up, half-open squinting eyes, flushed face, head on a white pillow against a dark headboard, a beige blanket across his lower chest. The room is dark. The camera is mostly steady with a faint lazy drift. He blinks slowly, smacks his lips, and starts to mumble. The man with a groggy, hoarse, barely awake voice (S1) says: &lt;d&gt;[English] What time is it...&lt;/d&gt; The camera drifts slowly to the right toward the nightstand and finds a large grey tabby cat sitting upright on the nightstand staring directly into the lens, its face inches away. The grey cat lets out a short, loud meow. The camera drifts back to his own squinting face. He frowns. The camera drifts slowly to the left. A second cat, black and white, sits on the pillow right next to his head, staring at him and purring. The camera drifts further left. A third cat, orange, sits on the floor by the door, looking up at the lens. The camera drifts back to his own face. The man with a confused, still half-asleep voice (S1) says: &lt;d&gt;[English] I don't own a cat.&lt;/d&gt; [Shot 2] At 00:05.500, the camera cuts to a selfie angle at arm's length as he sits up in bed, the beige blanket pooled around his waist, his messy hair and bewildered face at the center of the frame. The room is now dimly lit by early morning light through a window at the right. Behind him on the bed, seven or eight cats of different colors and sizes sit in a loose group on the sheets and pillows, all perfectly still, all staring at him. One on the headboard. One on each nightstand. He slowly turns the camera around to show the cats and drifts across them. Two of the cats meow at the same time. He turns the camera back to his own face. His expression has not changed. The man with a flat, defeated, still groggy voice (S1) says: &lt;d&gt;[English] OK.&lt;/d&gt; The orange cat at the foot of the bed stands up, walks across the blanket, sits on his lap, and meows once directly up at the lens.
+
+overall_soundscape: Sheets rustle as he shifts in bed. Soft purring grows louder as the camera reveals more cats. Cats meow at different pitches throughout, some short and sharp, some drawn out. A cat on the nightstand knocks something small off the edge and it clinks on the floor. The orange cat's paws pad softly across the blanket.
+
+non_diegetic_music: N/A" data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/cc3d07b0b8362ea0.mp4" data-title="Waking up" data-type="video" style="--ar: 0.5714" type="button">
+<span class="gal-media"><video data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/cc3d07b0b8362ea0.mp4" loop="" muted="" playsinline="" poster="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/3bc4eafa51e929bd.jpg" preload="none"></video><span class="gal-inputs"><img alt="First frame" loading="lazy" src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/e722544890cc43e8.jpg" title="First frame"/></span></span>
+</button>
+</div>
+</div>
+</figure>
+<figure class="gal gal-collapsed" data-task="First and last frame to video">
+<div class="gal-inner">
+<div class="gal-head"><span class="gal-title">First and last frame to video</span><span class="gal-count">2 videos</span>
+<button aria-label="Full width / fold" class="cmp-icon-btn gal-toggle" type="button"><i class="fa-solid fa-up-right-and-down-left-from-center"></i><i class="fa-solid fa-down-left-and-up-right-to-center"></i></button></div>
+<div class="gal-cols">
+<button aria-label="Woman yelling at a cat" class="gal-tile" data-i="0" data-inputs='[{"label":"First frame","src":"https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/187536b48a91dd93.jpg"},{"label":"Last frame","src":"https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/c398585f02539e38.jpg"}]' data-meta="2 steps · 1344×768 · 10 s" data-prompt="How the reference pictures align with the target video — &lt;Picture 1&gt; (from [Shot 1]) aligns with the 0.00-second mark of the target video; &lt;Picture 2&gt; (from [Shot 2]) aligns with the 10.00-second mark of the target video.
+
+integrated_multimodal_description: [Shot 1] Live-action, reality TV look with shallow depth of field, the scene shown in &lt;Picture 1&gt; at an outdoor restaurant patio in warm afternoon sunlight, preserving all positions: the blonde woman in the black sleeveless top at the center-left, mouth wide open and right arm extended pointing toward the camera, pearl bracelets on her wrist, a small white fluffy dog on her lap, and the dark-haired woman in the beige lace top behind her at the right, gripping her arm and looking alarmed. A marble table in the foreground holds a green salad plate, a glass of white wine, water glasses, and white hydrangeas. Diners sit in soft focus behind a black iron railing in the background. The camera holds a static shot. The blonde woman leans further forward, her pointing finger jabbing the air, and she slams her other hand flat on the table, rattling the glasses and sloshing wine. The blonde woman with a loud, high, furious voice (S1) shouts: &lt;d&gt;[English] I had a meeting on Zoom and you walked across the keyboard!&lt;/d&gt; [Shot 2] At 00:05.000, the camera cuts to a dim indoor restaurant booth, where the white cat shown in &lt;Picture 2&gt; sits behind a dark table in a dark leather booth seat, its head just above table height. A man walks into the frame from the right edge and pets the cat's head as the cat meows quietly, and then the man puts his hand on the chair above the cat. Canned sitcom laughter. The camera holds a static shot. The cat blinks once, slowly, and the laughter dies down. Its left ear flattens back. It looks down at the salad, then back up at the camera with the same flat expression. The scene settles into the exact composition, lighting, and framing of &lt;Picture 2&gt;.
+
+overall_soundscape: Outdoor patio ambience with clinking glasses, distant conversation, and birds in the background during the first shot. A hand slaps the marble table with a sharp smack and wine sloshes in the glass. The small dog barks in sharp, rapid bursts. After the cut, the sound drops to a quiet indoor room with faint restaurant murmur. Two bursts of canned sitcom studio audience laughter play, the first loud and long on the cut, the second shorter after the cat looks back up.
+
+non_diegetic_music: N/A" data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/f05b3eb514243a5e.mp4" data-title="Woman yelling at a cat" data-type="video" style="--ar: 1.75" type="button">
+<span class="gal-media"><video data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/f05b3eb514243a5e.mp4" loop="" muted="" playsinline="" poster="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/093d070f4ec6edca.jpg" preload="none"></video><span class="gal-inputs"><img alt="First frame" loading="lazy" src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/187536b48a91dd93.jpg" title="First frame"/><img alt="Last frame" loading="lazy" src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/c398585f02539e38.jpg" title="Last frame"/></span></span>
+</button>
+<button aria-label="Hypercar transformation" class="gal-tile" data-i="1" data-inputs='[{"label":"First frame","src":"/assets/img/p1_08.jpg"},{"label":"Last frame","src":"/assets/img/p1_01.jpg"}]' data-meta="4 steps · 1536×672 · 14 s" data-prompt="How the reference pictures align with the target video — &lt;Picture 1&gt; (from [Shot 1]) aligns with the 0.00-second mark of the target video; &lt;Picture 2&gt; (from [Shot 3]) aligns with the 15.00-second mark of the target video.
+
+integrated_multimodal_description: [Shot 1] Live-action, cinematic motorsport footage. A blue-and-white hypercar with a massive rear wing and glowing red taillights drives uphill on the Spa-Francorchamps racing circuit, beginning in the exact rear-view composition established by &lt;Picture 1&gt;. The car maintains a steady, relatively low-motion pace as it follows the curve of the track, with occasional bright sparks scattering from its underbody. The camera follows from a low rear tracking angle, preserving the racetrack environment and the car's distinctive aerodynamic design. [Shot 2] At 00:02.500, the camera cuts to a dramatic low-angle side tracking shot of the same hypercar accelerating aggressively through a sweeping high-speed corner. The car hugs the asphalt as its suspension compresses under cornering forces, its wheels spinning rapidly. The camera races alongside the vehicle at fast speed, then sweeps around toward its front three-quarter angle, with the surrounding barriers, trees, and asphalt streaking past in powerful motion blur. As the car charges through the corner, a spectacular transformation begins at its front bumper: the blue-and-white paint suddenly fractures and peels away in hundreds of sharp, lightweight fragments, exposing a vivid red-and-black livery underneath. The stripping effect rapidly travels from front to rear, sweeping across the hood, front fenders, doors, roof, rear quarter panels, and finally the massive rear wing. The paint fragments are violently carried backward by the rushing airflow, spinning and scattering into long turbulent trails behind the speeding car. Throughout the transformation, the car continues accelerating and carving through the corner at full speed, its tires gripping the asphalt and body leaning under intense lateral forces. The camera keeps pace with the racing action, dynamically sweeping alongside and around the car, capturing the transformation from changing angles without slowing down. As the last fragments tear away from the rear wing, the now entirely red-and-black hypercar rockets past the camera and disappears around the bend. All motion plays at natural real-time racing speed, with no slow motion, freeze frames, or pauses during the transformation. [Shot 3] At 00:10.000, the camera cuts to a dark, spacious motorsport garage where the transformed red-and-black McLaren race car is parked under dramatic overhead lighting. The camera begins at a high three-quarter front angle, revealing its aggressive aerodynamic bodywork and large rear wing. Both dihedral doors rise smoothly upward, revealing the cockpit. The camera slowly pulls out with small amplitude, settling into a high-angle composition centered on the red McLaren with both doors fully raised. By 15.00 seconds, the camera framing, lighting, car position, and open-door configuration precisely match &lt;Picture 2&gt;.
+
+overall_soundscape: A powerful racing engine hums steadily during the opening shot, accompanied by tire noise, rushing wind, and brief metallic scraping sounds. During the high-speed corner, the engine screams through rapid gear changes, tires roar against the asphalt, and wind rushes violently past the camera. The paint transformation produces a rapid succession of sharp cracking, tearing, and fluttering sounds, with fragments whipping through the air behind the car. The engine crescendos as the car races past the camera. In the final garage shot, the ambience becomes quiet and controlled, with subtle room echo and soft mechanical whirring as the doors open.
+
+non_diegetic_music: High-energy cinematic electronic music with aggressive synthesizer bass and driving percussion. The rhythm builds rapidly as the car enters the corner, with sharp electronic accents synchronized to the cascading paint fragments. The music maintains its fast tempo and intensity throughout the transformation, culminating in a powerful bass impact as the car races past the camera. At the garage reveal, the music transitions into a sleek, atmospheric electronic outro." data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/543d38e0efc5b999.mp4" data-title="Hypercar transformation" data-type="video" style="--ar: 2.2857" type="button">
+<span class="gal-media"><video data-src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/543d38e0efc5b999.mp4" loop="" muted="" playsinline="" poster="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/c2feec3ea942dbb2.jpg" preload="none"></video><span class="gal-inputs"><img alt="First frame" loading="lazy" src="https://hanshengchen.com/assets/img/p1_08.jpg" title="First frame"/><img alt="Last frame" loading="lazy" src="https://hanshengchen.com/assets/img/p1_01.jpg" title="Last frame"/></span></span>
+</button>
+</div>
+</div>
+</figure>
+<h2 id="try-it">Try it</h2>
+<figure class="hf-space">
+<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; microphone; camera" loading="lazy" src="https://lakonik-pi-h3.hf.space" style="height: 900px" title="Lakonik/pi-H3 on Hugging Face"></iframe>
+<figcaption>If the demo doesn't load here, <a href="https://huggingface.co/spaces/Lakonik/pi-H3" rel="noopener" target="_blank">open it on Hugging Face</a>.</figcaption>
+</figure>
+<h2 id="complementary-accelerations">Complementary accelerations</h2>
+<p>pi-H3 speeds up MiniMax H3 by cutting the number of denoising steps and removing the video VAE decoder. Another line of work makes each step cheaper by accelerating attention, which dominates H3’s runtime at long durations. These methods could in principle be combined with pi-H3:</p>
+<ul>
+<li><strong>Sparse attention.</strong> FastH3 <span class="cite">[<a href="#ref-fasth3" title="FastVideo Team. FastH3 Preview v1: Four Open-Weight H3 Models in Four Steps. Blog post, 2026.">8</a>]</span> pairs 4-step distillation with VSA <span class="cite">[<a href="#ref-vsa" title="VSA: Faster Video Diffusion with Trainable Sparse Attention">14</a>]</span>, a trainable sparse attention; LightX2V <span class="cite">[<a href="#ref-lightx2v" title="LightX2V Contributors. LightX2V: Light Video Generation Inference Framework. GitHub repository, 2025.">7</a>]</span> offers an H3 Turbo variant with fine-tunable sparse-linear attention <span class="cite">[<a href="#ref-sla" title="SLA: Beyond Sparsity in Diffusion Transformers via Fine-Tunable Sparse-Linear Attention">15</a>]</span>; Sol-Attn <span class="cite">[<a href="#ref-solattn" title="Sol-Attn: Accelerating Video Generation Inference via On-the-Fly Attention Sparsification">5</a>]</span> sparsifies attention on the fly without any training; and Spark-Attn <span class="cite">[<a href="#ref-sparkh3" title="Spark-H3: Adaptive Block Sparse Attention for Video Diffusion Models">6</a>]</span>, also training-free, regroups tokens by attention preference and calibrates the attention mass of the blocks it compresses. The pi-H3 timings above already use Sol-Attn, and our ComfyUI workflows <span class="cite">[<a href="#ref-comfyui-piflow" title="Hansheng Chen. ComfyUI-piFlow. GitHub repository, 2026.">3</a>]</span> pair pi-H3 with Spark-Attn.</li>
+<li><strong>Hybrid linear attention.</strong> VDN <span class="cite">[<a href="#ref-vdn" title="Video DeltaNet: A Video-Native Hybrid Attention for Livestream Video Generation">16</a>]</span> converts H3 into a hybrid of sliding-window softmax attention and bidirectional linear attention, reducing the cost of long videos and targeting livestream-style generation.</li>
+</ul>
+</div>
+<section class="blog-citation" id="citation">
+<h2>Citation</h2>
+<p class="blog-citation-text">
+                Hansheng Chen, Shengqu Cai, Jiaming Song, Gordon Wetzstein, Xinchen Yan, Leonidas Guibas.
+                “pi-H3: Video Generation in 2–4 Steps Without a VAE Decoder.” November 2026.
+                <a href="https://hanshengchen.com/blog/pi-h3/">https://hanshengchen.com/blog/pi-h3/</a>
+</p>
+<div class="bibtex-card">
+<div class="bibtex-bar">
+<span>BibTeX</span>
+<button class="bibtex-copy" onclick="copyBibtex(this)" type="button"><i class="fa-regular fa-copy"></i> Copy</button>
+</div>
+<pre class="bibtex" id="bibtex">@misc{chen2026pih3,
+  title        = {{pi-H3: Video Generation in 2–4 Steps Without a VAE Decoder}},
+  author       = {Hansheng Chen and Shengqu Cai and Jiaming Song and Gordon Wetzstein and Xinchen Yan and Leonidas Guibas},
+  year         = {2026},
+  month        = nov,
+  howpublished = {\url{https://hanshengchen.com/blog/pi-h3/}}
+}</pre>
+</div>
+<p class="blog-citation-text">
+                Hansheng Chen, Shengqu Cai, Jan Ackermann, Rayhan Zirvi, Gordon Wetzstein, Xinchen Yan, Leonidas Guibas. “Decoding Without a Decoder: Direct Pixel Prediction from Diffusion Transformers.” arXiv preprint arXiv:2611.22287, 2026. <a href="https://arxiv.org/abs/2611.22287">https://arxiv.org/abs/2611.22287</a>
+</p>
+<div class="bibtex-card">
+<div class="bibtex-bar">
+<span>BibTeX</span>
+<button class="bibtex-copy" onclick="copyBibtex(this)" type="button"><i class="fa-regular fa-copy"></i> Copy</button>
+</div>
+<pre class="bibtex">@article{chen2026decoding,
+  title={Decoding Without a Decoder: Direct Pixel Prediction from Diffusion Transformers},
+  author={Hansheng Chen and Shengqu Cai and Jan Ackermann and Rayhan Zirvi and Gordon Wetzstein and Xinchen Yan and Leonidas Guibas},
+  journal={arXiv preprint arXiv:2611.22287},
+  url={https://arxiv.org/abs/2611.22287},
+  year={2026},
+}</pre>
+</div>
+</section>
+<section class="blog-references" id="references">
+<h2>References</h2>
+<ol>
+<li id="ref-minimaxh3">
+<span class="ref-num">[1]</span>
+<span class="ref-text">MiniMax. <em>MiniMax H3: An Open Model Breaking the Boundaries Between Tasks and Modalities</em>. MiniMax Research Blog, 2026. <a href="https://www.minimax.io/blog/minimax-h3" rel="noopener" target="_blank">www.minimax.io/blog/minimax-h3</a></span>
+</li>
+<li id="ref-lakonlab">
+<span class="ref-num">[2]</span>
+<span class="ref-text">Hansheng Chen. <em>LakonLab</em>. GitHub repository, 2026. <a href="https://github.com/Lakonik/LakonLab" rel="noopener" target="_blank">github.com/Lakonik/LakonLab</a></span>
+</li>
+<li id="ref-comfyui-piflow">
+<span class="ref-num">[3]</span>
+<span class="ref-text">Hansheng Chen. <em>ComfyUI-piFlow</em>. GitHub repository, 2026. <a href="https://github.com/Lakonik/ComfyUI-piFlow" rel="noopener" target="_blank">github.com/Lakonik/ComfyUI-piFlow</a></span>
+</li>
+<li id="ref-solh3">
+<span class="ref-num">[4]</span>
+<span class="ref-text">Yitong Li, Jincheng Yu, Junsong Chen, Haopeng Li, Shuchen Xue, Haozhe Liu, Ping Luo, Song Han, and Enze Xie. <span class="ref-title">Sol-H3: Recursive Self-Improvement for MiniMax-H3 Inference Acceleration on Sol-Engine across Cloud and Edge</span>. 2026. <a href="https://arxiv.org/abs/2609.35110" rel="noopener" target="_blank">arxiv.org/abs/2609.35110</a></span>
+</li>
+<li id="ref-solattn">
+<span class="ref-num">[5]</span>
+<span class="ref-text">Haopeng Li, Yitong Li, Junsong Chen, Tian Ye, Haozhe Liu, Jincheng Yu, Duomin Wang, Ruihua Zhang, Zeke Xie, Enze Xie, and Song Han. <span class="ref-title">Sol-Attn: Accelerating Video Generation Inference via On-the-Fly Attention Sparsification</span>. 2026. <a href="https://arxiv.org/abs/2607.24027" rel="noopener" target="_blank">arxiv.org/abs/2607.24027</a></span>
+</li>
+<li id="ref-sparkh3">
+<span class="ref-num">[6]</span>
+<span class="ref-text">Zecheng Tang, Jiaye Fu, Youtian Lin, Xinyao Rao, Liuxuan Sun, Jian Zhang, Yao Yao, and Wei Li. <span class="ref-title">Spark-H3: Adaptive Block Sparse Attention for Video Diffusion Models</span>. 2026. <a href="https://arxiv.org/abs/2611.24256" rel="noopener" target="_blank">arxiv.org/abs/2611.24256</a></span>
+</li>
+<li id="ref-lightx2v">
+<span class="ref-num">[7]</span>
+<span class="ref-text">LightX2V Contributors. <em>LightX2V: Light Video Generation Inference Framework</em>. GitHub repository, 2025. <a href="https://github.com/ModelTC/lightx2v" rel="noopener" target="_blank">github.com/ModelTC/lightx2v</a></span>
+</li>
+<li id="ref-fasth3">
+<span class="ref-num">[8]</span>
+<span class="ref-text">FastVideo Team. <em>FastH3 Preview v1: Four Open-Weight H3 Models in Four Steps</em>. Blog post, 2026. <a href="https://haoailab.com/blogs/fasth3-preview/" rel="noopener" target="_blank">haoailab.com/blogs/fasth3-preview/</a></span>
+</li>
+<li id="ref-larryvrh">
+<span class="ref-num">[9]</span>
+<span class="ref-text">LarryVRH. <em>MiniMax-H3 Turbo Lora</em>. Hugging Face model repository, 2026. <a href="https://huggingface.co/larryvrh/MiniMax-H3-Turbo-Lora" rel="noopener" target="_blank">huggingface.co/larryvrh/MiniMax-H3-Turbo-Lora</a></span>
+</li>
+<li id="ref-taomate">
+<span class="ref-num">[10]</span>
+<span class="ref-text">Qijun Gan, Chenwei Zhang, Meiguang Jin, Junfeng Ma, and Qiu Shen. <span class="ref-title">TaoMate: Anchor-Guided Memory Bridging Evolving and Reference States for Real-Time Audio-Video Digital Human Generation</span>. 2026. <a href="https://arxiv.org/abs/2607.24359" rel="noopener" target="_blank">arxiv.org/abs/2607.24359</a></span>
+</li>
+<li id="ref-pdmd">
+<span class="ref-num">[11]</span>
+<span class="ref-text">Zimo Wang, Junkun Yuan, Angtian Wang, Haotian Yang, Canyu Zhang, Siyuan Yuan, Xingchang Huang, Bo Liu, Yizhi Wang, Yiding Yang, Chongyang Ma, and Gordon Guocheng Qian. <span class="ref-title">PDMD: Projected Distribution Matching Distillation for Video Diffusion Models</span>. 2026. <a href="https://arxiv.org/abs/2609.35768" rel="noopener" target="_blank">arxiv.org/abs/2609.35768</a></span>
+</li>
+<li id="ref-lightvae">
+<span class="ref-num">[12]</span>
+<span class="ref-text">Shiqiao Gu, Yang Yong, Fengjun Zhong, Ruihao Gong, Chengtao Lv, Xiangyu Fan, Lei Yang, and Xianglong Liu. <span class="ref-title">LightVAE: Towards Compact and Efficient Video Autoencoders</span>. 2026. <a href="https://arxiv.org/abs/2610.14726" rel="noopener" target="_blank">arxiv.org/abs/2610.14726</a></span>
+</li>
+<li id="ref-piflow">
+<span class="ref-num">[13]</span>
+<span class="ref-text">Hansheng Chen, Kai Zhang, Hao Tan, Leonidas Guibas, Gordon Wetzstein, and Sai Bi. <span class="ref-title">pi-Flow: Policy-Based Few-Step Generation via Imitation Distillation</span>. <em>ICLR</em>, 2026. <a href="https://arxiv.org/abs/2510.14974" rel="noopener" target="_blank">arxiv.org/abs/2510.14974</a></span>
+</li>
+<li id="ref-vsa">
+<span class="ref-num">[14]</span>
+<span class="ref-text">Peiyuan Zhang, Yongqi Chen, Haofeng Huang, Will Lin, Zhengzhong Liu, Ion Stoica, Eric Xing, and Hao Zhang. <span class="ref-title">VSA: Faster Video Diffusion with Trainable Sparse Attention</span>. <em>NeurIPS</em>, 2025. <a href="https://arxiv.org/abs/2505.13389" rel="noopener" target="_blank">arxiv.org/abs/2505.13389</a></span>
+</li>
+<li id="ref-sla">
+<span class="ref-num">[15]</span>
+<span class="ref-text">Jintao Zhang, Haoxu Wang, Kai Jiang, Shuo Yang, Kaiwen Zheng, Haocheng Xi, Ziteng Wang, Hongzhou Zhu, Min Zhao, Ion Stoica, Joseph E. Gonzalez, Jun Zhu, and Jianfei Chen. <span class="ref-title">SLA: Beyond Sparsity in Diffusion Transformers via Fine-Tunable Sparse-Linear Attention</span>. <em>ICLR</em>, 2026. <a href="https://arxiv.org/abs/2509.24006" rel="noopener" target="_blank">arxiv.org/abs/2509.24006</a></span>
+</li>
+<li id="ref-vdn">
+<span class="ref-num">[16]</span>
+<span class="ref-text">Haocheng Xi, Yiming Xie, Hexu Zhao, Yiwen Zhang, Michael Liu, Thomas Creavin, Kurt Keutzer, Xiuyu Li, Zhaoyang Lv, Chenfeng Xu, and Haiwen Feng. <span class="ref-title">Video DeltaNet: A Video-Native Hybrid Attention for Livestream Video Generation</span>. 2026. <a href="https://arxiv.org/abs/2609.20744" rel="noopener" target="_blank">arxiv.org/abs/2609.20744</a></span>
+</li>
+</ol>
+</section>
+</article>
+</div>
+</div>
+</div>
+
+</body>
+</html>

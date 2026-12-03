@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head><base href="https://hanshengchen.com/dwd/"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Latent diffusion needs no decoder: a linear head on a finetuned DiT matches or beats the decoder on image and video models. Pixel diffusion recovers photorealistic texture with a separate output head, reaching 1.43 FID on ImageNet." name="description"/>
+<meta content="DWD, Decoding Without a Decoder, decoder-free diffusion, latent diffusion, VAE decoder, pixel diffusion, diffusion transformer, linear head, Wan2.1, FLUX.2 klein, AnisoFlow, text-to-video, text-to-image, ImageNet 1.43 FID" name="keywords"/>
+<link href="https://hanshengchen.com/dwd" rel="canonical"/>
+<meta content="index, follow" name="robots"/>
+<meta content="Hansheng Chen, Shengqu Cai, Jan Ackermann, Rayhan Zirvi, Gordon Wetzstein, Xinchen Yan, Leonidas Guibas" name="author"/>
+<meta content="article" property="og:type"/>
+<meta content="Hansheng Chen" property="og:site_name"/>
+<meta content="DWD: Decoding Without a Decoder" property="og:title"/>
+<meta content="Latent diffusion needs no decoder. Pixel diffusion recovers photorealistic texture with a separate output head." property="og:description"/>
+<meta content="https://hanshengchen.com/dwd" property="og:url"/>
+<meta content="https://hanshengchen.com/dwd/static/images/dwd_card.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="@lakonik" name="twitter:site"/>
+<meta content="@lakonik" name="twitter:creator"/>
+<meta content="DWD: Decoding Without a Decoder" name="twitter:title"/>
+<meta content="Latent diffusion needs no decoder. Pixel diffusion recovers photorealistic texture with a separate output head." name="twitter:description"/>
+<meta content="https://hanshengchen.com/dwd/static/images/dwd_card.png" name="twitter:image"/>
+<meta content="Decoding Without a Decoder: Direct Pixel Prediction from Diffusion Transformers" name="citation_title"/>
+<meta content="Chen, Hansheng" name="citation_author"/>
+<meta content="Cai, Shengqu" name="citation_author"/>
+<meta content="Ackermann, Jan" name="citation_author"/>
+<meta content="Zirvi, Rayhan" name="citation_author"/>
+<meta content="Wetzstein, Gordon" name="citation_author"/>
+<meta content="Yan, Xinchen" name="citation_author"/>
+<meta content="Guibas, Leonidas" name="citation_author"/>
+<meta content="2026" name="citation_publication_date"/>
+<meta content="2611.22287" name="citation_arxiv_id"/>
+<meta content="https://hanshengchen.com/dwd/static/paper.pdf" name="citation_pdf_url"/>
+<title>DWD: Decoding Without a Decoder</title>
+<link href="https://hanshengchen.com/dwd/static/images/favicon.ico" rel="icon" type="image/x-icon"/>
+
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" rel="stylesheet"/>
+<link href="https://hanshengchen.com/dwd/static/css/main.css" rel="stylesheet"/>
+<link href="https://hanshengchen.com/dwd/static/css/viewer.css" rel="stylesheet"/>
+<link href="https://hanshengchen.com/dwd/static/css/compare.css" rel="stylesheet"/>
+
+
+
+
+<link href="https://hudsonhuang.github.io/paper-shelf/web-highlight.css" rel="stylesheet"/><script>window.__PS_PAPER__ = {"slug": "dwd", "url": "https://hanshengchen.com/dwd/", "origin": "https://hudsonhuang.github.io/paper-shelf", "highlightsUrl": "https://hudsonhuang.github.io/paper-shelf/data/papers/dwd/highlights.json"};</script><script defer="" src="https://hudsonhuang.github.io/paper-shelf/web-highlight.js"></script></head>
+<body>
+<header class="hero center">
+<div class="wrap">
+<p class="eyebrow">arXiv 2026</p>
+<h1 class="title">Decoding Without a Decoder: Direct Pixel Prediction from Diffusion Transformers</h1>
+<p class="subtitle">Latent diffusion needs no decoder. Pixel diffusion gets photorealistic texture.</p>
+<div class="authors">
+<a href="https://lakonik.github.io/">Hansheng Chen</a><sup>1,2</sup>,
+        <a href="https://primecai.github.io/">Shengqu Cai</a><sup>1</sup>,
+        <a href="https://janackermann.info/">Jan Ackermann</a><sup>1</sup>,
+        <a href="https://scholar.google.com/citations?user=iQAI_WQAAAAJ&amp;hl=en">Rayhan Zirvi</a><sup>1,3</sup>,
+        <a href="http://web.stanford.edu/~gordonwz/">Gordon Wetzstein</a><sup>1</sup>,
+        <a href="https://sites.google.com/site/skywalkeryxc">Xinchen Yan</a><sup>*</sup>,
+        <a href="https://geometry.stanford.edu/?member=guibas">Leonidas Guibas</a><sup>1</sup>
+<div class="affiliation"><sup>1</sup>Stanford University <sup>2</sup>Luma AI <sup>3</sup>California Institute of Technology</div>
+<div class="author-notes"><sup>*</sup>Work done while at Luma AI</div>
+</div>
+<div class="actions">
+<a class="button" href="https://hanshengchen.com/dwd/static/paper.pdf" rel="noopener" target="_blank">
+<span class="icon"><i class="fas fa-file-pdf"></i></span>
+<span>Paper</span>
+</a>
+<a class="button secondary" href="https://arxiv.org/abs/2611.22287" rel="noopener" target="_blank">
+<span class="icon"><i class="ai ai-arxiv"></i></span>
+<span>arXiv</span>
+</a>
+<a class="button secondary wide" href="https://github.com/Lakonik/LakonLab" rel="noopener" target="_blank">
+<span class="icon"><i class="fab fa-github"></i></span>
+<span>Code (coming soon)</span>
+</a>
+<a class="button secondary wide" href="https://hanshengchen.com/blog/pi-h3/">
+<span class="icon"><i class="fas fa-film"></i></span>
+<span>MiniMax H3</span>
+</a>
+<span aria-disabled="true" class="button secondary wide no-link">
+<span class="icon"><i class="fas fa-image"></i></span>
+<span>AnisoT2I (coming soon)</span>
+</span>
+</div>
+<div class="teaser-card">
+<video aria-label="DWD teaser: Wan2.1 14B with and without the decoder, then FLUX.2 klein Base vs. DWD, AsymFlow, and L2P" autoplay="" class="teaser-video" controls="" loop="" muted="" playsinline="" poster="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/dwd/teaser_wan.jpg" preload="auto" src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/dwd/teaser_wan.mp4"></video>
+<p class="caption"><strong>Removing the decoder keeps quality and text rendering.</strong> Wan2.1 14B with the Wan VAE decoder vs. DWD with no decoder, then FLUX.2 klein Base 9B vs. DWD, AsymFlow, and L2P on a LongText-Bench prompt. Same prompt and seed within each model family.</p>
+</div>
+</div>
+</header>
+<nav aria-label="Page navigation" class="nav">
+<div class="wrap">
+<a href="#abstract">Abstract</a>
+<a href="#method">Method</a>
+<a href="#latent">Latent Diffusion</a>
+<a href="#pixel">Pixel Diffusion</a>
+<a href="#citation">Citation</a>
+</div>
+</nav>
+<section class="alt" id="abstract">
+<div class="wrap center">
+<h2 class="section-title">Abstract</h2>
+<p class="lead body-lead">
+        Latent diffusion models rely on a decoder to map denoised latents to pixels, adding complexity and inference cost. We introduce <strong>Decoding Without a Decoder</strong> (DWD), which lets a finetuned diffusion transformer produce final pixels directly through a linear head. Unlike previous methods, where the denoising output leads to final pixels, DWD separates the two roles: the original denoising head continues to drive sampling, then the new DWD head predicts the pixels at the final step. We extend pretrained latent models with DWD efficiently by finetuning only the last few transformer blocks, training the DWD head with pixel quality losses while anchoring the denoising head to the pretrained model to preserve the sample trajectory. Across latent image and video generators, DWD removes the decoder and reduces inference cost while maintaining or even improving pixel quality. On Wan video generation, it visibly reduces detail distortion and flickering, lowering warping error by 23%. Remarkably, the same separation also improves pixel diffusion models that do not even use a decoder: a final-step DWD head produces substantially better texture detail in text-to-image generation, and improves ImageNet FID from 1.55 to 1.43, a new state of the art among pixel flow models.
+      </p>
+<div class="grid two">
+<div class="card">
+<div class="metric">No decoder</div>
+<h3>Latent diffusion needs no decoder</h3>
+<p>A linear head on a finetuned DiT matches or beats the decoder on every model we tested: SiT on ImageNet, FLUX.2 klein (32-step and 4-step), and Wan2.1 14B, where it lowers warping error by 23%.</p>
+</div>
+<div class="card">
+<div class="metric">1.55 → 1.43 FID</div>
+<h3>Pixel diffusion recovers photorealistic texture</h3>
+<p>A separate output head with its own pixel losses restores fine texture in pixel-space text-to-image generation, and sets a new state of the art among pixel flow models on ImageNet.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="method">
+<div class="wrap">
+<div class="text-block">
+<h2 class="section-title compact">Two Heads, Two Roles</h2>
+<p>
+          A latent diffusion transformer (DiT) denoises latents, and a separate decoder network turns the final latent into pixels. Yet the DiT's last-layer tokens already encode the pixels: a linear probe on them reconstructs images more accurately than one on the denoised latents.
+        </p>
+</div>
+<div class="figure pad">
+<img alt="Linear probes from denoised latents vs. last-layer tokens: relative RMSE and reconstructions" src="https://hanshengchen.com/dwd/static/images/probing.jpg"/>
+<p class="caption"><strong>Last-layer tokens support more accurate linear pixel reconstruction.</strong> We fit patch-wise linear probes from the denoised latents and from the last-layer tokens to ground-truth pixels, with the pretrained models frozen. <strong>(a)</strong> Held-out relative RMSE; percentages show the error reduction over the latent probe. <strong>(b, c)</strong> Probes of last-layer tokens keep finer image detail and reduce video ghosting, before any finetuning.</p>
+</div>
+<div class="text-block">
+<p>
+          DWD therefore adds a <strong>linear DWD head</strong> next to the original denoising head, both reading the same last-layer tokens. The denoising head still drives the sampler. At the final step, the DWD head maps each token directly to a pixel patch, and the decoder is no longer needed.
+        </p>
+<p>
+          We finetune only the last few transformer blocks. The two heads get decoupled losses: the DWD head is trained with pixel losses (L1, LPIPS, and adversarial), while the denoising head is anchored to the frozen pretrained model (L2 loss), so the same seed still gives nearly the same content.
+        </p>
+</div>
+<div class="figure pad">
+<img alt="Standard latent diffusion generator with a decoder vs. DWD with a parallel linear head" src="https://hanshengchen.com/dwd/static/images/dwd_arch.png" style="--image-width: 94%;"/>
+<p class="caption"><strong>(a)</strong> A standard latent generator maps the denoised latent to pixels with a decoder. <strong>(b)</strong> DWD keeps the denoising head for sampling and adds a parallel linear head that predicts the final pixels at the final step. Only the last blocks and the heads are finetuned.</p>
+</div>
+</div>
+</section>
+<section class="alt" id="latent">
+<div class="wrap">
+<div class="text-block">
+<h2 class="section-title compact">Latent Diffusion Needs No Decoder</h2>
+<p>
+          We remove the decoder from every latent model we tested, from ImageNet SiT models to the Wan2.1 14B video model and FLUX.2 klein. Quality is the same or better in every case. On ImageNet, DWD lowers FID for both REPA (1.38 → 1.36) and REPA-E (1.12 → 1.06) while removing the decoder.
+        </p>
+</div>
+<div class="table-block large-table stacked">
+<h3>ImageNet 256×256</h3>
+<div class="table-scroll">
+<table aria-label="Latent models on ImageNet" class="results-table paper-table">
+<thead>
+<tr><th>Method</th><th>Decoder</th><th>GFLOPs (final step)</th><th>FID↓</th><th>IS↑</th></tr>
+</thead>
+<tbody>
+<tr><td>SiT-XL/2-REPA</td><td>SD-VAE</td><td><span class="dim">2×</span> 237.2 + 622.2</td><td>1.38</td><td>306.2</td></tr>
+<tr class="ours"><td> <strong>DWD</strong></td><td>–</td><td>237.7</td><td><span class="best">1.36</span> <span class="delta g">(−0.02)</span></td><td><span class="best">312.5</span> <span class="delta g">(+6.3)</span></td></tr>
+<tr class="sep"><td colspan="5"></td></tr>
+<tr><td>SiT-XL/2-REPA-E</td><td>E2E-VA-VAE</td><td><span class="dim">2×</span> 237.3 + 252.2</td><td>1.12</td><td>302.9</td></tr>
+<tr class="ours"><td> <strong>DWD</strong></td><td>–</td><td>237.7</td><td><span class="best">1.06</span> <span class="delta g">(−0.06)</span></td><td><span class="best">303.1</span> <span class="delta g">(+0.2)</span></td></tr>
+</tbody>
+</table>
+</div>
+<p class="caption"><span class="ours-key">Shaded rows</span> are DWD, finetuned from the model above them. GFLOPs are for the final sampling step; with guidance the DiT runs twice, while the decoder runs once.</p>
+</div>
+<h3 class="viewer-title">Text-to-video: Wan2.1 14B <span>832×480 · 81 frames</span></h3>
+<p class="note-line">
+        On Wan2.1, the decoder distorts fine detail such as lettering, mesh, and dense lights, and the distortion changes from frame to frame, which shows up as flicker. DWD keeps these details stable and lowers warping error by 23%, and by 29% under 8-bit inference.
+      </p>
+<div class="dv" data-id="wan01" data-set="wan" data-z="2.6"></div>
+<div class="table-block large-table stacked">
+<h3>Text-to-Video 832×480, 81 Frames (VBench)</h3>
+<div class="table-scroll">
+<table aria-label="Latent text-to-video models" class="results-table paper-table compact-table">
+<thead>
+<tr><th rowspan="2">Method</th><th rowspan="2">Params (B)<br/>(+ decoder)</th><th rowspan="2">PFLOPs<br/>(final step)</th><th rowspan="2">Warping<br/>error↓</th><th colspan="2">Image metrics</th><th colspan="7">VBench dimensions</th></tr>
+<tr><th>HPSv3↑</th><th>HPS<br/>v2.1↑</th><th>Subject<br/>consist.↑</th><th>Backgr.<br/>consist.↑</th><th>Temporal<br/>flicker.↑</th><th>Motion<br/>smooth.↑</th><th>Dynamic<br/>degree↑</th><th>Aesthetic<br/>quality↑</th><th>Imaging<br/>quality↑</th></tr>
+</thead>
+<tbody>
+<tr><td>Wan2.1 14B</td><td>14.29 + 0.07</td><td><span class="dim">2×</span> 1.68 + 0.28</td><td>1.52</td><td><span class="best">9.06</span></td><td><span class="best">0.266</span></td><td>0.951</td><td>0.981</td><td>0.990</td><td>0.983</td><td><span class="best">0.736</span></td><td>0.682</td><td><span class="best">0.677</span></td></tr>
+<tr class="ours"><td> <strong>DWD</strong></td><td>14.49</td><td>1.68</td><td><span class="best">1.18</span></td><td>9.04</td><td><span class="best">0.266</span></td><td><span class="best">0.952</span></td><td><span class="best">0.982</span></td><td><span class="best">0.993</span></td><td><span class="best">0.984</span></td><td>0.711</td><td><span class="best">0.685</span></td><td>0.671</td></tr>
+<tr class="ablation"><td> <em>finetuned decoder</em></td><td>14.29 + 0.07</td><td><span class="dim">2×</span> 1.68 + 0.28</td><td>1.39</td><td>9.03</td><td><span class="best">0.266</span></td><td>0.951</td><td><span class="best">0.982</span></td><td>0.992</td><td>0.983</td><td>0.731</td><td>0.681</td><td>0.676</td></tr>
+<tr class="sep"><td colspan="13"></td></tr>
+<tr><td>Wan2.1 14B (8-bit)</td><td>14.29 + 0.07</td><td><span class="dim">2×</span> 1.68 + 0.28</td><td>1.69</td><td>8.99</td><td>0.265</td><td>0.950</td><td>0.979</td><td>0.990</td><td>0.982</td><td><span class="best">0.728</span></td><td>0.675</td><td><span class="best">0.676</span></td></tr>
+<tr class="ours"><td> <strong>DWD</strong></td><td>14.49</td><td>1.68</td><td><span class="best">1.20</span></td><td><span class="best">9.01</span></td><td><span class="best">0.267</span></td><td><span class="best">0.951</span></td><td><span class="best">0.982</span></td><td><span class="best">0.993</span></td><td><span class="best">0.984</span></td><td>0.703</td><td><span class="best">0.683</span></td><td>0.668</td></tr>
+</tbody>
+</table>
+</div>
+<p class="caption"><span class="ours-key">Shaded rows</span> are DWD, finetuned from the model above them. Warping error is ×10<sup>−3</sup>. <em>Finetuned decoder</em> keeps the original DiT and finetunes its decoder on the same data with the same pixel losses as DWD. The 8-bit rows use FP8 W8A8 quantization with 8-bit SageAttention2.</p>
+</div>
+<h3 class="viewer-title">Text-to-image: FLUX.2 klein 9B <span>1024×1024</span></h3>
+<p class="note-line">
+        On FLUX.2 klein 9B, both the 32-step Base model and the 4-step distilled model, DWD's output quality is visually indistinguishable from the decoder's, text rendering included. FID, patch FID, OneIG, and LongText stay on par or slightly better.
+      </p>
+<div class="dv" data-set="flux" data-z="2.4"></div>
+<div class="table-block large-table stacked">
+<h3>Text-to-Image 1024×1024</h3>
+<div class="table-scroll">
+<table aria-label="Latent text-to-image models" class="results-table paper-table">
+<thead>
+<tr><th rowspan="2">Method</th><th rowspan="2">TFLOPs (final step)</th><th colspan="4">COCO-10k</th><th rowspan="2">OneIG↑</th><th rowspan="2">LongText↑</th></tr>
+<tr><th>FID↓</th><th>pFID↓</th><th>HPSv3↑</th><th>HPSv2.1↑</th></tr>
+</thead>
+<tbody>
+<tr><td>FLUX.2 klein Base 9B</td><td><span class="dim">2×</span> 75.51 + 10.47</td><td>15.13</td><td>18.69</td><td>10.54</td><td><span class="best">0.284</span></td><td><span class="best">0.556</span></td><td><span class="best">0.909</span></td></tr>
+<tr class="ours"><td> <strong>DWD</strong></td><td>75.54</td><td><span class="best">15.05</span></td><td><span class="best">18.38</span></td><td>10.54</td><td><span class="best">0.284</span></td><td><span class="best">0.556</span></td><td>0.908</td></tr>
+<tr class="sep"><td colspan="8"></td></tr>
+<tr><td>FLUX.2 klein 9B (4-step)</td><td>75.51 + 10.47</td><td><span class="best">21.50</span></td><td>25.52</td><td><span class="best">12.23</span></td><td><span class="best">0.307</span></td><td>0.535</td><td>0.867</td></tr>
+<tr class="ours"><td> <strong>DWD</strong></td><td>75.54</td><td>21.92</td><td><span class="best">25.33</span></td><td>12.15</td><td><span class="best">0.307</span></td><td><span class="best">0.537</span></td><td><span class="best">0.871</span></td></tr>
+</tbody>
+</table>
+</div>
+<p class="caption"><span class="ours-key">Shaded rows</span> are DWD, finetuned from the model above them. The 4-step model is guidance-distilled, so its DiT runs once per step.</p>
+</div>
+<h3 class="viewer-title">Versus latent-to-pixel adaptation: AsymFlow and L2P <span>LongText-Bench · 1024×1024</span></h3>
+<p class="note-line">
+<a href="https://hanshengchen.com/asymflow/">AsymFlow</a> and L2P also remove the decoder, but they turn a latent model into a pixel model, which changes its sampling trajectory and its samples. Both fall short of their base models in text rendering. DWD keeps the latent trajectory nearly intact, so its samples stay close to the base model's for the same seed, at about a third of AsymFlow's training cost.
+      </p>
+<div class="dv" data-set="longtext" data-z="2.4"></div>
+<div class="table-block large-table stacked">
+<h3>DWD vs. Latent-to-Pixel Adaptation (1024×1024)</h3>
+<div class="table-scroll">
+<table aria-label="DWD vs. AsymFlow and L2P" class="results-table paper-table">
+<thead>
+<tr><th>Method</th><th>FID↓</th><th>pFID↓</th><th>OneIG↑</th><th>LongText↑</th><th>Training cost (H100 GPU hours)</th></tr>
+</thead>
+<tbody>
+<tr><td>FLUX.2 klein Base 9B</td><td>15.13</td><td>18.69</td><td><span class="best">0.556</span></td><td><span class="best">0.909</span></td><td>–</td></tr>
+<tr class="other"><td> AsymFlow</td><td>18.10</td><td>22.62</td><td>0.506</td><td>0.777</td><td>1100 (15k iters)</td></tr>
+<tr class="ours"><td> <strong>DWD</strong></td><td><span class="best">15.05</span></td><td><span class="best">18.38</span></td><td><span class="best">0.556</span></td><td>0.908</td><td>350 (26k iters)</td></tr>
+<tr class="sep"><td colspan="6"></td></tr>
+<tr><td>Z-Image Turbo</td><td>–</td><td>–</td><td><span class="best">0.528</span></td><td><span class="best">0.917</span></td><td>–</td></tr>
+<tr class="other"><td> L2P</td><td>–</td><td>–</td><td>0.499</td><td>0.787</td><td>–</td></tr>
+</tbody>
+</table>
+</div>
+<p class="caption">Indented rows are finetuned from the model above them. DWD and AsymFlow start from FLUX.2 klein Base 9B; L2P starts from Z-Image Turbo, so its images above come from a different base model. All images share the same seed. Z-Image Turbo scores are from its official report.</p>
+</div>
+<h3 class="viewer-title">pi-H3 DWD – the fastest MiniMax H3 <span>2 steps · no video VAE decoder · preliminary</span></h3>
+<p class="note-line">
+        DWD also powers pi-H3, our few-step MiniMax H3 audio-video model, where removing the video VAE decoder makes generation much faster. This is still preliminary: the video below comes from an early experimental checkpoint, and improved checkpoints will be released soon.<br/>
+<a href="https://hanshengchen.com/blog/pi-h3/">Read the blog post →</a>
+</p>
+<div class="video-card">
+<video aria-label="pi-H3: 2-step MiniMax H3 video with audio, generated without the video VAE decoder" autoplay="" controls="" loop="" muted="" playsinline="" poster="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/ab4922c40935a22a.jpg" preload="metadata" src="https://huggingface.co/datasets/Lakonik/blog-media/resolve/main/pi-h3/933767b92158411e.mp4"></video>
+</div>
+</div>
+</section>
+<section id="pixel">
+<div class="wrap">
+<div class="text-block">
+<h2 class="section-title compact">Pixel Diffusion Recovers Photorealistic Texture</h2>
+<p>
+          Pixel diffusion models have no decoder to remove, yet they gain the most from DWD. Their denoising head is trained only with the L2 diffusion loss, which oversmooths fine texture. A separate DWD head trained with pixel losses fixes this: on ImageNet, it improves JiT-H/16 from 1.90 to 1.85 FID and <a href="https://hanshengchen.com/anisoflow">AnisoFlow-H/16</a> from 1.55 to 1.43, a new state of the art among pixel flow models. Separation is the key: putting the same pixel losses on a single shared head makes FID worse (1.55 → 1.71).
+        </p>
+</div>
+<div class="table-block large-table stacked">
+<h3>ImageNet 256×256</h3>
+<div class="table-scroll">
+<table aria-label="Pixel models on ImageNet" class="results-table paper-table">
+<thead>
+<tr><th>Method</th><th>GFLOPs (final step)</th><th>FID↓</th><th>IS↑</th></tr>
+</thead>
+<tbody>
+<tr><td>JiT-H/16</td><td><span class="dim">2×</span> 363.9</td><td>1.90</td><td>300.9</td></tr>
+<tr class="ours"><td> <strong>DWD</strong></td><td>363.9</td><td><span class="best">1.85</span> <span class="delta g">(−0.05)</span></td><td><span class="best">305.7</span> <span class="delta g">(+4.8)</span></td></tr>
+<tr class="ablation"><td> <em>w/o separate head</em></td><td>363.9</td><td>1.91 <span class="delta r">(+0.01)</span></td><td>302.4 <span class="delta g">(+1.5)</span></td></tr>
+<tr class="sep"><td colspan="4"></td></tr>
+<tr><td>AnisoFlow-H/16</td><td><span class="dim">2×</span> 364.8</td><td>1.55</td><td>300.1</td></tr>
+<tr class="ours"><td> <strong>DWD</strong></td><td>363.9</td><td><span class="best">1.43</span> <span class="delta g">(−0.12)</span></td><td><span class="best">303.5</span> <span class="delta g">(+3.4)</span></td></tr>
+<tr class="ablation"><td> <em>w/o separate head</em></td><td>364.8</td><td>1.71 <span class="delta r">(+0.16)</span></td><td>302.9 <span class="delta g">(+2.8)</span></td></tr>
+</tbody>
+</table>
+</div>
+<p class="caption"><span class="ours-key">Shaded rows</span> are DWD, finetuned from the model above them. <em>W/o separate head</em> applies the same pixel losses and trajectory anchoring to a single shared head, which hurts FID. 1.43 FID is a new state of the art among pixel flow models.</p>
+</div>
+<h3 class="viewer-title">Text-to-image: AnisoFlow-L/16-T2I <span>pixel space · 1024×1024</span></h3>
+<p class="note-line">
+        On <a href="https://hanshengchen.com/anisoflow">AnisoFlow-L/16-T2I</a>, the DWD head restores skin, hair, foliage, and fabric texture while keeping the composition, lowering patch FID from 36.59 to 32.26.
+      </p>
+<div class="dv" data-set="anisoflow" data-z="2.4"></div>
+<div class="table-block large-table stacked">
+<h3>Text-to-Image 1024×1024</h3>
+<div class="table-scroll">
+<table aria-label="Pixel text-to-image models" class="results-table paper-table">
+<thead>
+<tr><th rowspan="2">Method</th><th rowspan="2">TFLOPs (final step)</th><th colspan="4">COCO-10k</th><th rowspan="2">OneIG↑</th><th rowspan="2">LongText↑</th></tr>
+<tr><th>FID↓</th><th>pFID↓</th><th>HPSv3↑</th><th>HPSv2.1↑</th></tr>
+</thead>
+<tbody>
+<tr><td>AnisoFlow-L/16-T2I</td><td><span class="dim">2×</span> 5.99</td><td>28.86</td><td>36.59</td><td><span class="best">10.72</span></td><td>0.297</td><td>0.528</td><td>0.850</td></tr>
+<tr class="ours"><td> <strong>DWD</strong></td><td>5.98</td><td><span class="best">27.54</span></td><td><span class="best">32.26</span></td><td>10.63</td><td><span class="best">0.301</span></td><td><span class="best">0.533</span></td><td><span class="best">0.852</span></td></tr>
+</tbody>
+</table>
+</div>
+<p class="caption"><span class="ours-key">Shaded rows</span> are DWD, finetuned from the model above them. Patch FID (pFID) is computed on image crops and is most sensitive to fine detail.</p>
+</div>
+</div>
+</section>
+<section class="alt" id="citation">
+<div class="wrap">
+<h2 class="section-title center">Citation</h2>
+<details open="">
+<summary>BibTeX</summary>
+<div class="code-panel">
+<pre><code>@article{chen2026decoding,
+  title={Decoding Without a Decoder: Direct Pixel Prediction from Diffusion Transformers},
+  author={Hansheng Chen and Shengqu Cai and Jan Ackermann and Rayhan Zirvi and Gordon Wetzstein and Xinchen Yan and Leonidas Guibas},
+  journal={arXiv preprint arXiv:2611.22287},
+  url={https://arxiv.org/abs/2611.22287},
+  year={2026},
+}</code></pre>
+</div>
+</details>
+</div>
+</section>
+<footer>
+</footer>
+
+</body>
+</html>

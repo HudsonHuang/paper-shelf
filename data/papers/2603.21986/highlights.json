@@ -1,0 +1,190 @@
+[
+  {
+    "page": 2,
+    "quote": "In particular, it remains challenging to build an open model that combines strong generation quality, multilingual support, and inference efficiency with a simple and scalable architecture.",
+    "translation": "尤其是，要构建一个同时具备强生成质量、多语言支持和推理效率，并且架构简单可扩展的开源模型，仍然很有挑战。",
+    "kind": "motivation",
+    "rects": [
+      [
+        143.21,
+        130.1,
+        523.28,
+        140.16
+      ],
+      [
+        72.0,
+        142.13,
+        445.04,
+        152.09
+      ]
+    ],
+    "page_width": 595.28,
+    "page_height": 841.89
+  },
+  {
+    "page": 3,
+    "quote": "Instead of maintaining separate pathways for different modalities, we represent text, video, and audio tokens within a shared backbone and model them using a unified stack of self-attention layers.",
+    "translation": "我们没有为不同模态维护独立通路，而是把文本、视频和音频 token 表示在同一个共享骨干里，用统一的堆叠自注意力层来建模。",
+    "kind": "method",
+    "rects": [
+      [
+        395.09,
+        451.63,
+        523.27,
+        461.7
+      ],
+      [
+        72.0,
+        463.68,
+        523.28,
+        473.62
+      ],
+      [
+        72.0,
+        475.62,
+        270.69,
+        485.58
+      ]
+    ],
+    "page_width": 595.28,
+    "page_height": 841.89
+  },
+  {
+    "page": 3,
+    "quote": "The first and last 4 layers use modality-specific projections and RMSNorm parameters, while the middle 32 layers share the main Transformer parameters across modalities.",
+    "translation": "首尾各 4 层使用模态专属的投影和 RMSNorm 参数，中间 32 层则在各模态之间共享主干 Transformer 参数。",
+    "kind": "method",
+    "rects": [
+      [
+        447.55,
+        544.29,
+        523.28,
+        554.35
+      ],
+      [
+        91.93,
+        556.39,
+        523.28,
+        566.26
+      ],
+      [
+        91.62,
+        568.35,
+        257.63,
+        578.21
+      ]
+    ],
+    "page_width": 595.28,
+    "page_height": 841.89
+  },
+  {
+    "page": 4,
+    "quote": "We perform this refinement in latent space rather than pixel space because it stays aligned with the native diffusion representation, reuses the same overall backbone architecture, and avoids an extra VAE decode-and-encode round trip.",
+    "translation": "我们在 latent 空间而不是像素空间做超分，因为它与扩散模型的原生表示对齐，能复用同一套骨干架构，还省掉一次额外的 VAE 解码再编码。",
+    "kind": "method",
+    "rects": [
+      [
+        328.47,
+        243.99,
+        523.45,
+        253.96
+      ],
+      [
+        91.93,
+        255.88,
+        523.28,
+        265.94
+      ],
+      [
+        91.93,
+        267.93,
+        405.76,
+        277.87
+      ]
+    ],
+    "page_width": 595.28,
+    "page_height": 841.89
+  },
+  {
+    "page": 5,
+    "quote": "daVinci-MagiHuman achieves the best visual quality and text alignment scores among the compared models, while also obtaining the lowest WER of 14.60%.",
+    "translation": "daVinci-MagiHuman 在对比模型中取得最高的视觉质量和文本对齐分数，同时以 14.60% 的词错误率拿到最低 WER。",
+    "kind": "finding",
+    "rects": [
+      [
+        170.83,
+        135.33,
+        523.27,
+        145.39
+      ],
+      [
+        72.0,
+        147.29,
+        363.24,
+        157.35
+      ]
+    ],
+    "page_width": 595.28,
+    "page_height": 841.89
+  },
+  {
+    "page": 1,
+    "quote": "In pairwise human evaluation, it achieves win rates of 80.0% against Ovi 1.1 and 60.9% against LTX 2.3 over 2,000 comparisons.",
+    "translation": "在成对人工评测的 2,000 次比较中，它对 Ovi 1.1 的胜率为 80.0%，对 LTX 2.3 为 60.9%。",
+    "kind": "finding",
+    "rects": [
+      [
+        177.45,
+        369.07,
+        506.26,
+        379.13
+      ],
+      [
+        89.01,
+        381.14,
+        279.68,
+        391.05
+      ]
+    ],
+    "page_width": 595.28,
+    "page_height": 841.89
+  },
+  {
+    "page": 5,
+    "quote": "As a result, the base-stage latency remains constant across output resolutions, and the additional cost at higher resolutions is dominated by super-resolution and decoding.",
+    "translation": "因此，基座阶段延迟在不同输出分辨率下保持不变，更高分辨率带来的额外开销主要来自超分和解码。",
+    "kind": "finding",
+    "rects": [
+      [
+        287.26,
+        650.28,
+        523.27,
+        660.34
+      ],
+      [
+        72.0,
+        662.23,
+        525.02,
+        672.29
+      ]
+    ],
+    "page_width": 595.28,
+    "page_height": 841.89
+  },
+  {
+    "page": 5,
+    "quote": "Even so, the entire pipeline takes only 38.4 seconds to produce a 5-second 1080p video.",
+    "translation": "即便如此，整个流水线生成 5 秒 1080p 视频也只需 38.4 秒。",
+    "kind": "finding",
+    "rects": [
+      [
+        72.0,
+        674.26,
+        422.32,
+        684.23
+      ]
+    ],
+    "page_width": 595.28,
+    "page_height": 841.89
+  }
+]

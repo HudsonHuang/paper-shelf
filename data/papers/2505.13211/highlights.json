@@ -1,0 +1,214 @@
+[
+  {
+    "page": 1,
+    "quote": "However, most large-scale video diffusion models continue to rely on globally conditioned denoising architectures that process the entire temporal sequence simultaneously.",
+    "translation": "然而，大多数大规模视频扩散模型仍依赖全局条件去噪架构，一次性处理整段时序。",
+    "kind": "motivation",
+    "rects": [
+      [
+        193.97,
+        535.37,
+        504.0,
+        545.4
+      ],
+      [
+        108.0,
+        546.31,
+        504.0,
+        556.37
+      ],
+      [
+        108.0,
+        557.27,
+        178.52,
+        567.33
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 5,
+    "quote": "In the auto-regressive model, earlier chunks are cleaner than later ones.",
+    "translation": "在自回归模型中，靠前的块比靠后的块更干净。",
+    "kind": "method",
+    "rects": [
+      [
+        108.0,
+        162.39,
+        413.11,
+        172.26
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 7,
+    "quote": "In contrast, within the auto-regressive framework, text-to-video, image-to-video, and video continuation tasks differ solely in the proportion of clean chunks present in the training data.",
+    "translation": "相反，在自回归框架里，文生视频、图生视频和视频续写任务的区别只在于训练数据中干净块的比例。",
+    "kind": "method",
+    "rects": [
+      [
+        494.85,
+        511.57,
+        504.0,
+        521.53
+      ],
+      [
+        108.0,
+        522.47,
+        504.0,
+        532.52
+      ],
+      [
+        108.0,
+        533.42,
+        504.0,
+        543.48
+      ],
+      [
+        108.0,
+        544.44,
+        129.85,
+        554.41
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 33,
+    "quote": "As shown, both of our models achieve outstanding performance, with MAGI-1 (2× decoder) reaching a top overall score of 89.28, ranking first among all models.",
+    "translation": "如表中所示，我们的两个模型都表现出色，其中 MAGI-1（2× 解码器）以 89.28 的总分位居所有模型之首。",
+    "kind": "finding",
+    "rects": [
+      [
+        271.06,
+        506.43,
+        504.0,
+        516.49
+      ],
+      [
+        107.7,
+        516.36,
+        504.0,
+        527.45
+      ],
+      [
+        108.0,
+        528.39,
+        209.82,
+        538.4
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 34,
+    "quote": "The previous state-of-the-art model VideoPoet (Kondratyuk et al., 2023), which also supports video-to-video (V2V) prediction, is outperformed by approximately 27 points.",
+    "translation": "此前的最优模型 VideoPoet（Kondratyuk 等，2023）同样支持视频到视频预测，但被甩开约 27 分。",
+    "kind": "finding",
+    "rects": [
+      [
+        486.99,
+        491.51,
+        504.0,
+        501.57
+      ],
+      [
+        107.7,
+        502.48,
+        504.0,
+        512.53
+      ],
+      [
+        107.72,
+        513.49,
+        451.38,
+        523.47
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 33,
+    "quote": "Notably, the MAGI-1 models demonstrate a significant advantage in the dynamic Degree compared to other approaches, while simultaneously maintaining high visual quality, including strong performance in aesthetic quality and motion smoothness.",
+    "translation": "值得注意的是，MAGI-1 模型在动态程度上相较其他方法优势明显，同时保持了高视觉质量，在美学质量和运动平滑度上也表现强劲。",
+    "kind": "finding",
+    "rects": [
+      [
+        212.94,
+        528.39,
+        504.0,
+        538.4
+      ],
+      [
+        108.0,
+        539.13,
+        504.0,
+        549.37
+      ],
+      [
+        108.0,
+        550.17,
+        505.74,
+        560.3
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 34,
+    "quote": "Even when using only image condition, MAGI-1 still achieves the highest score among all models, reaching 30.23, despite a noticeable drop compared to its video-conditioned version.",
+    "translation": "即使只使用图像条件，MAGI-1 仍在所有模型中得分最高，达到 30.23，尽管相比视频条件版本有明显下降。",
+    "kind": "finding",
+    "rects": [
+      [
+        454.46,
+        513.49,
+        504.0,
+        523.47
+      ],
+      [
+        108.0,
+        524.39,
+        505.25,
+        534.45
+      ],
+      [
+        108.0,
+        535.42,
+        478.29,
+        545.38
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 35,
+    "quote": "These results suggest that MAGI-1 has acquired a non-trivial physical intuition, capable of generating alternative yet physically consistent scenarios.",
+    "translation": "这些结果表明，MAGI-1 已获得相当程度的物理直觉，能够生成物理上自洽的替代场景。",
+    "kind": "finding",
+    "rects": [
+      [
+        145.76,
+        411.5,
+        505.24,
+        421.56
+      ],
+      [
+        108.0,
+        422.53,
+        408.2,
+        432.49
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  }
+]

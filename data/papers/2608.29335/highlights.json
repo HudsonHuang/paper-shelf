@@ -1,0 +1,196 @@
+[
+  {
+    "page": 1,
+    "quote": "However, direct end-to-end training remains challenging, as it is prone to latent collapse and faces an generation–reconstruction conflict.",
+    "translation": "然而，直接的端到端训练仍然困难：它容易出现潜变量坍缩，并面临生成与重建之间的冲突。",
+    "kind": "motivation",
+    "rects": [
+      [
+        151.99,
+        341.27,
+        516.92,
+        351.45
+      ],
+      [
+        95.38,
+        353.23,
+        359.92,
+        363.36
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 5,
+    "quote": "In this view, the entropy term is not a minor regularizer, but rather provides a counteracting force to learned prior fitting and prevents latent collapse.",
+    "translation": "在这个视角下，熵项不是可有可无的正则项，而是对学习到的先验拟合起抵消作用、防止潜变量坍缩的力量。",
+    "kind": "method",
+    "rects": [
+      [
+        70.87,
+        474.03,
+        541.21,
+        483.99
+      ],
+      [
+        70.87,
+        485.98,
+        359.5,
+        495.94
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 3,
+    "quote": "Rather than first learning a reconstruction-oriented latent space and then forcing the generative model to chase it, GenFirst allows the generative objective to shape the latent distribution early, under weak reconstruction pressure and explicit entropy preservation.",
+    "translation": "GenFirst 不是先学一个面向重建的潜空间、再逼生成模型去追它，而是让生成目标在较弱的重建压力和显式的熵保持下，尽早塑造潜分布。",
+    "kind": "method",
+    "rects": [
+      [
+        163.08,
+        418.77,
+        541.12,
+        428.73
+      ],
+      [
+        70.87,
+        430.72,
+        542.52,
+        440.68
+      ],
+      [
+        70.87,
+        442.68,
+        380.15,
+        452.64
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 9,
+    "quote": "More importantly, replacing the reconstruction-trained VAE with the frozen E2E-trained VAE substantially improves a newly trained prior: gFID decreases from 36.33 to 5.67 for EAR and from 7.90 to 3.57 for SiT.",
+    "translation": "更重要的是，把用重建目标训练的 VAE 换成冻结的端到端训练 VAE，能显著提升新训练的生成先验：EAR 的 gFID 从 36.33 降到 5.67，SiT 从 7.90 降到 3.57。",
+    "kind": "finding",
+    "rects": [
+      [
+        70.87,
+        427.38,
+        541.48,
+        437.34
+      ],
+      [
+        70.87,
+        439.34,
+        543.08,
+        449.5
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 11,
+    "quote": "To our knowledge, EiT is the first diffusion model reported to reach an FID below 1.0 without using the Fréchet Distance (FD) loss [82].",
+    "translation": "据我们所知，EiT 是首个不使用 Fréchet 距离（FD）损失就把 FID 做到 1.0 以下的扩散模型。",
+    "kind": "finding",
+    "rects": [
+      [
+        106.81,
+        648.9,
+        541.12,
+        659.05
+      ],
+      [
+        70.87,
+        660.85,
+        228.14,
+        670.82
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 14,
+    "quote": "For text-to-image generation, the 1.3B EiT achieves an overall GenEval [24] score of 0.90, outperforming large-scale text-to-image models such as FLUX.2-dev [41] and Qwen-Image [78], as well as unified multimodal models, including MetaQuery [52] and BAGEL [17].",
+    "translation": "在文生图任务上，1.3B 的 EiT 取得 0.90 的 GenEval 总分，超过 FLUX.2-dev、Qwen-Image 等大规模文生图模型，以及 MetaQuery、BAGEL 等统一多模态模型。",
+    "kind": "finding",
+    "rects": [
+      [
+        205.99,
+        580.6,
+        541.14,
+        590.56
+      ],
+      [
+        70.87,
+        592.55,
+        542.52,
+        602.7
+      ],
+      [
+        70.87,
+        604.51,
+        445.62,
+        614.47
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 10,
+    "quote": "These results suggest that it is difficult to solve the conflict by simply tuning or scheduling the prior weight; the optimization order is critical.",
+    "translation": "这些结果表明，仅靠调整或调度先验权重很难解决这一冲突；优化的先后顺序才是关键。",
+    "kind": "finding",
+    "rects": [
+      [
+        70.51,
+        285.32,
+        542.47,
+        295.28
+      ],
+      [
+        70.87,
+        297.27,
+        214.89,
+        307.23
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 10,
+    "quote": "Compared with REPA-E, EiT consistently achieves lower gFID across VAE initializations: 3.78 vs. 4.34 from scratch, 3.57 vs. 4.07 with SD-VAE initialization, and 2.79 vs. 3.46 with VA-VAE initialization.",
+    "translation": "与 REPA-E 相比，EiT 在不同 VAE 初始化下都取得更低的 gFID：从零训练 3.78 对 4.34，SD-VAE 初始化 3.57 对 4.07，VA-VAE 初始化 2.79 对 3.46。",
+    "kind": "finding",
+    "rects": [
+      [
+        496.52,
+        663.29,
+        541.09,
+        673.25
+      ],
+      [
+        70.51,
+        675.24,
+        542.52,
+        685.41
+      ],
+      [
+        70.62,
+        687.2,
+        454.24,
+        697.36
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  }
+]

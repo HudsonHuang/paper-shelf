@@ -1,0 +1,202 @@
+[
+  {
+    "page": 1,
+    "quote": "Such properties have rarely been measured because diffusion loss does not scale with the number of tokens in natural-language prompts.",
+    "translation": "这类性质很少被测量，因为扩散损失并不随自然语言提示的词数增长。",
+    "kind": "motivation",
+    "rects": [
+      [
+        143.87,
+        577.12,
+        468.13,
+        587.16
+      ],
+      [
+        143.51,
+        588.15,
+        364.69,
+        598.09
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 1,
+    "quote": "Surprisingly, we find that the converged diffusion loss scales with the amount of structured language in the prompt.",
+    "translation": "令人意外的是，我们发现收敛后的扩散损失会随提示中结构化语言的多少呈规律性变化。",
+    "kind": "finding",
+    "rects": [
+      [
+        367.78,
+        588.15,
+        468.14,
+        598.09
+      ],
+      [
+        143.87,
+        599.06,
+        468.13,
+        609.07
+      ],
+      [
+        143.87,
+        610.06,
+        175.11,
+        620.01
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 6,
+    "quote": "We therefore introduce the structured prompt (SP), a typed JSON caption that assigns each represented visual variable to a named field.",
+    "translation": "因此我们提出结构化提示（SP）：一种带类型的 JSON 字幕，把每个被表示的视觉变量放进具名字段。",
+    "kind": "method",
+    "rects": [
+      [
+        395.41,
+        530.25,
+        504.0,
+        540.32
+      ],
+      [
+        108.0,
+        541.04,
+        504.0,
+        551.27
+      ],
+      [
+        108.0,
+        552.25,
+        157.26,
+        562.21
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 9,
+    "quote": "The sweep first shows that caption length does not explain the outcomes.",
+    "translation": "这轮扫描首先表明，字幕长度并不能解释结果。",
+    "kind": "finding",
+    "rects": [
+      [
+        107.69,
+        338.43,
+        402.86,
+        348.49
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 12,
+    "quote": "The results in Figure 9 show that generated-image quality improves with prompter scale: in thinking mode, GenEval++ rises from 46.4% at 0.8B to 86.8% at 397B.",
+    "translation": "图 9 的结果表明，生成图像质量随 prompter 规模提升：在思考模式下，GenEval++ 从 0.8B 的 46.4% 升到 397B 的 86.8%。",
+    "kind": "finding",
+    "rects": [
+      [
+        107.69,
+        420.8,
+        504.0,
+        430.71
+      ],
+      [
+        108.0,
+        431.49,
+        353.15,
+        441.66
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 4,
+    "quote": "Together, the two factors yield an end-to-end system that leads every evaluated open-weight model on all but one reported metric and matches or surpasses the strongest closed systems on most, with the widest margins on the composition- and reasoning-heavy benchmarks.",
+    "translation": "两个因素合在一起，得到一个端到端系统：在除一项外的所有报告指标上领先所有被评估的开源模型，并在多数评测上追平或超过最强的闭源系统，在构图与推理类基准上优势最大。",
+    "kind": "finding",
+    "rects": [
+      [
+        107.69,
+        326.44,
+        504.0,
+        336.3
+      ],
+      [
+        108.0,
+        337.31,
+        504.0,
+        347.28
+      ],
+      [
+        107.64,
+        348.23,
+        391.78,
+        358.26
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 11,
+    "quote": "Table 1 shows that GenEval2 GM and order-swapped GSB against L5 both improve monotonically with schema richness, demonstrating that higher diffusability benefits generated images rather than training loss alone.",
+    "translation": "表 1 显示，GenEval2 GM 和相对 L5 的顺序交换 GSB 都随 schema 丰富度单调提升，说明更高的 diffusability 不只是降低训练损失，也真正改善了生成图像。",
+    "kind": "finding",
+    "rects": [
+      [
+        107.69,
+        492.71,
+        504.35,
+        502.7
+      ],
+      [
+        107.64,
+        503.66,
+        504.0,
+        513.66
+      ],
+      [
+        108.0,
+        514.63,
+        183.9,
+        524.62
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 15,
+    "quote": "The official Qwen-Image prompt enhancer reaches 52.8 GenEval2 GM and 74.7 CoReBench, compared with 72.5 and 85.2 for our system.",
+    "translation": "Qwen-Image 官方 prompt enhancer 的 GenEval2 GM 为 52.8、CoReBench 为 74.7，而我们的系统是 72.5 和 85.2。",
+    "kind": "finding",
+    "rects": [
+      [
+        488.2,
+        360.86,
+        504.0,
+        370.92
+      ],
+      [
+        108.0,
+        371.66,
+        504.0,
+        381.85
+      ],
+      [
+        107.64,
+        382.62,
+        248.53,
+        392.84
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  }
+]
