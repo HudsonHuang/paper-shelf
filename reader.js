@@ -75,11 +75,13 @@ function warmPdfCache() {
   if (!("serviceWorker" in navigator) || !pdfSourceUsed) return;
   if (/^https?:\/\//.test(pdfSourceUsed)) return;
   clearTimeout(pdfWarmTimer);
+  // Wait until the reader has settled: warming while the first pages are still
+  // loading would steal bandwidth from the range requests that matter.
   pdfWarmTimer = setTimeout(() => {
-    const run = () => fetch(pdfSourceUsed, { cache: "force-cache" }).catch(() => {});
-    if ("requestIdleCallback" in window) requestIdleCallback(run, { timeout: 4000 });
+    const run = () => fetch(pdfSourceUsed, { cache: "force-cache", priority: "low" }).catch(() => {});
+    if ("requestIdleCallback" in window) requestIdleCallback(run, { timeout: 5000 });
     else run();
-  }, 6000);
+  }, 20000);
 }
 
 function esc(s = "") {
