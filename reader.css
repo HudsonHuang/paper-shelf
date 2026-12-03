@@ -502,7 +502,7 @@ body.notes-open { overflow: hidden; }
   .notes-panel { padding: 18px 17px 15px; }
 }
 
-@media (max-width: 900px), (max-height: 500px) and (pointer: coarse) {
+@media (max-width: 900px), (max-height: 500px) and (pointer: coarse), (pointer: coarse) and (orientation: landscape) {
   .reader-grid { grid-template-columns: 1fr; gap: 0; }
   .notes-panel {
     position: fixed;
@@ -777,3 +777,14 @@ body.notes-open { overflow: hidden; }
   0%, 100% { background: rgba(43, 87, 223, 0.26); }
   35% { background: rgba(43, 87, 223, 0.6); }
 }
+
+.sync-state {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 7.5px;
+  letter-spacing: 0.04em;
+  color: var(--faint);
+  text-transform: none;
+}
+.sync-state[data-state="online"] { color: var(--sage); }
+.sync-state[data-state="offline"] { color: #a64b3c; }

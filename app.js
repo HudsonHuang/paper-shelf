@@ -316,7 +316,7 @@ function setupTableView(papers) {
 }
 
 function isMobileTable() {
-  return window.matchMedia("(max-width: 900px), (max-height: 500px) and (pointer: coarse)").matches;
+  return window.matchMedia("(max-width: 900px), (max-height: 500px) and (pointer: coarse), (pointer: coarse) and (orientation: landscape)").matches;
 }
 
 async function enterTableLandscape() {
@@ -377,7 +377,7 @@ function setupViewToggle() {
   viewButtons.forEach((btn) => {
     btn.addEventListener("click", () => setView(btn.dataset.view, true, true));
   });
-  tableBack?.addEventListener("click", () => setView("cards"));
+  tableBack?.addEventListener("click", () => setView("cards", true, true));
   tableRotate?.addEventListener("click", () => enterTableLandscape());
 
   let saved = null;

@@ -30,6 +30,7 @@ const popClose = document.querySelector("#note-pop-close");
 const userNotesBox = document.querySelector("#user-notes");
 const userNotesList = document.querySelector("#user-notes-list");
 const userCount = document.querySelector("#user-count");
+const syncState = document.querySelector("#sync-state");
 const exportNotes = document.querySelector("#export-notes");
 const importNotes = document.querySelector("#import-notes");
 const importNotesFile = document.querySelector("#import-notes-file");
@@ -46,7 +47,8 @@ let selectionData = null;
 let annotationMenu = null;
 let annotationEditor = null;
 const annotationStoragePrefix = "paper-shelf:annotations:v1:";
-const MOBILE_QUERY = "(max-width: 900px), (max-height: 500px) and (pointer: coarse)";
+const MOBILE_QUERY = "(max-width: 900px), (max-height: 500px) and (pointer: coarse), (pointer: coarse) and (orientation: landscape)";
+const API_BASE = "https://paper-shelf-api.hudsonhuang.workers.dev";
 const isMobileLayout = () => window.matchMedia(MOBILE_QUERY).matches;
 const views = [];
 
@@ -68,7 +70,13 @@ function kindOf(note) {
 
 function loadUserNotes(slug) {
   try {
-    return JSON.parse(localStorage.getItem(annotationStoragePrefix + slug) || "[]");
+    const data = JSON.parse(localStorage.getItem(annotationStoragePrefix + slug) || "[]");
+    if (!Array.isArray(data)) return [];
+    return data.filter((n) => n && typeof n === "object" && n.id && n.page && Array.isArray(n.rects)).map((n) => ({
+      ...n,
+      quote: typeof n.quote === "string" ? n.quote : "",
+      note: typeof n.note === "string" ? n.note : "",
+    }));
   } catch (_) {
     return [];
   }
@@ -81,6 +89,54 @@ function persistUserNotes() {
   } catch (err) {
     console.warn("annotation save failed", err);
     alert("标注保存失败：浏览器本地存储空间不足或被禁用。");
+  }
+}
+
+function setSync(state, text) {
+  if (!syncState) return;
+  syncState.dataset.state = state;
+  syncState.textContent = text;
+}
+
+async function apiRequest(path, options = {}) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+  try {
+    const res = await fetch(API_BASE + path, {
+      ...options,
+      signal: controller.signal,
+      headers: { ...(options.body ? { "Content-Type": "application/json" } : {}), ...(options.headers || {}) },
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+    return data;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function hydrateSharedAnnotations() {
+  if (!currentPaper) return;
+  try {
+    const data = await apiRequest(`/api/annotations?paper=${encodeURIComponent(currentPaper.slug)}`);
+    if (Array.isArray(data.annotations)) {
+      const merged = new Map(data.annotations.map((n) => [n.id, n]));
+      // Keep anything added while the request was in flight.
+      for (const note of userNotes) if (!merged.has(note.id)) merged.set(note.id, note);
+      userNotes = [...merged.values()].map((n) => ({
+        ...n,
+        quote: typeof n.quote === "string" ? n.quote : "",
+        note: typeof n.note === "string" ? n.note : "",
+      }));
+      persistUserNotes();
+      indexUserNotes();
+      renderUserNotes();
+      refreshUserHighlights();
+      setSync("online", "已同步");
+    }
+  } catch (err) {
+    console.warn("shared annotations unavailable", err);
+    setSync("offline", "离线");
   }
 }
 
@@ -102,7 +158,8 @@ function renderUserNotes() {
   }
   userNotesList.innerHTML = userNotes
     .map((n, i) => {
-      const q = n.quote.length > 120 ? `${n.quote.slice(0, 119)}…` : n.quote;
+      const quote = n.quote || "";
+      const q = quote.length > 120 ? `${quote.slice(0, 119)}…` : quote;
       const body = n.note ? esc(n.note) : `<span class="user-note-empty">（无文字批注）</span>`;
       return `
         <button class="user-note-item" type="button" data-user-note="${i}">
@@ -263,7 +320,7 @@ function setupAnnotationUI() {
     setTimeout(() => annotationEditor.querySelector("#annotation-note").focus(), 50);
   };
 
-  annotationEditor.addEventListener("click", (e) => {
+  annotationEditor.addEventListener("click", async (e) => {
     const action = e.target.closest("[data-action]")?.dataset.action;
     if (action === "cancel") close();
     if (action === "save") {
@@ -271,15 +328,47 @@ function setupAnnotationUI() {
       if (editing) {
         editing.note = noteText;
         editing.updatedAt = new Date().toISOString();
+        if (!editing.id.startsWith("u-")) {
+          try {
+            await apiRequest(`/api/annotations/${encodeURIComponent(editing.id)}`, {
+              method: "PATCH",
+              body: JSON.stringify({ note: noteText }),
+            });
+            setSync("online", "已同步");
+          } catch (err) {
+            console.warn("shared update failed", err);
+            setSync("offline", "离线");
+            alert("共享服务器暂时不可用，修改已保留在本机。");
+          }
+        }
       } else if (draft) {
-        userNotes.push({
+        const localNote = {
           id: `u-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
           page: draft.page,
           rects: draft.rects,
           quote: draft.quote,
           note: noteText,
-          createdAt: new Date().toISOString(),
-        });
+          created_at: new Date().toISOString(),
+        };
+        try {
+          const data = await apiRequest("/api/annotations", {
+            method: "POST",
+            body: JSON.stringify({
+              paper: currentPaper.slug,
+              page: draft.page,
+              rects: draft.rects,
+              quote: draft.quote,
+              note: noteText,
+            }),
+          });
+          userNotes.push(data.annotation);
+          setSync("online", "已同步");
+        } catch (err) {
+          console.warn("shared save failed", err);
+          userNotes.push(localNote);
+          setSync("offline", "离线");
+          alert("共享服务器暂时不可用，标注已暂存在本机。");
+        }
       }
       persistUserNotes();
       indexUserNotes();
@@ -289,7 +378,18 @@ function setupAnnotationUI() {
       window.getSelection()?.removeAllRanges();
     }
     if (action === "delete" && editing) {
-      userNotes = userNotes.filter((n) => n.id !== editing.id);
+      const target = editing;
+      if (!target.id.startsWith("u-")) {
+        try {
+          await apiRequest(`/api/annotations/${encodeURIComponent(target.id)}`, { method: "DELETE" });
+          setSync("online", "已同步");
+        } catch (err) {
+          console.warn("shared delete failed", err);
+          setSync("offline", "离线");
+          alert("共享服务器暂时不可用，本机标注已移除。");
+        }
+      }
+      userNotes = userNotes.filter((n) => n.id !== target.id);
       persistUserNotes();
       indexUserNotes();
       renderUserNotes();
@@ -325,7 +425,12 @@ function setupAnnotationUI() {
       if (!Array.isArray(imported)) throw new Error("not an array");
       const byId = new Map(userNotes.map((n) => [n.id, n]));
       for (const n of imported) {
-        if (n && n.id && n.page && Array.isArray(n.rects)) byId.set(n.id, n);
+        if (!n || !n.id || !n.page || !Array.isArray(n.rects)) continue;
+        byId.set(n.id, {
+          ...n,
+          quote: typeof n.quote === "string" ? n.quote : "",
+          note: typeof n.note === "string" ? n.note : "",
+        });
       }
       userNotes = [...byId.values()];
       persistUserNotes();
@@ -433,6 +538,7 @@ async function boot() {
   setupMobileNotes();
   setupPopover();
   setupAnnotationUI();
+  hydrateSharedAnnotations();
 
   try {
     pdf = await pdfjsLib.getDocument({ url: paper.pdf, useSystemFonts: true }).promise;
@@ -516,7 +622,9 @@ async function renderPage(view) {
   view.rendering = true;
   try {
     const page = await pdf.getPage(view.n);
+    view.page = page;
     const base = page.getViewport({ scale: 1 });
+    view.baseWidth = base.width;
     const stageWidth = stage.clientWidth || 900;
     const targetWidth = Math.min(1000, Math.max(760, stageWidth));
     const scale = targetWidth / base.width;
@@ -544,12 +652,15 @@ async function renderPage(view) {
     textLayerDiv.style.setProperty("--scale-factor", view.sheet.clientWidth / base.width);
     try {
       const textContent = await page.getTextContent();
+      view.textContent = textContent;
       const textLayer = new pdfjsLib.TextLayer({
         textContentSource: textContent,
         container: textLayerDiv,
         viewport,
       });
       await textLayer.render();
+      view.textLayer = textLayer;
+      view.textLayerDiv = textLayerDiv;
       view.sheet.append(textLayerDiv);
     } catch (err) {
       console.warn("text layer failed", view.n, err);
@@ -600,6 +711,37 @@ async function renderPage(view) {
     view.rendering = false;
   }
 }
+
+async function refreshTextLayers() {
+  for (const view of views) {
+    if (!view.rendered || !view.page || !view.textContent || !view.textLayerDiv) continue;
+    const width = view.sheet.clientWidth;
+    if (!width) continue;
+    const scale = width / view.baseWidth;
+    const viewport = view.page.getViewport({ scale });
+    view.textLayerDiv.innerHTML = "";
+    view.textLayerDiv.style.width = "100%";
+    view.textLayerDiv.style.height = "100%";
+    view.textLayerDiv.style.setProperty("--scale-factor", scale);
+    try {
+      const textLayer = new pdfjsLib.TextLayer({
+        textContentSource: view.textContent,
+        container: view.textLayerDiv,
+        viewport,
+      });
+      await textLayer.render();
+      view.textLayer = textLayer;
+    } catch (err) {
+      console.warn("text layer resize failed", view.n, err);
+    }
+  }
+}
+
+let textResizeTimer = null;
+window.addEventListener("resize", () => {
+  clearTimeout(textResizeTimer);
+  textResizeTimer = setTimeout(refreshTextLayers, 220);
+});
 
 function jumpToNote(index) {
   const note = notes[index];

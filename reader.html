@@ -47,12 +47,14 @@
 
         <div class="user-notes" id="user-notes" hidden>
           <div class="user-notes-head">
-            <span>我的标注 <em id="user-count">00</em></span>
+            <span>共享标注 <em id="user-count">00</em></span>
+            <span class="sync-state" id="sync-state">连接中</span>
             <div class="user-notes-actions">
               <button id="export-notes" type="button">导出</button>
               <button id="import-notes" type="button">导入</button>
             </div>
           </div>
+          <p class="user-note-hint">所有人可见 · 保存到共享服务器</p>
           <div id="user-notes-list"></div>
         </div>
         <input id="import-notes-file" type="file" accept="application/json" hidden />
