@@ -644,6 +644,24 @@ body.notes-open { overflow: hidden; }
   color: var(--ink-soft);
 }
 
+.user-note-flag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 7px;
+  letter-spacing: 0.04em;
+  vertical-align: 1px;
+  color: #8a6a1f;
+  background: rgba(212, 168, 60, 0.16);
+}
+
+.user-note-flag[data-flag="local"] {
+  color: var(--muted);
+  background: rgba(111, 107, 96, 0.12);
+}
+
 .user-note-body {
   display: block;
   margin-top: 4px;
@@ -708,6 +726,24 @@ body.notes-open { overflow: hidden; }
   font-weight: 500;
 }
 
+.annotation-readonly {
+  margin: 8px 0 0;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.annotation-count {
+  margin: 6px 0 0;
+  min-height: 14px;
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.03em;
+  color: var(--faint);
+  text-align: right;
+}
+
+.annotation-count[data-low="1"] { color: #a64b3c; }
+
 .annotation-quote {
   margin: 13px 0;
   padding: 10px 12px;
@@ -740,7 +776,7 @@ body.notes-open { overflow: hidden; }
   background: #fff;
   color: var(--ink);
   font-family: var(--sans);
-  font-size: 13px;
+  font-size: 16px; /* 16px keeps iOS Safari from zooming into the field */
   line-height: 1.7;
 }
 
@@ -788,3 +824,4 @@ body.notes-open { overflow: hidden; }
 }
 .sync-state[data-state="online"] { color: var(--sage); }
 .sync-state[data-state="offline"] { color: #a64b3c; }
+.sync-state[data-state="pending"] { color: #8a6a1f; }

@@ -202,6 +202,8 @@ function setupDeck(entry) {
 
 function setupLightbox() {
   let lastFocus = null;
+  // Everything behind the lightbox is made inert so Tab cannot wander into it.
+  const pageShell = [document.querySelector(".masthead"), document.querySelector("main"), document.querySelector(".site-foot")].filter(Boolean);
   lightbox.setAttribute("role", "dialog");
   lightbox.setAttribute("aria-modal", "true");
   lightbox.setAttribute("aria-label", "图片查看");
@@ -227,12 +229,14 @@ function setupLightbox() {
       lightboxCap.textContent = fig ? `${label} · ${rawCaption}` : img.alt;
       lightbox.hidden = false;
       document.body.style.overflow = "hidden";
+      pageShell.forEach((el) => { el.inert = true; });
       lightboxClose.focus();
     });
   });
 
   const close = () => {
     lightbox.hidden = true;
+    pageShell.forEach((el) => { el.inert = false; });
     lightboxImg.removeAttribute("src");
     lightboxImg.onerror = null;
     document.body.style.overflow = "";
@@ -244,6 +248,14 @@ function setupLightbox() {
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !lightbox.hidden) close();
+    if (e.key === "Tab" && !lightbox.hidden) {
+      const focusables = [...lightbox.querySelectorAll("button, [href], [tabindex]:not([tabindex='-1'])")];
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
   });
 }
 
@@ -378,6 +390,12 @@ function setupViewToggle() {
     btn.addEventListener("click", () => setView(btn.dataset.view, true, true));
   });
   tableBack?.addEventListener("click", () => setView("cards", true, true));
+  if (tableRotate && !(screen.orientation && screen.orientation.lock)) {
+    // iOS Safari cannot lock orientation: be honest about what the button does.
+    tableRotate.textContent = "全屏";
+    tableRotate.title = "展开为全屏表格；横屏请手动旋转设备";
+    tableRotate.setAttribute("aria-label", "展开为全屏表格");
+  }
   tableRotate?.addEventListener("click", () => enterTableLandscape());
 
   let saved = null;

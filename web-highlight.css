@@ -222,3 +222,13 @@
   .ps-toolbar { right: 14px !important; bottom: 14px !important; }
   .ps-panel { right: 14px !important; bottom: 68px !important; width: calc(100vw - 28px) !important; }
 }
+
+/* Mobile: keep the floating toolbar clear of the notch/home indicator and let
+   the reader scroll the last paragraph past it. */
+@media (max-width: 720px) {
+  body { padding-bottom: 78px !important; }
+  .ps-toolbar {
+    right: 14px !important;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}

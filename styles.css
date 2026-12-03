@@ -269,6 +269,15 @@ a { color: inherit; }
   font-size: 8px;
 }
 
+.table-scroll-hint {
+  display: none;
+  margin: 0 0 8px;
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.04em;
+  color: var(--faint);
+}
+
 .table-wrap {
   overflow-x: auto;
   border: 1px solid var(--line);
@@ -1138,3 +1147,16 @@ body.table-open .table-view .table-wrap:focus-visible { outline: 2px solid rgba(
 }
 .figure-tile { max-width: min(760px, 84vw); }
 .figure-tile img { max-width: 100%; }
+
+/* mobile table: hint + keep the open action pinned while scrolling columns */
+@media (max-width: 900px) {
+  .table-scroll-hint { display: block; }
+  .paper-table th.col-link,
+  .paper-table td:nth-child(4) {
+    position: sticky;
+    right: 0;
+    z-index: 2;
+    background: var(--surface);
+    box-shadow: -14px 0 18px -16px rgba(40, 30, 12, 0.35);
+  }
+}

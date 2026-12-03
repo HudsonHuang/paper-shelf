@@ -47,6 +47,9 @@ let selectionData = null;
 let annotationMenu = null;
 let annotationEditor = null;
 const annotationStoragePrefix = "paper-shelf:annotations:v1:";
+const MAX_NOTE_LENGTH = 2000;
+const MAX_HIGHLIGHT_RECTS = 40;
+const MAX_QUOTE_LENGTH = 1200;
 const MOBILE_QUERY = "(max-width: 900px), (max-height: 500px) and (pointer: coarse), (pointer: coarse) and (orientation: landscape)";
 const API_BASE = "https://paper-shelf-api.hudsonhuang.workers.dev";
 const isMobileLayout = () => window.matchMedia(MOBILE_QUERY).matches;
@@ -100,45 +103,128 @@ function setSync(state, text) {
 
 async function apiRequest(path, options = {}) {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 8000);
+  const timer = setTimeout(() => controller.abort(), options.timeout || 8000);
   try {
+    const headers = {};
+    if (options.body) headers["Content-Type"] = "application/json";
+    if (options.token) headers["X-Edit-Token"] = options.token;
     const res = await fetch(API_BASE + path, {
-      ...options,
+      method: options.method,
+      body: options.body,
+      headers,
       signal: controller.signal,
-      headers: { ...(options.body ? { "Content-Type": "application/json" } : {}), ...(options.headers || {}) },
     });
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+    if (!res.ok) {
+      const err = new Error(data.error || `HTTP ${res.status}`);
+      err.status = res.status;
+      throw err;
+    }
     return data;
   } finally {
     clearTimeout(timer);
   }
 }
 
+// 4xx means the request itself is wrong (too long, not ours): retrying cannot
+// help, and it must not be reported as "server offline".
+const isClientError = (err) => Number.isInteger(err?.status) && err.status >= 400 && err.status < 500;
+// A note can be edited only by the browser that created it: the edit token is
+// returned once by POST and never exposed by GET.
+const noteIsOwned = (note) => Boolean(note?.token) || String(note?.id || "").startsWith("u-");
+
 async function hydrateSharedAnnotations() {
   if (!currentPaper) return;
   try {
     const data = await apiRequest(`/api/annotations?paper=${encodeURIComponent(currentPaper.slug)}`);
-    if (Array.isArray(data.annotations)) {
-      const merged = new Map(data.annotations.map((n) => [n.id, n]));
-      // Keep anything added while the request was in flight.
-      for (const note of userNotes) if (!merged.has(note.id)) merged.set(note.id, note);
-      userNotes = [...merged.values()].map((n) => ({
-        ...n,
-        quote: typeof n.quote === "string" ? n.quote : "",
-        note: typeof n.note === "string" ? n.note : "",
-      }));
-      persistUserNotes();
-      indexUserNotes();
-      renderUserNotes();
-      refreshUserHighlights();
-      setSync("online", "已同步");
+    if (!Array.isArray(data.annotations)) return;
+    const localById = new Map(userNotes.map((n) => [n.id, n]));
+    const merged = new Map();
+    for (const remote of data.annotations) {
+      const local = localById.get(remote.id);
+      const note = {
+        ...remote,
+        quote: typeof remote.quote === "string" ? remote.quote : "",
+        note: typeof remote.note === "string" ? remote.note : "",
+        token: local?.token,
+      };
+      // An unsynced local edit wins over the server copy.
+      if (local?.dirty) {
+        note.note = local.note;
+        note.dirty = true;
+        note.updatedAt = local.updatedAt;
+      }
+      merged.set(note.id, note);
     }
+    // Notes created while the server was unreachable stay in the list and are
+    // retried below instead of being dropped on reload.
+    for (const note of userNotes) if (!merged.has(note.id)) merged.set(note.id, note);
+    userNotes = [...merged.values()];
+    indexUserNotes();
+    renderUserNotes();
+    persistUserNotes();
+    refreshUserHighlights();
+    await flushLocalNotes();
   } catch (err) {
     console.warn("shared annotations unavailable", err);
     setSync("offline", "离线");
   }
 }
+
+async function flushLocalNotes() {
+  const pending = userNotes.filter((n) => n.pending || n.dirty);
+  if (!pending.length) {
+    setSync("online", "已同步");
+    return;
+  }
+  setSync("pending", `${pending.length} 条待同步`);
+  for (const note of pending) {
+    try {
+      if (note.pending && String(note.id).startsWith("u-")) {
+        const data = await apiRequest("/api/annotations", {
+          method: "POST",
+          body: JSON.stringify({
+            paper: currentPaper.slug,
+            page: note.page,
+            rects: note.rects,
+            quote: note.quote,
+            note: note.note,
+          }),
+        });
+        const created = data.annotation;
+        note.id = created.id;
+        note.created_at = created.created_at;
+        note.token = created.token;
+        delete note.pending;
+      } else if (note.dirty) {
+        await apiRequest(`/api/annotations/${encodeURIComponent(note.id)}`, {
+          method: "PATCH",
+          body: JSON.stringify({ note: note.note }),
+          token: note.token,
+        });
+        delete note.dirty;
+      }
+    } catch (err) {
+      if (isClientError(err)) {
+        // The server refused this note for good; keep it on the device.
+        delete note.pending;
+        delete note.dirty;
+        note.localOnly = true;
+        console.warn("note cannot be synced", err);
+        continue;
+      }
+      break; // still offline: leave the rest queued for the next visit
+    }
+  }
+  persistUserNotes();
+  indexUserNotes();
+  renderUserNotes();
+  refreshUserHighlights();
+  const left = userNotes.filter((n) => n.pending || n.dirty);
+  if (left.length) setSync("pending", `${left.length} 条待同步`);
+  else setSync("online", "已同步");
+}
+
 
 function indexUserNotes() {
   userNotes.sort((a, b) => a.page - b.page || (a.rects?.[0]?.[1] || 0) - (b.rects?.[0]?.[1] || 0));
@@ -149,11 +235,18 @@ function indexUserNotes() {
   }
 }
 
+function userNoteStatus(note) {
+  if (note.pending) return `<span class="user-note-flag" data-flag="pending">待上传</span>`;
+  if (note.dirty) return `<span class="user-note-flag" data-flag="pending">待更新</span>`;
+  if (note.localOnly) return `<span class="user-note-flag" data-flag="local">仅本机</span>`;
+  return "";
+}
+
 function renderUserNotes() {
   userCount.textContent = pad(userNotes.length);
   userNotesBox.hidden = false;
   if (!userNotes.length) {
-    userNotesList.innerHTML = `<p class="user-note-empty">还没有自己的标注。选中正文，右键或点浮动按钮即可高亮。</p>`;
+    userNotesList.innerHTML = `<p class="user-note-empty">还没有批注。选中正文，右键或点浮动按钮即可高亮；保存后所有访问者都能看到。</p>`;
     return;
   }
   userNotesList.innerHTML = userNotes
@@ -163,7 +256,7 @@ function renderUserNotes() {
       const body = n.note ? esc(n.note) : `<span class="user-note-empty">（无文字批注）</span>`;
       return `
         <button class="user-note-item" type="button" data-user-note="${i}">
-          <span class="user-note-quote">${esc(q)}</span>
+          <span class="user-note-quote">${esc(q)}${userNoteStatus(n)}</span>
           <span class="user-note-body">${body}</span>
         </button>`;
     })
@@ -184,7 +277,7 @@ function drawUserHighlights(sheet) {
       el.type = "button";
       el.className = "user-hl";
       el.dataset.userId = note.id;
-      el.title = note.note || "我的标注";
+      el.title = note.note || (noteIsOwned(note) ? "我的批注" : "共享批注");
       el.style.left = `${r[0] * 100}%`;
       el.style.top = `${r[1] * 100}%`;
       el.style.width = `${r[2] * 100}%`;
@@ -224,6 +317,36 @@ function jumpToUserNote(index) {
   if (!flash()) setTimeout(flash, 500);
 }
 
+function mergeLineRects(rects) {
+  // A PDF line is made of many text spans, so getClientRects() returns one
+  // fragment per span. Merge fragments that sit on the same visual line and
+  // are horizontally adjacent; otherwise a five-line quote produces dozens of
+  // rects and the shared API rejects it.
+  const sorted = [...rects].sort((a, b) => a[1] - b[1] || a[0] - b[0]);
+  const out = [];
+  for (const r of sorted) {
+    const prev = out[out.length - 1];
+    if (prev) {
+      const lineTol = Math.max(prev[3], r[3]) * 0.6;
+      const prevMid = prev[1] + prev[3] / 2;
+      const mid = r[1] + r[3] / 2;
+      const gap = r[0] - (prev[0] + prev[2]);
+      if (Math.abs(mid - prevMid) <= lineTol && gap <= lineTol) {
+        const right = Math.max(prev[0] + prev[2], r[0] + r[2]);
+        const top = Math.min(prev[1], r[1]);
+        const bottom = Math.max(prev[1] + prev[3], r[1] + r[3]);
+        prev[0] = Math.min(prev[0], r[0]);
+        prev[1] = top;
+        prev[2] = right - prev[0];
+        prev[3] = bottom - top;
+        continue;
+      }
+    }
+    out.push([...r]);
+  }
+  return out;
+}
+
 function getSelectionData() {
   const sel = window.getSelection();
   if (!sel || sel.isCollapsed || !sel.rangeCount) return null;
@@ -251,7 +374,7 @@ function getSelectionData() {
   if (!rects.length) return null;
   const quote = sel.toString().replace(/\s+/g, " ").trim();
   if (!quote) return null;
-  return { page: Number(sheet.dataset.page), rects, quote };
+  return { page: Number(sheet.dataset.page), rects: mergeLineRects(rects), quote };
 }
 
 function hideSelectionMenu() {
@@ -281,17 +404,28 @@ function setupAnnotationUI() {
   annotationMenu.querySelector("button").addEventListener("click", () => {
     const data = selectionData;
     hideSelectionMenu();
-    if (data) openAnnotationEditor(null, data);
+    if (!data) return;
+    if (data.rects.length > MAX_HIGHLIGHT_RECTS) {
+      alert(`这次选了 ${data.rects.length} 行，太长了。请分几次标注，每次不超过 ${MAX_HIGHLIGHT_RECTS} 行。`);
+      return;
+    }
+    if (data.quote.length > MAX_QUOTE_LENGTH) {
+      alert(`选中的原文有 ${data.quote.length} 个字，超过 ${MAX_QUOTE_LENGTH} 字上限，请缩短选区。`);
+      return;
+    }
+    openAnnotationEditor(null, data);
   });
 
   annotationEditor = document.createElement("dialog");
   annotationEditor.className = "annotation-editor";
   annotationEditor.innerHTML = `
-    <p class="eyebrow">MY ANNOTATION</p>
-    <h3>我的标注</h3>
+    <p class="eyebrow">ANNOTATION</p>
+    <h3 class="annotation-title">我的批注</h3>
     <blockquote class="annotation-quote"></blockquote>
+    <p class="annotation-readonly" hidden>这条批注由别人写下，只能读。</p>
     <label for="annotation-note">批注（可选）</label>
-    <textarea id="annotation-note" placeholder="写下你的想法…"></textarea>
+    <textarea id="annotation-note" maxlength="2000" placeholder="写下你的想法…"></textarea>
+    <p class="annotation-count" aria-live="polite"></p>
     <div class="annotation-actions">
       <button class="danger" type="button" data-action="delete" hidden>删除</button>
       <span class="spacer"></span>
@@ -309,84 +443,137 @@ function setupAnnotationUI() {
     draft = null;
   };
 
+  const updateCount = () => {
+    const ta = annotationEditor.querySelector("#annotation-note");
+    const count = annotationEditor.querySelector(".annotation-count");
+    const left = MAX_NOTE_LENGTH - ta.value.length;
+    count.textContent = left < 200 ? `还能写 ${left} 字` : "";
+    count.dataset.low = left <= 0 ? "1" : "";
+  };
+
   const open = (note, data) => {
     editing = note;
     draft = data;
+    const owned = !note || noteIsOwned(note);
+    annotationEditor.querySelector(".annotation-title").textContent = owned ? "我的批注" : "共享批注";
+    annotationEditor.querySelector(".annotation-readonly").hidden = owned;
     annotationEditor.querySelector(".annotation-quote").textContent = note ? note.quote : data.quote;
-    annotationEditor.querySelector("#annotation-note").value = note?.note || "";
+    const ta = annotationEditor.querySelector("#annotation-note");
+    ta.value = note?.note || "";
+    ta.readOnly = !owned;
+    updateCount();
     const del = annotationEditor.querySelector('[data-action="delete"]');
-    del.hidden = !note;
+    del.hidden = !note || !owned;
+    annotationEditor.querySelector('[data-action="save"]').hidden = !owned;
     if (!annotationEditor.open) annotationEditor.showModal();
-    setTimeout(() => annotationEditor.querySelector("#annotation-note").focus(), 50);
+    setTimeout(() => ta.focus(), 50);
   };
+
+  annotationEditor.querySelector("#annotation-note").addEventListener("input", updateCount);
 
   annotationEditor.addEventListener("click", async (e) => {
     const action = e.target.closest("[data-action]")?.dataset.action;
     if (action === "cancel") close();
     if (action === "save") {
+      const saveBtn = annotationEditor.querySelector('[data-action="save"]');
+      if (saveBtn.disabled) return;
       const noteText = annotationEditor.querySelector("#annotation-note").value.trim();
-      if (editing) {
-        editing.note = noteText;
-        editing.updatedAt = new Date().toISOString();
-        if (!editing.id.startsWith("u-")) {
+      if (noteText.length > MAX_NOTE_LENGTH) {
+        alert(`批注最多 ${MAX_NOTE_LENGTH} 字，请删掉 ${noteText.length - MAX_NOTE_LENGTH} 字再保存。`);
+        return;
+      }
+      saveBtn.disabled = true;
+      let keepOpen = false;
+      try {
+        if (editing) {
+          editing.note = noteText;
+          editing.updatedAt = new Date().toISOString();
+          if (!String(editing.id).startsWith("u-")) {
+            try {
+              await apiRequest(`/api/annotations/${encodeURIComponent(editing.id)}`, {
+                method: "PATCH",
+                body: JSON.stringify({ note: noteText }),
+                token: editing.token,
+              });
+              delete editing.dirty;
+              delete editing.localOnly;
+            } catch (err) {
+              console.warn("shared update failed", err);
+              if (isClientError(err)) {
+                // Not our note (403), already gone (404), or invalid input.
+                editing.localOnly = true;
+                delete editing.dirty;
+                alert(`这次修改没有同步到服务器：${err.message}。改动只保留在本机。`);
+              } else {
+                editing.dirty = true;
+                alert("共享服务器暂时不可用，修改已保留在本机，下次打开会自动重试。");
+              }
+            }
+          }
+        } else if (draft) {
+          const localNote = {
+            id: `u-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+            page: draft.page,
+            rects: draft.rects,
+            quote: draft.quote,
+            note: noteText,
+            created_at: new Date().toISOString(),
+            pending: true,
+          };
           try {
-            await apiRequest(`/api/annotations/${encodeURIComponent(editing.id)}`, {
-              method: "PATCH",
-              body: JSON.stringify({ note: noteText }),
+            const data = await apiRequest("/api/annotations", {
+              method: "POST",
+              body: JSON.stringify({
+                paper: currentPaper.slug,
+                page: draft.page,
+                rects: draft.rects,
+                quote: draft.quote,
+                note: noteText,
+              }),
             });
-            setSync("online", "已同步");
+            userNotes.push(data.annotation);
           } catch (err) {
-            console.warn("shared update failed", err);
-            setSync("offline", "离线");
-            alert("共享服务器暂时不可用，修改已保留在本机。");
+            console.warn("shared save failed", err);
+            if (isClientError(err)) {
+              // Rejecting is final: do not pretend this note exists locally.
+              alert(`这条标注没有保存：${err.message}。请缩短选区或稍后再试。`);
+              keepOpen = true;
+            } else {
+              userNotes.push(localNote);
+              alert("共享服务器暂时不可用，标注已暂存在本机，下次打开这篇论文会自动重试上传。");
+            }
           }
         }
-      } else if (draft) {
-        const localNote = {
-          id: `u-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-          page: draft.page,
-          rects: draft.rects,
-          quote: draft.quote,
-          note: noteText,
-          created_at: new Date().toISOString(),
-        };
-        try {
-          const data = await apiRequest("/api/annotations", {
-            method: "POST",
-            body: JSON.stringify({
-              paper: currentPaper.slug,
-              page: draft.page,
-              rects: draft.rects,
-              quote: draft.quote,
-              note: noteText,
-            }),
-          });
-          userNotes.push(data.annotation);
-          setSync("online", "已同步");
-        } catch (err) {
-          console.warn("shared save failed", err);
-          userNotes.push(localNote);
-          setSync("offline", "离线");
-          alert("共享服务器暂时不可用，标注已暂存在本机。");
-        }
+      } finally {
+        saveBtn.disabled = false;
       }
+      if (keepOpen) return;
       persistUserNotes();
       indexUserNotes();
       renderUserNotes();
       refreshUserHighlights();
+      const unsynced = userNotes.filter((n) => n.pending || n.dirty).length;
+      setSync(unsynced ? "pending" : "online", unsynced ? `${unsynced} 条待同步` : "已同步");
       close();
       window.getSelection()?.removeAllRanges();
     }
     if (action === "delete" && editing) {
       const target = editing;
-      if (!target.id.startsWith("u-")) {
+      if (!noteIsOwned(target)) return;
+      if (!confirm("删除这条批注？所有打开这篇论文的人都会看不到它。")) return;
+      if (!String(target.id).startsWith("u-")) {
         try {
-          await apiRequest(`/api/annotations/${encodeURIComponent(target.id)}`, { method: "DELETE" });
-          setSync("online", "已同步");
+          await apiRequest(`/api/annotations/${encodeURIComponent(target.id)}`, {
+            method: "DELETE",
+            token: target.token,
+          });
         } catch (err) {
           console.warn("shared delete failed", err);
-          setSync("offline", "离线");
-          alert("共享服务器暂时不可用，本机标注已移除。");
+          if (isClientError(err)) {
+            alert(`这条批注没有从服务器删除：${err.message}。`);
+          } else if (!confirm("服务器暂时连不上，只在本地移除这条批注？")) {
+            return;
+          }
         }
       }
       userNotes = userNotes.filter((n) => n.id !== target.id);
@@ -394,6 +581,8 @@ function setupAnnotationUI() {
       indexUserNotes();
       renderUserNotes();
       refreshUserHighlights();
+      const unsynced = userNotes.filter((n) => n.pending || n.dirty).length;
+      setSync(unsynced ? "pending" : "online", unsynced ? `${unsynced} 条待同步` : "已同步");
       close();
     }
   });
@@ -786,8 +975,14 @@ function setActiveNote(index) {
 
 function setupMobileNotes() {
   const wasOpen = () => notesPanel.classList.contains("is-open");
+  const background = [document.querySelector(".reader-top"), stage, notesToggle].filter(Boolean);
+  const setBackgroundInert = (on) => {
+    // Only the drawer is interactive while it covers the page on mobile.
+    background.forEach((el) => { el.inert = Boolean(on) && isMobileLayout(); });
+  };
   const syncInert = () => {
     notesPanel.inert = isMobileLayout() && !wasOpen();
+    setBackgroundInert(wasOpen());
   };
   const close = (restoreFocus = true) => {
     const hadFocus = wasOpen();
@@ -795,6 +990,7 @@ function setupMobileNotes() {
     notesBackdrop.hidden = true;
     notesToggle.setAttribute("aria-expanded", "false");
     document.body.classList.remove("notes-open");
+    setBackgroundInert(false);
     if (isMobileLayout()) notesPanel.inert = true;
     if (restoreFocus && hadFocus) notesToggle.focus();
   };
@@ -804,6 +1000,7 @@ function setupMobileNotes() {
     notesBackdrop.hidden = false;
     notesToggle.setAttribute("aria-expanded", "true");
     document.body.classList.add("notes-open");
+    setBackgroundInert(true);
     setTimeout(() => notesClose.focus(), 60);
   };
 
@@ -816,9 +1013,20 @@ function setupMobileNotes() {
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && wasOpen()) close();
   });
+  notesPanel.addEventListener("keydown", (e) => {
+    if (e.key !== "Tab" || !wasOpen()) return;
+    const focusables = [...notesPanel.querySelectorAll("button, [href], input, textarea, [tabindex]:not([tabindex='-1'])")]
+      .filter((el) => !el.disabled && !el.hidden && el.offsetParent !== null);
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
   window.addEventListener("resize", () => {
     if (!isMobileLayout()) {
       notesPanel.inert = false;
+      setBackgroundInert(false);
       if (wasOpen()) close(false);
     } else {
       syncInert();
