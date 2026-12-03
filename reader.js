@@ -702,6 +702,60 @@ function openAnnotationEditor(note, data) {
   annotationEditor.__open(note, data);
 }
 
+async function openPdfWithRanges(url) {
+  // PDF.js normally starts with a full GET to discover range support, which
+  // defeats the point on a slow link: a 15 MB paper would load completely
+  // before the first page. Do the probe ourselves (HEAD + first chunk) and
+  // hand PDF.js a range transport so it fetches only what a visible page needs.
+  const head = await fetch(url, { method: "HEAD", cache: "no-store" });
+  if (!head.ok) throw new Error(`HEAD ${head.status}`);
+  const total = Number(head.headers.get("content-length") || 0);
+  const ranges = (head.headers.get("accept-ranges") || "").toLowerCase();
+  if (!total || !ranges.includes("bytes")) throw new Error("no range support");
+
+  const firstChunk = Math.min(total, 1 << 20);
+  const first = await fetch(url, { headers: { Range: `bytes=0-${firstChunk - 1}` } });
+  if (first.status !== 206) throw new Error("range ignored");
+  const initial = new Uint8Array(await first.arrayBuffer());
+
+  const transport = new pdfjsLib.PDFDataRangeTransport(total, initial, false);
+  transport.requestDataRange = (begin, end) => {
+    fetch(url, { headers: { Range: `bytes=${begin}-${end - 1}` } })
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.arrayBuffer();
+      })
+      .then((buf) => transport.onDataRange(begin, new Uint8Array(buf)))
+      .catch((err) => console.warn("pdf range chunk failed", begin, end, err));
+  };
+
+  return pdfjsLib
+    .getDocument({
+      range: transport,
+      length: total,
+      disableAutoFetch: true,
+      disableStream: true,
+      useSystemFonts: true,
+      rangeChunkSize: 256 * 1024,
+    })
+    .promise;
+}
+
+async function openPdf(source) {
+  try {
+    return await openPdfWithRanges(source);
+  } catch (err) {
+    console.warn("range transport unavailable, falling back", err);
+    return pdfjsLib.getDocument({
+      url: source,
+      useSystemFonts: true,
+      disableAutoFetch: true,
+      disableRange: false,
+      rangeChunkSize: 131072,
+    }).promise;
+  }
+}
+
 async function boot() {
   const params = new URLSearchParams(location.search);
   let slug = params.get("id");
@@ -766,15 +820,7 @@ async function boot() {
   let loadError = null;
   for (const source of pdfSources) {
     try {
-      pdf = await pdfjsLib.getDocument({
-        url: source,
-        useSystemFonts: true,
-        // Fetch only the chunks a visible page needs; a 15 MB paper should not
-        // download entirely before the first page can render.
-        disableAutoFetch: true,
-        disableRange: false,
-        rangeChunkSize: 131072,
-      }).promise;
+      pdf = await openPdf(source);
       pdfSourceUsed = source;
       if (source !== pdfUrl) downloadLink.href = source;
       break;
