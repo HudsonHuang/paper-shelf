@@ -74,6 +74,8 @@ let pdfWarmTimer = null;
 function warmPdfCache() {
   if (!("serviceWorker" in navigator) || !pdfSourceUsed) return;
   if (/^https?:\/\//.test(pdfSourceUsed)) return;
+  const conn = navigator.connection;
+  if (conn && (conn.saveData || /(^|-)2g$|(^|-)3g$/.test(conn.effectiveType || ""))) return;
   clearTimeout(pdfWarmTimer);
   // Wait until the reader has settled: warming while the first pages are still
   // loading would steal bandwidth from the range requests that matter.
