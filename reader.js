@@ -766,7 +766,15 @@ async function boot() {
   let loadError = null;
   for (const source of pdfSources) {
     try {
-      pdf = await pdfjsLib.getDocument({ url: source, useSystemFonts: true }).promise;
+      pdf = await pdfjsLib.getDocument({
+        url: source,
+        useSystemFonts: true,
+        // Fetch only the chunks a visible page needs; a 15 MB paper should not
+        // download entirely before the first page can render.
+        disableAutoFetch: true,
+        disableRange: false,
+        rangeChunkSize: 131072,
+      }).promise;
       pdfSourceUsed = source;
       if (source !== pdfUrl) downloadLink.href = source;
       break;
