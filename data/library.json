@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T01:28:41",
+  "generated_at": "2026-12-04T02:17:29",
   "papers": [
     {
       "slug": "2611.23226",
@@ -299,7 +299,9 @@
           "page_height": 792.0
         }
       ],
-      "pdf": "https://arxiv.org/pdf/2611.23226v2",
+      "pdf": "pdfs/2611.23226.pdf",
+      "pdf_fallback": "https://arxiv.org/pdf/2611.23226v2",
+      "local_pdf": "pdfs/2611.23226.pdf",
       "pdf_source": "https://arxiv.org/pdf/2611.23226v2",
       "pdf_version": "2",
       "pdf_pages": 21,
@@ -405,6 +407,8 @@
         }
       ],
       "pdf": null,
+      "pdf_fallback": null,
+      "local_pdf": null,
       "pdf_source": null,
       "pdf_version": null,
       "pdf_pages": null,
@@ -564,6 +568,8 @@
         }
       ],
       "pdf": null,
+      "pdf_fallback": null,
+      "local_pdf": null,
       "pdf_source": null,
       "pdf_version": null,
       "pdf_pages": null,
@@ -875,7 +881,9 @@
           "page_height": 792.0
         }
       ],
-      "pdf": "https://arxiv.org/pdf/2610.17080v1",
+      "pdf": "pdfs/2610.17080.pdf",
+      "pdf_fallback": "https://arxiv.org/pdf/2610.17080v1",
+      "local_pdf": "pdfs/2610.17080.pdf",
       "pdf_source": "https://arxiv.org/pdf/2610.17080v1",
       "pdf_version": "1",
       "pdf_pages": 29,
@@ -1222,7 +1230,9 @@
           "page_height": 792.0
         }
       ],
-      "pdf": "https://arxiv.org/pdf/2608.29335v1",
+      "pdf": "pdfs/2608.29335.pdf",
+      "pdf_fallback": "https://arxiv.org/pdf/2608.29335v1",
+      "local_pdf": "pdfs/2608.29335.pdf",
       "pdf_source": "https://arxiv.org/pdf/2608.29335v1",
       "pdf_version": "1",
       "pdf_pages": 39,
@@ -1484,7 +1494,9 @@
           "page_height": 792.0
         }
       ],
-      "pdf": "https://arxiv.org/pdf/2608.25924v1",
+      "pdf": "pdfs/2608.25924.pdf",
+      "pdf_fallback": "https://arxiv.org/pdf/2608.25924v1",
+      "local_pdf": "pdfs/2608.25924.pdf",
       "pdf_source": "https://arxiv.org/pdf/2608.25924v1",
       "pdf_version": "1",
       "pdf_pages": 21,
@@ -1595,6 +1607,8 @@
         }
       ],
       "pdf": null,
+      "pdf_fallback": null,
+      "local_pdf": null,
       "pdf_source": null,
       "pdf_version": null,
       "pdf_pages": null,
@@ -2000,7 +2014,9 @@
           "page_height": 792.0
         }
       ],
-      "pdf": "https://arxiv.org/pdf/2607.29679v1",
+      "pdf": "pdfs/2607.29679.pdf",
+      "pdf_fallback": "https://arxiv.org/pdf/2607.29679v1",
+      "local_pdf": "pdfs/2607.29679.pdf",
       "pdf_source": "https://arxiv.org/pdf/2607.29679v1",
       "pdf_version": "1",
       "pdf_pages": 61,
@@ -2375,7 +2391,9 @@
           "page_height": 841.89
         }
       ],
-      "pdf": "https://arxiv.org/pdf/2607.11699v3",
+      "pdf": "pdfs/2607.11699.pdf",
+      "pdf_fallback": "https://arxiv.org/pdf/2607.11699v3",
+      "local_pdf": "pdfs/2607.11699.pdf",
       "pdf_source": "https://arxiv.org/pdf/2607.11699v3",
       "pdf_version": "3",
       "pdf_pages": 23,
@@ -2675,7 +2693,9 @@
           "page_height": 841.89
         }
       ],
-      "pdf": "https://arxiv.org/pdf/2607.11738v1",
+      "pdf": "pdfs/2607.11738.pdf",
+      "pdf_fallback": "https://arxiv.org/pdf/2607.11738v1",
+      "local_pdf": "pdfs/2607.11738.pdf",
       "pdf_source": "https://arxiv.org/pdf/2607.11738v1",
       "pdf_version": "1",
       "pdf_pages": 15,
@@ -2997,7 +3017,9 @@
           "page_height": 792.0
         }
       ],
-      "pdf": "https://arxiv.org/pdf/2606.19584v1",
+      "pdf": "pdfs/2606.19584.pdf",
+      "pdf_fallback": "https://arxiv.org/pdf/2606.19584v1",
+      "local_pdf": "pdfs/2606.19584.pdf",
       "pdf_source": "https://arxiv.org/pdf/2606.19584v1",
       "pdf_version": "1",
       "pdf_pages": 24,
@@ -3097,6 +3119,8 @@
         }
       ],
       "pdf": null,
+      "pdf_fallback": null,
+      "local_pdf": null,
       "pdf_source": null,
       "pdf_version": null,
       "pdf_pages": null,
@@ -3369,7 +3393,9 @@
           "page_height": 792.0
         }
       ],
-      "pdf": "https://arxiv.org/pdf/2605.17085v1",
+      "pdf": "pdfs/2605.17085.pdf",
+      "pdf_fallback": "https://arxiv.org/pdf/2605.17085v1",
+      "local_pdf": "pdfs/2605.17085.pdf",
       "pdf_source": "https://arxiv.org/pdf/2605.17085v1",
       "pdf_version": "1",
       "pdf_pages": 5,
@@ -3664,7 +3690,9 @@
           "page_height": 792.0
         }
       ],
-      "pdf": "https://arxiv.org/pdf/2604.28190v1",
+      "pdf": "pdfs/2604.28190.pdf",
+      "pdf_fallback": "https://arxiv.org/pdf/2604.28190v1",
+      "local_pdf": "pdfs/2604.28190.pdf",
       "pdf_source": "https://arxiv.org/pdf/2604.28190v1",
       "pdf_version": "1",
       "pdf_pages": 30,
@@ -3786,6 +3814,8 @@
         }
       ],
       "pdf": null,
+      "pdf_fallback": null,
+      "local_pdf": null,
       "pdf_source": null,
       "pdf_version": null,
       "pdf_pages": null,
@@ -3929,6 +3959,8 @@
         }
       ],
       "pdf": null,
+      "pdf_fallback": null,
+      "local_pdf": null,
       "pdf_source": null,
       "pdf_version": null,
       "pdf_pages": null,
@@ -4223,7 +4255,9 @@
           "page_height": 792.0
         }
       ],
-      "pdf": "https://arxiv.org/pdf/2603.23500v1",
+      "pdf": "pdfs/2603.23500.pdf",
+      "pdf_fallback": "https://arxiv.org/pdf/2603.23500v1",
+      "local_pdf": "pdfs/2603.23500.pdf",
       "pdf_source": "https://arxiv.org/pdf/2603.23500v1",
       "pdf_version": "1",
       "pdf_pages": 19,
@@ -4525,7 +4559,9 @@
           "page_height": 841.89
         }
       ],
-      "pdf": "https://arxiv.org/pdf/2603.21986v1",
+      "pdf": "pdfs/2603.21986.pdf",
+      "pdf_fallback": "https://arxiv.org/pdf/2603.21986v1",
+      "local_pdf": "pdfs/2603.21986.pdf",
       "pdf_source": "https://arxiv.org/pdf/2603.21986v1",
       "pdf_version": "1",
       "pdf_pages": 7,
@@ -4999,7 +5035,9 @@
           "page_height": 792.0
         }
       ],
-      "pdf": "https://arxiv.org/pdf/2505.13211v1",
+      "pdf": "pdfs/2505.13211.pdf",
+      "pdf_fallback": "https://arxiv.org/pdf/2505.13211v1",
+      "local_pdf": "pdfs/2505.13211.pdf",
       "pdf_source": "https://arxiv.org/pdf/2505.13211v1",
       "pdf_version": "1",
       "pdf_pages": 61,
@@ -5298,7 +5336,9 @@
           "page_height": 792.0
         }
       ],
-      "pdf": "https://arxiv.org/pdf/2409.19283v2",
+      "pdf": "pdfs/2409.19283.pdf",
+      "pdf_fallback": "https://arxiv.org/pdf/2409.19283v2",
+      "local_pdf": "pdfs/2409.19283.pdf",
       "pdf_source": "https://arxiv.org/pdf/2409.19283v2",
       "pdf_version": "2",
       "pdf_pages": 15,
@@ -5594,7 +5634,9 @@
           "page_height": 792.0
         }
       ],
-      "pdf": "https://arxiv.org/pdf/2306.06546v2",
+      "pdf": "pdfs/2306.06546.pdf",
+      "pdf_fallback": "https://arxiv.org/pdf/2306.06546v2",
+      "local_pdf": "pdfs/2306.06546.pdf",
       "pdf_source": "https://arxiv.org/pdf/2306.06546v2",
       "pdf_version": "2",
       "pdf_pages": 14,

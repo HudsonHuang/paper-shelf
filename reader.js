@@ -46,6 +46,7 @@ let pendingUserJump = null;
 let selectionData = null;
 let annotationMenu = null;
 let annotationEditor = null;
+let pdfSourceUsed = null;
 const annotationStoragePrefix = "paper-shelf:annotations:v1:";
 const MAX_NOTE_LENGTH = 2000;
 const MAX_HIGHLIGHT_RECTS = 40;
@@ -54,6 +55,32 @@ const MOBILE_QUERY = "(max-width: 900px), (max-height: 500px) and (pointer: coar
 const API_BASE = "https://paper-shelf-api.hudsonhuang.workers.dev";
 const isMobileLayout = () => window.matchMedia(MOBILE_QUERY).matches;
 const views = [];
+
+function registerServiceWorker() {
+  if (!("serviceWorker" in navigator)) return;
+  try {
+    const scope = new URL("sw.js", location.href).href;
+    navigator.serviceWorker.register(scope, { scope: "./", updateViaCache: "none" }).catch((err) => {
+      console.warn("service worker registration failed", err);
+    });
+  } catch (err) {
+    console.warn("service worker unavailable", err);
+  }
+}
+
+// Pull the whole PDF once the first page is on screen, so the next visit (and
+// the next paper section) comes from the service-worker cache.
+let pdfWarmTimer = null;
+function warmPdfCache() {
+  if (!("serviceWorker" in navigator) || !pdfSourceUsed) return;
+  if (/^https?:\/\//.test(pdfSourceUsed)) return;
+  clearTimeout(pdfWarmTimer);
+  pdfWarmTimer = setTimeout(() => {
+    const run = () => fetch(pdfSourceUsed, { cache: "force-cache" }).catch(() => {});
+    if ("requestIdleCallback" in window) requestIdleCallback(run, { timeout: 4000 });
+    else run();
+  }, 6000);
+}
 
 function esc(s = "") {
   return String(s)
@@ -699,7 +726,10 @@ async function boot() {
     sourceLink.style.display = "none";
   }
 
-  const pdfUrl = paper.annotated_pdf || paper.pdf;
+  const pdfSources = [paper.annotated_pdf, paper.pdf, paper.pdf_fallback]
+    .filter(Boolean)
+    .filter((v, i, all) => all.indexOf(v) === i);
+  const pdfUrl = pdfSources[0];
   if (pdfUrl) downloadLink.href = pdfUrl;
   if (!paper.annotated_pdf && pdfUrl) {
     downloadLabel.textContent = "原文 PDF";
@@ -707,6 +737,7 @@ async function boot() {
     downloadLink.setAttribute("target", "_blank");
     downloadLink.setAttribute("rel", "noreferrer");
   }
+  pdfSourceUsed = pdfUrl || null;
 
   notes = [...(paper.highlights || [])].sort(
     (a, b) => a.page - b.page || (a.rects?.[0]?.[1] || 0) - (b.rects?.[0]?.[1] || 0)
@@ -729,15 +760,27 @@ async function boot() {
   setupAnnotationUI();
   hydrateSharedAnnotations();
 
-  try {
-    pdf = await pdfjsLib.getDocument({ url: paper.pdf, useSystemFonts: true }).promise;
-  } catch (err) {
-    console.error(err);
-    stage.innerHTML = `<div class="pdf-error">PDF 加载失败：${esc(err.message)}</div>`;
+  // Local copy first (same origin, byte ranges), then the pinned arXiv URL.
+  let loadError = null;
+  for (const source of pdfSources) {
+    try {
+      pdf = await pdfjsLib.getDocument({ url: source, useSystemFonts: true }).promise;
+      pdfSourceUsed = source;
+      if (source !== pdfUrl) downloadLink.href = source;
+      break;
+    } catch (err) {
+      loadError = err;
+      console.warn("PDF source failed, trying next", source, err);
+    }
+  }
+  if (!pdf) {
+    console.error(loadError);
+    stage.innerHTML = `<div class="pdf-error">PDF 加载失败：${esc(loadError?.message || "未知错误")}</div>`;
     return;
   }
 
   await buildPages();
+  warmPdfCache();
 }
 
 function renderNotes() {
@@ -761,7 +804,8 @@ function renderNotes() {
 async function buildPages() {
   const loading = document.createElement("div");
   loading.className = "pdf-loading";
-  loading.innerHTML = `<span class="loading-dot"></span><span>PDF · ${pdf.numPages} 页 · ${currentPaper?.remote_pdf ? "按需从 arXiv 加载" : "正在铺开"}</span>`;
+  const srcLabel = (pdfSourceUsed || "").startsWith("http") ? "按需从 arXiv 加载" : "本地 PDF · 分片加载";
+  loading.innerHTML = `<span class="loading-dot"></span><span>PDF · ${pdf.numPages} 页 · ${srcLabel}</span>`;
   stage.append(loading);
 
   const first = await pdf.getPage(1);
@@ -1077,6 +1121,8 @@ function updateProgress() {
   const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
   progress.style.width = `${pct}%`;
 }
+
+registerServiceWorker();
 
 window.addEventListener("scroll", updateProgress, { passive: true });
 window.addEventListener("resize", updateProgress);
