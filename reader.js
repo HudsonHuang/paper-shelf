@@ -1,6 +1,8 @@
 import * as pdfjsLib from "./assets/pdfjs/pdf.min.mjs";
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = "./assets/pdfjs/pdf.worker.min.mjs";
+// Resolve against this module, not the document: PDF.js resolves a relative
+// workerSrc against pdf.min.mjs and would look for assets/pdfjs/assets/...
+pdfjsLib.GlobalWorkerOptions.workerSrc = new URL("./assets/pdfjs/pdf.worker.min.mjs", import.meta.url).href;
 
 const KIND = {
   motivation: { en: "MOTIVATION", cn: "动机" },
