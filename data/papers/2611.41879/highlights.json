@@ -1,0 +1,238 @@
+[
+  {
+    "page": 2,
+    "quote": "In this survey, a visual agent is a goal-directed system that uses visual observations to guide the selection and execution of task-level operations.",
+    "translation": "在本文中，视觉 Agent 是一个目标导向的系统，它用视觉观察来引导任务级操作的选择与执行。",
+    "kind": "motivation",
+    "rects": [
+      [
+        105.77,
+        616.52,
+        300.02,
+        628.79
+      ],
+      [
+        48.96,
+        628.47,
+        300.02,
+        638.44
+      ],
+      [
+        48.96,
+        640.43,
+        181.86,
+        650.39
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 2,
+    "quote": "The harness integrates orchestration, memory, reusable skills, tools, and monitoring and recovery mechanisms to coordinate execution and connect the agent to its environment [24], [25].",
+    "translation": "harness 整合了编排、记忆、可复用技能、工具，以及监控与恢复机制，用来协调执行并把 Agent 连接到它所在的环境。",
+    "kind": "method",
+    "rects": [
+      [
+        418.1,
+        560.91,
+        563.04,
+        570.87
+      ],
+      [
+        311.98,
+        572.86,
+        563.04,
+        582.83
+      ],
+      [
+        311.98,
+        584.82,
+        563.04,
+        594.78
+      ],
+      [
+        311.98,
+        596.77,
+        419.67,
+        606.74
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 3,
+    "quote": "We distinguish these processes by what changes, whether the change persists, and how it is used later.",
+    "translation": "我们按「改变了什么、改变是否持久、之后如何被使用」来区分这些过程。",
+    "kind": "method",
+    "rects": [
+      [
+        549.9,
+        586.46,
+        563.03,
+        596.42
+      ],
+      [
+        311.98,
+        598.41,
+        563.03,
+        608.38
+      ],
+      [
+        311.98,
+        610.37,
+        440.48,
+        620.33
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 4,
+    "quote": "Several methods described as RSI fall under L2 because they reuse revised harnesses or skill libraries in later stages with a fixed updater [129], [134], [186].",
+    "translation": "一些被称为 RSI 的方法其实属于 L2：它们在后续阶段复用修改过的 harness 或技能库，但更新器本身是固定的。",
+    "kind": "finding",
+    "rects": [
+      [
+        183.44,
+        245.14,
+        300.02,
+        255.1
+      ],
+      [
+        48.96,
+        257.09,
+        300.02,
+        267.05
+      ],
+      [
+        48.96,
+        269.05,
+        299.97,
+        279.01
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 15,
+    "quote": "In one sandboxed system, high evaluation scores masked persistent tool-use hallucinations [7].",
+    "translation": "在一个沙箱系统里，很高的评测分数掩盖了持续存在的工具使用幻觉。",
+    "kind": "finding",
+    "rects": [
+      [
+        439.64,
+        580.48,
+        563.04,
+        590.44
+      ],
+      [
+        311.98,
+        592.43,
+        563.04,
+        602.39
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 15,
+    "quote": "Relying heavily on past experience can constrain adaptation as conditions change, and updating for new tasks can erode previously acquired capabilities.",
+    "translation": "过度依赖过去的经验会在条件变化时限制适应能力，而为新任务做更新又可能侵蚀此前获得的能力。",
+    "kind": "finding",
+    "rects": [
+      [
+        311.98,
+        377.21,
+        563.04,
+        387.17
+      ],
+      [
+        311.98,
+        389.17,
+        563.04,
+        399.13
+      ],
+      [
+        311.98,
+        401.12,
+        442.53,
+        411.08
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 16,
+    "quote": "However, showing that an updated component participates in later evolution does not establish that it improves the update process itself, as observed gains may also arise from repeated optimization.",
+    "translation": "然而，证明某个被更新的组件参与了后续演化，并不能说明它改进了更新过程本身，因为观测到的收益也可能只是反复优化带来的。",
+    "kind": "finding",
+    "rects": [
+      [
+        48.96,
+        294.02,
+        300.02,
+        303.99
+      ],
+      [
+        48.96,
+        305.98,
+        300.02,
+        315.94
+      ],
+      [
+        48.96,
+        317.93,
+        300.02,
+        327.9
+      ],
+      [
+        48.96,
+        329.89,
+        140.38,
+        339.85
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 16,
+    "quote": "Checking intermediate actions as additional task outputs does not establish the effectiveness of individual agent components or their contributions to overall performance.",
+    "translation": "把中间动作为额外的任务输出进行检查，并不能说明各个 Agent 组件本身是否有效、对整体性能贡献了多少。",
+    "kind": "finding",
+    "rects": [
+      [
+        169.59,
+        497.7,
+        300.02,
+        507.67
+      ],
+      [
+        48.96,
+        509.66,
+        300.02,
+        519.62
+      ],
+      [
+        48.96,
+        521.62,
+        300.02,
+        531.58
+      ],
+      [
+        48.96,
+        533.57,
+        101.8,
+        543.53
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  }
+]

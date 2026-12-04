@@ -1,0 +1,202 @@
+[
+  {
+    "page": 1,
+    "quote": "Recursive Self-Improvement extends the improvement to the mechanism responsible for producing subsequent improvements.",
+    "translation": "递归自我改进把「改进」的对象，扩展到了那个负责产生后续改进的机制本身。",
+    "kind": "motivation",
+    "rects": [
+      [
+        151.83,
+        424.5,
+        516.55,
+        434.47
+      ],
+      [
+        95.38,
+        436.46,
+        273.72,
+        446.42
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 1,
+    "quote": "Inappropriate evolution targets and feedback sources may lead to ineffective modifications, capability degradation, and error accumulation across recursive iterations.",
+    "translation": "不恰当的演化目标和反馈来源，会导致无效修改、能力退化，并在多轮递归中累积错误。",
+    "kind": "finding",
+    "rects": [
+      [
+        264.92,
+        460.37,
+        516.96,
+        470.33
+      ],
+      [
+        95.38,
+        472.32,
+        516.6,
+        482.29
+      ],
+      [
+        95.38,
+        484.28,
+        139.19,
+        494.24
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 7,
+    "quote": "Building on this abstraction, we define Agent Improvement as the process of modifying system-related targets based on execution experience and feedback.",
+    "translation": "在这个抽象之上，我们把 Agent 改进定义为：基于执行经验和反馈来修改与系统相关的对象。",
+    "kind": "method",
+    "rects": [
+      [
+        70.87,
+        353.49,
+        541.09,
+        363.45
+      ],
+      [
+        70.87,
+        365.45,
+        261.24,
+        375.41
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 7,
+    "quote": "We refer to the mechanism responsible for proposing, evaluating, selecting, and applying candidate modifications as the Improver.",
+    "translation": "我们把负责提出、评估、选择并应用候选修改的机制称为「改进器」（Improver）。",
+    "kind": "method",
+    "rects": [
+      [
+        265.41,
+        365.45,
+        542.47,
+        375.41
+      ],
+      [
+        70.87,
+        377.4,
+        347.82,
+        387.36
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 28,
+    "quote": "However, the continued evolution of feedback mechanisms may also alter evaluation criteria, causing internal assessments to diverge from genuine capability gains.",
+    "translation": "然而，反馈机制持续演化也可能改变评估标准，使系统内部的评估与真实能力提升逐渐脱节。",
+    "kind": "finding",
+    "rects": [
+      [
+        484.91,
+        414.28,
+        541.15,
+        424.25
+      ],
+      [
+        70.87,
+        426.24,
+        541.1,
+        436.2
+      ],
+      [
+        70.87,
+        438.19,
+        249.1,
+        448.16
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 28,
+    "quote": "These studies indicate that improvements in local task performance do not necessarily ensure the preservation of existing behavioral constraints, as accumulated experiences and reusable components may propagate erroneous behaviors across tasks and system versions.",
+    "translation": "这些研究表明，局部任务表现的提升并不保证原有行为约束被保留下来，因为积累的经验和可复用组件可能把错误行为传播到其他任务和后续系统版本中。",
+    "kind": "finding",
+    "rects": [
+      [
+        293.72,
+        599.59,
+        541.37,
+        609.55
+      ],
+      [
+        70.87,
+        611.54,
+        541.1,
+        621.51
+      ],
+      [
+        70.87,
+        623.5,
+        542.99,
+        633.46
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 31,
+    "quote": "A central insight of this survey is that producing stronger agents does not necessarily imply developing stronger improvement mechanisms.",
+    "translation": "这篇综述的核心观点之一是：造出更强的 Agent，并不意味着发展出了更强的改进机制。",
+    "kind": "finding",
+    "rects": [
+      [
+        70.49,
+        594.7,
+        541.11,
+        604.66
+      ],
+      [
+        70.87,
+        606.65,
+        227.43,
+        616.62
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 31,
+    "quote": "Reliable RSI further requires demonstrating that revised improvers can be retained, reused, and shown to generate greater future improvements under comparable evaluation conditions.",
+    "translation": "可靠的 RSI 还要求证明：被修改过的改进器能够被保留、被复用，并在可比的评估条件下产生更大的后续改进。",
+    "kind": "finding",
+    "rects": [
+      [
+        236.85,
+        606.65,
+        541.12,
+        616.62
+      ],
+      [
+        70.87,
+        618.61,
+        541.08,
+        628.57
+      ],
+      [
+        70.87,
+        630.56,
+        117.95,
+        640.53
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  }
+]

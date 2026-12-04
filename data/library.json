@@ -1,6 +1,1565 @@
 {
-  "generated_at": "2026-12-04T02:33:38",
+  "generated_at": "2026-12-04T19:42:57",
   "papers": [
+    {
+      "slug": "2612.02428",
+      "type": "pdf",
+      "title": "Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond",
+      "subtitle": "把「生成视频」做成「渲染」：内容交给上游，模型只补细节",
+      "authors": [
+        "Xinye Li",
+        "Liuzhou Zhang",
+        "Te Sun",
+        "Shipeng Luo",
+        "Lingshuai Lin",
+        "Yijie Jin",
+        "Zirui Lang",
+        "Guian Fang",
+        "Haoqin Hong",
+        "Xuyang Liu",
+        "Yuxuan Tian",
+        "Chaoran Feng",
+        "Yue Su",
+        "Enjun Du",
+        "Shihong Huang",
+        "Yuzhe Chen",
+        "Jiarui Chen",
+        "Jiaxin Fang",
+        "Kexu Cheng",
+        "Hanqing Wang",
+        "Xiangnan Wu",
+        "Jingwen Wu",
+        "Haojing Chen",
+        "Ye Huang",
+        "Zhenhao Zhang",
+        "Siyuan Li",
+        "Dengpeng Wu",
+        "Haodong Chen",
+        "Disen Lan",
+        "Yuanlei Wang",
+        "Tinghe Zhang",
+        "Wulin Xie",
+        "Shu Wu",
+        "Yan Huang",
+        "Yanbiao Ma",
+        "Shaofeng Zhang",
+        "Yuchao Gu",
+        "Kevin Qinghong Lin",
+        "Zhijie Deng",
+        "Fangqiang Ding",
+        "Linfeng Zhang",
+        "Wai Lam"
+      ],
+      "venue": "arXiv 2026",
+      "year": "2026",
+      "arxiv_id": "2612.02428",
+      "source_url": "https://arxiv.org/abs/2612.02428",
+      "tag": "多模态模型结构",
+      "goal": "论证视频生成正从「无中生有」转向「忠实渲染」：场景内容交给外部规格，模型只负责补视觉细节。",
+      "method": "按外部输入建立规格阶梯（文本→主体参考→多模态组合→外部结构 3a/3b），综述 340+ 工作、对比 72 个系统，讨论接口、代理理解、训练、流式与评测。",
+      "tldr": "视频模型正在变成「生成式渲染器」：内容由上游的程序、引擎或参考决定，模型负责把粗代理补成照片级画面。",
+      "summary": {
+        "problem": "早期文生视频把「场景里有什么」和「渲染成像素」揉在一个模型里，结果是内容不受控：属性漂移、物理不对、长视频记不住。图形学本来就把建模和渲染分开，视频模型要不要也这样分？",
+        "approach": "作者提出「生成式渲染器」视角，把外部输入排成规格阶梯：tier 0 文本、tier 1 主体参考、tier 2 图像/片段/音频/定时文本组合、tier 3 外部构造的结构（3a 生成前给完整片段、3b 随演化状态流式给）。围绕 340+ 篇工作和 72 个系统，讨论接口设计、代理理解、训练数据、流式延迟与 adherence 评测。",
+        "edge": "把「分工会不会退回去」讲清楚了：现在值得用生成式渲染，是因为没有成品 3D 资产时栅格化太贵，而模型能补布料、头发、光照；但代理越密，文本控制的自由度越小。作者给出分工退回端到端生成的三个条件，并用 PhysLoop 的例子说明「更真实不等于更能完成任务」（73% 对 85%）。",
+        "limits": "综述性工作，没有统一实验；72 个系统的对比基于作者整理的主表，指标口径不完全一致；tier 阶梯是描述性框架，3a/3b 在真实系统里常常混用；对「什么时候该用代码渲染」只给方向，没有成本模型。"
+      },
+      "figures": [
+        {
+          "label": "Figure 2",
+          "num": 2,
+          "page": 7,
+          "caption": "Figure 2. Four converging lineages and the 2026 surge of tier-3 generative video renderers. (a) Four research threads (2016–July 2026) converge into the Tier-3 Generative Renderer Terminal (August–November 2026), which groups representative clip-level (tier 3a) and streamed/stateful (tier 3b) renderers by upstream specification source. Implicit end-to-end world models (WMs) first released in the same window continue below as the contrasting paradigm (Chapter 9). Each station shows the icon of its lead organization or first-author institution and its reference number. Interchanges mark works in two lineages (GPT4Motion, VACE), and bold labels mark key works (CWM = Code World Model; SolarRenderer-C. = causal variant). (b) Monthly releases and injection pathways of all 54 tier-3 systems (Table 19).",
+          "src": "data/papers/2612.02428/figures/fig-2.full.webp",
+          "thumb": "data/papers/2612.02428/figures/fig-2.thumb.webp",
+          "fallback": "data/papers/2612.02428/figures/fig-2.full.webp",
+          "width": 1014,
+          "height": 875
+        },
+        {
+          "label": "Figure 3",
+          "num": 3,
+          "page": 10,
+          "caption": "Figure 3. Roadmap of the survey. The track starts from the framework (Chapter 2) and the domains that drive it (Chapter 3), follows a tier-3 specification through the renderer (Chapters 4–8), and passes the competing end-to-end path (Chapter 9) before the open problems and outlook (Chapters 10–11).",
+          "src": "https://arxiv.org/html/2612.02428v1/ch01_fig03_roadmap.png",
+          "thumb": "data/papers/2612.02428/figures/fig-3.thumb.webp",
+          "fallback": null,
+          "width": 1018,
+          "height": 573
+        },
+        {
+          "label": "Figure 4",
+          "num": 4,
+          "page": 12,
+          "caption": "Figure 4. The specification ladder. Inputs step up from text prompts (tier 0) and subject images (tier 1) to multimodal compositions (tier 2) and externally constructed structure (tier 3). The 2 × 4 cells give factor precision for appearance (A) and structure (S). Flanking arrows trace the appearance lineage through tiers 0–2 into tier 3 and the geometry lineage directly from computer graphics into tier 3. Table 5 gives the rules and the 3a/3b split.",
+          "src": "https://arxiv.org/html/2612.02428v1/ch02_fig04_ladder.png",
+          "thumb": "data/papers/2612.02428/figures/fig-4.thumb.webp",
+          "fallback": null,
+          "width": 1018,
+          "height": 521
+        },
+        {
+          "label": "Figure 5",
+          "num": 5,
+          "page": 15,
+          "caption": "Figure 5. Two examples of condition overreach. At tier 1, the shirt reference specifies its design. Without mask augmentation, Saber also copies its upright presentation [176, Fig. 5]. At tier 3a, the forklift proxy specifies geometry and motion, while the prompt calls for a yellow body with a navy band. Both MiniMax-H3 frames show WorldDraft case C05 at the same instant with conflicting proxy colors. The coarser simulation proxy yields a yellow body, whereas the denser previsualization proxy leaves red on the lower body [16].",
+          "src": "https://arxiv.org/html/2612.02428v1/condition_overreach.png",
+          "thumb": "data/papers/2612.02428/figures/fig-5.thumb.webp",
+          "fallback": null,
+          "width": 994,
+          "height": 211
+        },
+        {
+          "label": "Figure 6",
+          "num": 6,
+          "page": 15,
+          "caption": "Figure 6. System architecture of an externally specified generative renderer. An engine, simulator, or program maintains authoritative state st and compiles it into structural proxy Pt. The renderer reads the proxy with appearance references, text or event cues, and optional camera inputs, and its output frames update visual memory mk. Dashed arrows compare the proxy and output in a proposed runtime adherence check (Chapter 10).",
+          "src": "https://arxiv.org/html/2612.02428v1/ch02_fig06_renderer_architecture.png",
+          "thumb": "data/papers/2612.02428/figures/fig-6.thumb.webp",
+          "fallback": null,
+          "width": 1020,
+          "height": 545
+        },
+        {
+          "label": "Figure 7",
+          "num": 7,
+          "page": 18,
+          "caption": "Figure 7. One shot, three decision loops. Rows are the chapter’s three families, each with its change to the ramp shot, and columns are the roles in each loop, which closes beneath its row. Agents (rounded) plan from outside the loop, except in robot control, where a planner replaces the video model, which supplies training video and predictions from outside. Tiers refer to the ladder of Figure 4.",
+          "src": "https://arxiv.org/html/2612.02428v1/ch03_fig07_domain_loops.png",
+          "thumb": "data/papers/2612.02428/figures/fig-7.thumb.webp",
+          "fallback": null,
+          "width": 1012,
+          "height": 532
+        },
+        {
+          "label": "Figure 8",
+          "num": 8,
+          "page": 22,
+          "caption": "Figure 8. From specification source to renderer input. Provenance, representation content, encoding, and injection pathway are separate choices, so arrows connect stages, not individual rows: neither maps nor proxy videos imply a particular pathway. Appearance references, event text, and camera conditions complement the structural input. Chapter 5 continues with binding and interpretation.",
+          "src": "https://arxiv.org/html/2612.02428v1/ch04_fig08_interface_pipeline.png",
+          "thumb": "data/papers/2612.02428/figures/fig-8.thumb.webp",
+          "fallback": null,
+          "width": 1013,
+          "height": 466
+        },
+        {
+          "label": "Figure 9",
+          "num": 9,
+          "page": 23,
+          "caption": "Figure 9. Six schematic descriptions of the same projected duel. (a) Low-poly RGB proxy, (b) depth, (c) normals, (d) semantic classes, (e) boxes with persistent IDs, and (f) skeletons. Shared class labels do not distinguish the fighters, boxes leave fine shape open, and joints do not specify surfaces.",
+          "src": "https://arxiv.org/html/2612.02428v1/ch04_fig09_structural_interfaces.png",
+          "thumb": "data/papers/2612.02428/figures/fig-9.thumb.webp",
+          "fallback": null,
+          "width": 1001,
+          "height": 600
+        },
+        {
+          "label": "Figure 10",
+          "num": 10,
+          "page": 27,
+          "caption": "Figure 10. Upstream preparation and generative completion for three illustrative interface configura- tions. Event, camera, and appearance references are held fixed, and only the 4.2 s keyframe is shown. (a) Boxes carry IDs and explicit state, so “down” is supplied, not inferred from box shape. (b) A coarse proxy supplies geometry and animation at the authored precision. (c) Buffers additionally supply material attributes, shown as selected passes. Fields describe intended contracts, and the images are analytic scene renders.",
+          "src": "https://arxiv.org/html/2612.02428v1/ch04_fig10_interface_tradeoffs.png",
+          "thumb": "data/papers/2612.02428/figures/fig-10.thumb.webp",
+          "fallback": null,
+          "width": 903,
+          "height": 472
+        },
+        {
+          "label": "Figure 11",
+          "num": 11,
+          "page": 28,
+          "caption": "Figure 11. Four condition injection pathways. (a) Input fusion combines condition and output-video representations before the backbone. (b) A parallel control path adds condition residuals at intermediate depths. (c) In-context condition and video tokens share self-attention. (d) Cross-attention reads condition keys and values using video queries. Video thumbnails denote output-video features, which are noisy during denoising. Position, source typing, entity masks, and denoising schedules combine with any of the four pathways.",
+          "src": "https://arxiv.org/html/2612.02428v1/ch05_fig11_injection_sites.png",
+          "thumb": "data/papers/2612.02428/figures/fig-11.thumb.webp",
+          "fallback": null,
+          "width": 1014,
+          "height": 576
+        },
+        {
+          "label": "Figure 12",
+          "num": 12,
+          "page": 29,
+          "caption": "Figure 12. Spatiotemporal correspondence and entity binding in the courtyard duel. Proxy and output frames share video timestamps, projected regions localize each subject, and references A and B keep their entity assignments as A falls at 0:04 and remains down at 0:05. Matching frame coordinates supplies correspondence, whereas persistent entity identifiers and routed reference features preserve who occupies each region.",
+          "src": "https://arxiv.org/html/2612.02428v1/ch05_fig12_correspondence_binding.png",
+          "thumb": "data/papers/2612.02428/figures/fig-12.thumb.webp",
+          "fallback": null,
+          "width": 1013,
+          "height": 491
+        },
+        {
+          "label": "Figure 13",
+          "num": 13,
+          "page": 34,
+          "caption": "Figure 13. Training checks for the courtyard renderer. The authored event requires the red fighter to fall at 0:04 and stay down through 0:05. (a) Paired supervision preserves the event while omitted appearance details vary. (b) Cached RGB supplies appearance cues, while the current proxy determines state. (c) A distilled or reward-tuned student can delay the fall to 0:05 and still score well on a visual-defect reward.",
+          "src": "https://arxiv.org/html/2612.02428v1/ch06_fig14_training_checks.png",
+          "thumb": "data/papers/2612.02428/figures/fig-13.thumb.webp",
+          "fallback": null,
+          "width": 1011,
+          "height": 546
+        },
+        {
+          "label": "Figure 14",
+          "num": 14,
+          "page": 40,
+          "caption": "Figure 14. Three streaming execution schedules on a shared four-round by four-stage schematic (τ3 →τ0; teal marks chunk k). Sequential chunk-wise generation completes one chunk per round and writes clean KV, stage-local pipelines overlap chunks while keeping same-timestep noisy KV local and passing only latents, and causal wavefront schedules read live KV from cleaner predecessors. Footers summarize input admission and deployment costs.",
+          "src": "https://arxiv.org/html/2612.02428v1/ch07_fig15_streaming_paradigms.png",
+          "thumb": "data/papers/2612.02428/figures/fig-14.thumb.webp",
+          "fallback": null,
+          "width": 1015,
+          "height": 381
+        },
+        {
+          "label": "Figure 15",
+          "num": 15,
+          "page": 43,
+          "caption": "Figure 15. Schematic input-to-photon timeline for chunked causal rendering (not drawn to scale; D is the chunk duration Tchunk). A keypress at 0.15D waits for the next chunk boundary; although engine rasterization takes only milliseconds per frame, collecting chunk k’s live proxy frames spans D in wall-clock time (D to 2D) because future player inputs cannot be simulated ahead of playback. Encoding, denoising, and decoding then finish within D (at 2.62D) to sustain real-time throughput (Tenc + Tgen + Tdec ≤Tchunk), and presentation completes at 2.8D, so TITP spans the whole chain.",
+          "src": "https://arxiv.org/html/2612.02428v1/ch07_fig16_latency_timeline.png",
+          "thumb": "data/papers/2612.02428/figures/fig-15.thumb.webp",
+          "fallback": null,
+          "width": 1016,
+          "height": 379
+        },
+        {
+          "label": "Figure 16",
+          "num": 16,
+          "page": 47,
+          "caption": "Figure 16. Evaluation along the pipeline. Each stage is scored against its own target, independent of the generated video: the constructed scene against the target scene or source video, the rendered video Y against an engine log, proxy, or real target video, and the final experience against the user request or oracles (Table 14). Rendering is checked for adherence, sensitivity to proxy precision, memory, and leakage (Sections 8.2 and 8.4).",
+          "src": "https://arxiv.org/html/2612.02428v1/ch08_fig16_eval_framework.png",
+          "thumb": "data/papers/2612.02428/figures/fig-16.thumb.webp",
+          "fallback": null,
+          "width": 1013,
+          "height": 332
+        },
+        {
+          "label": "Figure 17",
+          "num": 17,
+          "page": 54,
+          "caption": "Figure 17. Open problems in generative rendering. (a) Schematic courtyard vignettes illustrate how three paradigms represent state and synthesize pixels. The strip lists four possible roles for video models. (b) Six research directions cover rendering interfaces, system design, evaluation, and governance.",
+          "src": "https://arxiv.org/html/2612.02428v1/ch10_fig17_open_problems.png",
+          "thumb": "data/papers/2612.02428/figures/fig-17.thumb.webp",
+          "fallback": null,
+          "width": 1012,
+          "height": 570
+        }
+      ],
+      "highlights": [
+        {
+          "page": 1,
+          "quote": "We call video models used this way generative renderers, and argue that video generation is shifting from open-ended content invention toward faithful conditional rendering.",
+          "translation": "我们把这样使用的视频模型称为「生成式渲染器」，并认为视频生成正从开放式的自由创作转向忠实的条件渲染。",
+          "kind": "motivation",
+          "rects": [
+            [
+              163.64,
+              405.83,
+              533.21,
+              416.03
+            ],
+            [
+              62.06,
+              419.32,
+              410.73,
+              429.43
+            ]
+          ],
+          "page_width": 595.28,
+          "page_height": 841.89
+        },
+        {
+          "page": 1,
+          "quote": "Synthesizing over 340 works and comparing 72 representative systems across tiers 1-3, we examine why this shift is happening now (physics, memory, iteration cost), why completing coarse proxies generatively remains attractive where rasterization requires finished 3D assets, and what separates 2026 systems from 2023 pipelines: persistent programmatic state, native clay references in commercial models, and real-time streaming.",
+          "translation": "在综合 340 多篇工作、横跨 tier 1–3 对比 72 个代表性系统的基础上，我们考察了这种转向为何此时发生（物理、记忆、迭代成本）、为何在没有成品 3D 资产时用生成方式补全粗代理仍然有吸引力，以及 2026 年的系统与 2023 年的流水线差在哪：持久的程序化状态、商用模型原生的 clay 参考、实时流式。",
+          "kind": "method",
+          "rects": [
+            [
+              217.82,
+              459.52,
+              533.21,
+              469.63
+            ],
+            [
+              62.06,
+              472.92,
+              533.21,
+              483.03
+            ],
+            [
+              62.06,
+              486.32,
+              533.21,
+              496.43
+            ],
+            [
+              62.06,
+              499.72,
+              534.98,
+              509.83
+            ]
+          ],
+          "page_width": 595.28,
+          "page_height": 841.89
+        },
+        {
+          "page": 4,
+          "quote": "We focus primarily on tier 3 and ask how the model faithfully, consistently, and interactively renders a scene whose state is decided elsewhere.",
+          "translation": "我们主要关注 tier 3：当一个场景的状态由别处决定时，模型如何忠实、一致且可交互地把它渲染出来。",
+          "kind": "method",
+          "rects": [
+            [
+              347.38,
+              432.75,
+              524.76,
+              442.72
+            ],
+            [
+              70.87,
+              444.71,
+              507.96,
+              454.67
+            ]
+          ],
+          "page_width": 595.28,
+          "page_height": 841.89
+        },
+        {
+          "page": 5,
+          "quote": "It shows that moving content decisions upstream trades one class of failures (ungrounded generation and attribute drift) for another (over-constrained proxies and visual-memory conflicts), which motivates the interface, training, streaming, and evaluation problems analyzed in the rest of this survey.",
+          "translation": "它说明：把内容决策上移，是用一类失败换另一类失败——原本是无依据的生成和属性漂移，现在变成过度约束的代理与视觉记忆冲突。这也引出了本文后续讨论的接口、训练、流式和评测问题。",
+          "kind": "finding",
+          "rects": [
+            [
+              135.56,
+              337.05,
+              524.36,
+              347.21
+            ],
+            [
+              70.87,
+              349.0,
+              524.4,
+              358.97
+            ],
+            [
+              70.87,
+              360.96,
+              525.66,
+              370.92
+            ]
+          ],
+          "page_width": 595.28,
+          "page_height": 841.89
+        },
+        {
+          "page": 54,
+          "quote": "Current evidence shows that generative renderers earn their place on photoreal completion where finished 3D assets are unavailable or unamortized.",
+          "translation": "现有证据表明，生成式渲染器的价值在于照片级补全：当成品 3D 资产不存在、或还没被摊薄成本时，它才站得住。",
+          "kind": "finding",
+          "rects": [
+            [
+              399.14,
+              565.86,
+              524.73,
+              575.82
+            ],
+            [
+              70.87,
+              577.81,
+              524.56,
+              587.77
+            ],
+            [
+              70.87,
+              589.77,
+              129.02,
+              599.73
+            ]
+          ],
+          "page_width": 595.28,
+          "page_height": 841.89
+        },
+        {
+          "page": 54,
+          "quote": "On PhysLoop, refining simulator output with Seedance 2.5 raises both task success and realism, while unconditioned Seedance 2.5 looks more real still but succeeds in fewer tasks (73% against 85%) [333].",
+          "translation": "在 PhysLoop 上，用 Seedance 2.5 精修模拟器输出能同时提高任务成功率和真实感；而无条件使用 Seedance 2.5 画面更真实，任务成功率却更低（73% 对 85%）。",
+          "kind": "finding",
+          "rects": [
+            [
+              133.85,
+              589.77,
+              524.34,
+              599.73
+            ],
+            [
+              70.87,
+              601.72,
+              524.64,
+              611.68
+            ],
+            [
+              70.87,
+              613.68,
+              118.66,
+              623.64
+            ]
+          ],
+          "page_width": 595.28,
+          "page_height": 841.89
+        },
+        {
+          "page": 54,
+          "quote": "Procedural code achieves deterministic state and high local frame rates, but faces authoring latency, token cost, and visual ceilings on photorealistic humans, natural clutter, and unrigged non-rigid surfaces.",
+          "translation": "过程式代码能带来确定性的状态和很高的本地帧率，但要付出编写时延、token 成本，并在照片级真人、自然杂物和无绑定的非刚体表面上撞到视觉上限。",
+          "kind": "finding",
+          "rects": [
+            [
+              258.81,
+              504.1,
+              524.35,
+              514.06
+            ],
+            [
+              70.87,
+              516.05,
+              524.39,
+              526.02
+            ],
+            [
+              70.87,
+              528.01,
+              249.53,
+              537.97
+            ]
+          ],
+          "page_width": 595.28,
+          "page_height": 841.89
+        },
+        {
+          "page": 56,
+          "quote": "The division would fold back toward end-to-end generation under the three conditions of Section 9.4, and code-native graphics could take over tasks that need no neural synthesis at runtime.",
+          "translation": "在第 9.4 节的三个条件成立时，这种分工就会重新退回端到端生成；而纯代码图形也可能接手那些运行时并不需要神经合成的任务。",
+          "kind": "finding",
+          "rects": [
+            [
+              309.24,
+              337.11,
+              524.38,
+              347.08
+            ],
+            [
+              70.87,
+              349.07,
+              524.63,
+              359.03
+            ],
+            [
+              70.87,
+              361.02,
+              229.65,
+              370.99
+            ]
+          ],
+          "page_width": 595.28,
+          "page_height": 841.89
+        }
+      ],
+      "pdf": "pdfs/2612.02428.pdf",
+      "pdf_fallback": "https://arxiv.org/pdf/2612.02428v1",
+      "local_pdf": "pdfs/2612.02428.pdf",
+      "local_pdf_bytes": 5490376,
+      "pdf_source": "https://arxiv.org/pdf/2612.02428v1",
+      "pdf_version": "1",
+      "pdf_pages": 82,
+      "remote_pdf": true,
+      "annotated_pdf": null,
+      "web": null,
+      "pages": 82,
+      "date": "2026-12-01",
+      "added": "2026-12-04"
+    },
+    {
+      "slug": "2611.41879",
+      "type": "pdf",
+      "title": "Vision in the Era of Agents: Toward Recursive Self-Improvement",
+      "subtitle": "把视觉 Agent 的「改进」按深度分成三层",
+      "authors": [
+        "Dong Chen",
+        "Shuai Ge",
+        "Yu Fu",
+        "Xiangyu Ren",
+        "Zhihao Zhang",
+        "Hao Wang",
+        "Changshuo Wang",
+        "Jiayi Ji",
+        "Henghui Ding",
+        "Shuting He"
+      ],
+      "venue": "arXiv 2026",
+      "year": "2026",
+      "arxiv_id": "2611.41879",
+      "source_url": "https://arxiv.org/abs/2611.41879",
+      "tag": "多模态观点",
+      "goal": "给视觉 Agent 的改进机制一个统一尺度：分清任务内适应、自进化和递归自我改进，并说明怎么验证。",
+      "method": "把 Agent 状态写成「模型参数 + harness 资源」，按改什么、是否持久、之后如何复用来分三层，逐层综述视觉理解、生成、GUI 与具身。",
+      "tldr": "视觉 Agent 的综述：用「改了哪一层、能不能留下来」把 200 多篇工作分成 L1/L2/L3，并指出真正的递归自我改进还缺证据。",
+      "summary": {
+        "problem": "视觉 Agent 的论文既讲「会看图、会用工具」，也讲「会自己变强」，但两者常混在一起：到底哪一步改了什么、改完是否保留、下次能不能用上，没有统一说法，导致自称 RSI 的工作之间不可比。",
+        "approach": "作者先把 Agent 状态定义为模型参数加 harness 资源，用固定流程 L0 作基线；再按「改变了什么、改变是否持久、之后如何被使用」划出 L1 任务内适应、L2 自进化和 L3 递归自我改进，然后沿视觉理解、生成与编辑、GUI/computer use、具身交互四条线组织代表性工作与评测协议。",
+        "edge": "把 L2 和 L3 的分界说清楚了：很多被叫作 RSI 的方法只是在固定更新器下反复改 harness 或技能库，应归入 L2；只有「改更新器本身、并在后续继续复用」才算 L3。文章还指出目前几乎没有工作能证明改进来自更新器，而不是更多经验或更多算力。",
+        "limits": "这是综述，没有新实验和新数字；三层划分是分析工具而非定论，作者自己承认 L3 的证据基础很薄。benchmark 部分以表格和覆盖度清单为主，缺少跨方法的定量横向比较。"
+      },
+      "figures": [
+        {
+          "label": "Figure 1",
+          "num": 1,
+          "page": 2,
+          "caption": "Fig. 1. Taxonomy of visual agent adaptation and evolution. The three levels cover within-task adaptation (L1), self-evolution (L2), and work toward recursive self-improvement (L3), as discussed in Sections III–V. Each branch identifies a mechanism subcategory, gives its subsection number, and lists representative works.",
+          "src": "data/papers/2611.41879/figures/fig-1.full.webp",
+          "thumb": "data/papers/2611.41879/figures/fig-1.thumb.webp",
+          "fallback": "data/papers/2611.41879/figures/fig-1.full.webp",
+          "width": 1152,
+          "height": 767
+        },
+        {
+          "label": "Figure 2",
+          "num": 2,
+          "page": 3,
+          "caption": "Fig. 2. Visual agent foundations and levels of adaptation and evolution. Models provide visual capabilities, and the harness orchestrates execution. The lower row shows a fixed workflow (L0), within-task adaptation from feedback (L1), self-evolution through persistent resource updates by a fixed updater (L2), and recursive self-improvement (RSI) through reuse of a revised updater (L3).",
+          "src": "https://arxiv.org/html/2611.41879v1/DNA.png",
+          "thumb": "data/papers/2611.41879/figures/fig-2.thumb.webp",
+          "fallback": null,
+          "width": 1146,
+          "height": 390
+        },
+        {
+          "label": "Figure 3",
+          "num": 3,
+          "page": 3,
+          "caption": "Fig. 3. Fixed-workflow reference and L1–L3 processes. (a) At L0, A0 follows the workflow 𝑊0 set before task execution, so 𝑊𝑡= 𝑊0 at every step 𝑡. (b) At L1, A0 can revise the active workflow 𝑊𝑡into 𝑊𝑡+1 in response to task feedback. (c) At L2, the fixed updater 𝑈0 uses experience E≤𝑘to update model or harness resources used in workflow execution, changing the agent state from A𝑘to A𝑘+1. (d) At L3, Γ uses E≤𝑘−1 to refine 𝑈𝑘−1 into 𝑈𝑘. The revised updater then uses E≤𝑘to update the agent state from A𝑘to A𝑘+1.",
+          "src": "data/papers/2611.41879/figures/fig-3.full.webp",
+          "thumb": "data/papers/2611.41879/figures/fig-3.thumb.webp",
+          "fallback": "data/papers/2611.41879/figures/fig-3.full.webp",
+          "width": 602,
+          "height": 453
+        },
+        {
+          "label": "Figure 4",
+          "num": 4,
+          "page": 4,
+          "caption": "Fig. 4. Adaptive perception through evidence refinement. Adaptive observation (1) obtains additional evidence from a higher-resolution crop or a new viewpoint, with Δ𝜃denoting the change in viewing angle. Re-grounding (2) uses feedback to refine an uncertain target match, as illustrated by the higher match score for the red mug. Re-observation (3) revisits the frame at 𝑡−2 s to recheck the mug.",
+          "src": "https://arxiv.org/html/2611.41879v1/adaptive_perception.png",
+          "thumb": "data/papers/2611.41879/figures/fig-4.thumb.webp",
+          "fallback": null,
+          "width": 604,
+          "height": 511
+        },
+        {
+          "label": "Figure 5",
+          "num": 5,
+          "page": 9,
+          "caption": "Fig. 5. Skill and tool evolution across tasks. Agents populate a shared library with skills distilled from task traces (1) and with new skills and tools built by composing action steps and tool calls or writing functions (2). Execution feedback helps agents diagnose shortcomings and refine skills (3). Validation uses execution feedback and tests to identify useful versions to retain and unreliable skills to suspend (4).",
+          "src": "https://arxiv.org/html/2611.41879v1/skill_tool_evolution.png",
+          "thumb": "data/papers/2611.41879/figures/fig-5.thumb.webp",
+          "fallback": null,
+          "width": 601,
+          "height": 637
+        }
+      ],
+      "highlights": [
+        {
+          "page": 2,
+          "quote": "In this survey, a visual agent is a goal-directed system that uses visual observations to guide the selection and execution of task-level operations.",
+          "translation": "在本文中，视觉 Agent 是一个目标导向的系统，它用视觉观察来引导任务级操作的选择与执行。",
+          "kind": "motivation",
+          "rects": [
+            [
+              105.77,
+              616.52,
+              300.02,
+              628.79
+            ],
+            [
+              48.96,
+              628.47,
+              300.02,
+              638.44
+            ],
+            [
+              48.96,
+              640.43,
+              181.86,
+              650.39
+            ]
+          ],
+          "page_width": 612.0,
+          "page_height": 792.0
+        },
+        {
+          "page": 2,
+          "quote": "The harness integrates orchestration, memory, reusable skills, tools, and monitoring and recovery mechanisms to coordinate execution and connect the agent to its environment [24], [25].",
+          "translation": "harness 整合了编排、记忆、可复用技能、工具，以及监控与恢复机制，用来协调执行并把 Agent 连接到它所在的环境。",
+          "kind": "method",
+          "rects": [
+            [
+              418.1,
+              560.91,
+              563.04,
+              570.87
+            ],
+            [
+              311.98,
+              572.86,
+              563.04,
+              582.83
+            ],
+            [
+              311.98,
+              584.82,
+              563.04,
+              594.78
+            ],
+            [
+              311.98,
+              596.77,
+              419.67,
+              606.74
+            ]
+          ],
+          "page_width": 612.0,
+          "page_height": 792.0
+        },
+        {
+          "page": 3,
+          "quote": "We distinguish these processes by what changes, whether the change persists, and how it is used later.",
+          "translation": "我们按「改变了什么、改变是否持久、之后如何被使用」来区分这些过程。",
+          "kind": "method",
+          "rects": [
+            [
+              549.9,
+              586.46,
+              563.03,
+              596.42
+            ],
+            [
+              311.98,
+              598.41,
+              563.03,
+              608.38
+            ],
+            [
+              311.98,
+              610.37,
+              440.48,
+              620.33
+            ]
+          ],
+          "page_width": 612.0,
+          "page_height": 792.0
+        },
+        {
+          "page": 4,
+          "quote": "Several methods described as RSI fall under L2 because they reuse revised harnesses or skill libraries in later stages with a fixed updater [129], [134], [186].",
+          "translation": "一些被称为 RSI 的方法其实属于 L2：它们在后续阶段复用修改过的 harness 或技能库，但更新器本身是固定的。",
+          "kind": "finding",
+          "rects": [
+            [
+              183.44,
+              245.14,
+              300.02,
+              255.1
+            ],
+            [
+              48.96,
+              257.09,
+              300.02,
+              267.05
+            ],
+            [
+              48.96,
+              269.05,
+              299.97,
+              279.01
+            ]
+          ],
+          "page_width": 612.0,
+          "page_height": 792.0
+        },
+        {
+          "page": 15,
+          "quote": "In one sandboxed system, high evaluation scores masked persistent tool-use hallucinations [7].",
+          "translation": "在一个沙箱系统里，很高的评测分数掩盖了持续存在的工具使用幻觉。",
+          "kind": "finding",
+          "rects": [
+            [
+              439.64,
+              580.48,
+              563.04,
+              590.44
+            ],
+            [
+              311.98,
+              592.43,
+              563.04,
+              602.39
+            ]
+          ],
+          "page_width": 612.0,
+          "page_height": 792.0
+        },
+        {
+          "page": 15,
+          "quote": "Relying heavily on past experience can constrain adaptation as conditions change, and updating for new tasks can erode previously acquired capabilities.",
+          "translation": "过度依赖过去的经验会在条件变化时限制适应能力，而为新任务做更新又可能侵蚀此前获得的能力。",
+          "kind": "finding",
+          "rects": [
+            [
+              311.98,
+              377.21,
+              563.04,
+              387.17
+            ],
+            [
+              311.98,
+              389.17,
+              563.04,
+              399.13
+            ],
+            [
+              311.98,
+              401.12,
+              442.53,
+              411.08
+            ]
+          ],
+          "page_width": 612.0,
+          "page_height": 792.0
+        },
+        {
+          "page": 16,
+          "quote": "However, showing that an updated component participates in later evolution does not establish that it improves the update process itself, as observed gains may also arise from repeated optimization.",
+          "translation": "然而，证明某个被更新的组件参与了后续演化，并不能说明它改进了更新过程本身，因为观测到的收益也可能只是反复优化带来的。",
+          "kind": "finding",
+          "rects": [
+            [
+              48.96,
+              294.02,
+              300.02,
+              303.99
+            ],
+            [
+              48.96,
+              305.98,
+              300.02,
+              315.94
+            ],
+            [
+              48.96,
+              317.93,
+              300.02,
+              327.9
+            ],
+            [
+              48.96,
+              329.89,
+              140.38,
+              339.85
+            ]
+          ],
+          "page_width": 612.0,
+          "page_height": 792.0
+        },
+        {
+          "page": 16,
+          "quote": "Checking intermediate actions as additional task outputs does not establish the effectiveness of individual agent components or their contributions to overall performance.",
+          "translation": "把中间动作为额外的任务输出进行检查，并不能说明各个 Agent 组件本身是否有效、对整体性能贡献了多少。",
+          "kind": "finding",
+          "rects": [
+            [
+              169.59,
+              497.7,
+              300.02,
+              507.67
+            ],
+            [
+              48.96,
+              509.66,
+              300.02,
+              519.62
+            ],
+            [
+              48.96,
+              521.62,
+              300.02,
+              531.58
+            ],
+            [
+              48.96,
+              533.57,
+              101.8,
+              543.53
+            ]
+          ],
+          "page_width": 612.0,
+          "page_height": 792.0
+        }
+      ],
+      "pdf": "pdfs/2611.41879.pdf",
+      "pdf_fallback": "https://arxiv.org/pdf/2611.41879v1",
+      "local_pdf": "pdfs/2611.41879.pdf",
+      "local_pdf_bytes": 1042925,
+      "pdf_source": "https://arxiv.org/pdf/2611.41879v1",
+      "pdf_version": "1",
+      "pdf_pages": 20,
+      "remote_pdf": true,
+      "annotated_pdf": null,
+      "web": null,
+      "pages": 20,
+      "date": "2026-11-30",
+      "added": "2026-12-04"
+    },
+    {
+      "slug": "2611.40749",
+      "type": "pdf",
+      "title": "Code2RSI: Towards Recursive Self-Improvement for Real-to-Sim Code World Models",
+      "subtitle": "内圈修世界，外圈修「造世界的手艺」",
+      "authors": [
+        "Jingyu Hu",
+        "Haoxuan Cao",
+        "Zeyu Zhang",
+        "Mingju Gao",
+        "Hao Tang"
+      ],
+      "venue": "arXiv 2026",
+      "year": "2026",
+      "arxiv_id": "2611.40749",
+      "source_url": "https://arxiv.org/abs/2611.40749",
+      "tag": null,
+      "goal": "让写代码的 Agent 用执行反馈自动修正世界程序，并把修正经验沉淀成可复用的构造流程，不用改模型权重。",
+      "method": "每个任务配一套 harness（执行、观测、校验工具）；内圈反复修当前世界程序，外圈把修好的建模指引和物理检查写成可复用技能，只有在新任务上平均分更高才保留。",
+      "tldr": "把「修这个世界」和「修造世界的流程」拆成内外两圈，靠执行反馈让 code world model 自己变可靠，而且不用更新模型权重。",
+      "summary": {
+        "problem": "生成式世界模型常常「看起来像」但物理不对：画面合理、任务也能跑完，却不代表几何、动力学和接触真的被还原。要判断可靠性必须看执行证据，但每个任务能拿到的证据（渲染帧、轨迹、接触记录）接口都不一样。",
+        "approach": "把世界构造组织成任务专属的 harness：Agent 写世界程序，harness 负责执行、观测、校验并把问题回传。内圈用反馈修当前程序；外圈从多次构造记录里诊断失败，改写建模指引和带可执行物理检查的技能，只有在同一批任务上平均分超过旧 harness 才保留。",
+        "edge": "五个 backbone 上都有提升：GPT-6-Astra 的动态场景 Dynamic IoU 从 0.355 到 0.584、轨迹 DTW 从 0.734 到 0.901。消融显示物理检查带来 +2.23% 且工具调用从 102 降到 95；四个源任务学到的指引迁移到未见任务，把分数从 64.51% 提到 68.82%，完整组合到 70.01%。",
+        "limits": "提升高度依赖 backbone：弱模型（GPT-6 Luna、Qwen3.8-27B）的 Dynamic IoU 只有 0.03–0.07。外圈不是越练越好，轮数或 agent turn 太多反而会把世界改坏。验证集中在 4DCodeBench、PhysTwin、PyBullet 等少数任务上，更大范围的泛化还没证明。"
+      },
+      "figures": [
+        {
+          "label": "Figure 1",
+          "num": 1,
+          "page": 1,
+          "caption": "Figure 1. Examples of Real-to-sim Code-based World Construction. Each panel contrasts a world before and after construction with Code2RSI, covering rigid dynamics, deformable objects, articulated mechanisms and robotic interaction.",
+          "src": "data/papers/2611.40749/figures/fig-1.full.webp",
+          "thumb": "data/papers/2611.40749/figures/fig-1.thumb.webp",
+          "fallback": "data/papers/2611.40749/figures/fig-1.full.webp",
+          "width": 1185,
+          "height": 432
+        },
+        {
+          "label": "Figure 2",
+          "num": 2,
+          "page": 2,
+          "caption": "Figure 2. Overview of Code2RSI. A task-specific harness connects the coding agent to execution, observation, and verification. The inner loop repairs the current world program, while the outer loop uses construction records to update reusable skills and harness routines.",
+          "src": "https://arxiv.org/html/2611.40749v1/pic/workflow/tmp-workflow.png",
+          "thumb": "data/papers/2611.40749/figures/fig-2.thumb.webp",
+          "fallback": null,
+          "width": 1056,
+          "height": 498
+        },
+        {
+          "label": "Figure 3",
+          "num": 3,
+          "page": 5,
+          "caption": "Figure 3. Keyframe Comparison of the Deformable Object Reconstruction with Reference Frames and Frames Generated by Code2RSI.",
+          "src": "https://arxiv.org/html/2611.40749v1/phystwin_sloth_keyframes.png",
+          "thumb": "data/papers/2611.40749/figures/fig-3.thumb.webp",
+          "fallback": null,
+          "width": 1110,
+          "height": 181
+        },
+        {
+          "label": "Figure 4",
+          "num": 4,
+          "page": 5,
+          "caption": "Figure 4. Keyframes of Code2RSI’s Generated Policy on the Task of ‘Pick up the cube, place it at the target marker and release it.’",
+          "src": "https://arxiv.org/html/2611.40749v1/robot_pick_keyframes.png",
+          "thumb": "data/papers/2611.40749/figures/fig-4.thumb.webp",
+          "fallback": null,
+          "width": 1092,
+          "height": 140
+        },
+        {
+          "label": "Figure 5",
+          "num": 5,
+          "page": 6,
+          "caption": "Figure 5. Visual Comparison of Reference Frames, Harness Only (w/o RSI), and Code2RSI (r = 1, 2) Using GPT-6-Astra. Green boxes highlight fallen blocks.",
+          "src": "https://arxiv.org/html/2611.40749v1/B04_rsi_iteration.png",
+          "thumb": "data/papers/2611.40749/figures/fig-5.thumb.webp",
+          "fallback": null,
+          "width": 1076,
+          "height": 424
+        },
+        {
+          "label": "Figure 6",
+          "num": 6,
+          "page": 7,
+          "caption": "Figure 6. Inner-loop budget ablation with Harness.",
+          "src": "data/papers/2611.40749/figures/fig-6.full.webp",
+          "thumb": "data/papers/2611.40749/figures/fig-6.thumb.webp",
+          "fallback": "data/papers/2611.40749/figures/fig-6.full.webp",
+          "width": 1102,
+          "height": 297
+        },
+        {
+          "label": "Figure 7",
+          "num": 7,
+          "page": 7,
+          "caption": "Figure 7. Visual Comparison and Appearance Control on the Bal- loon Puncture Task. The first two rows compare the fixed har- ness with Code2RSI. The last two rows only modified the balloon colour in the reference image.",
+          "src": "https://arxiv.org/html/2611.40749v1/phyg_balloon_comparison_control_cols_1_3_5.png",
+          "thumb": "data/papers/2611.40749/figures/fig-7.thumb.webp",
+          "fallback": null,
+          "width": 1109,
+          "height": 417
+        },
+        {
+          "label": "Figure 8",
+          "num": 8,
+          "page": 8,
+          "caption": "Figure 8. Comparison of Worlds Constructed by the Fixed Harness Only and Code2RSI on Minecraft Navigation and Chop Tasks. Blue lines show player trajectories. Green boxes mark task targets.",
+          "src": "https://arxiv.org/html/2611.40749v1/mc_rsi_scenes_v2.png",
+          "thumb": "data/papers/2611.40749/figures/fig-8.thumb.webp",
+          "fallback": null,
+          "width": 1110,
+          "height": 233
+        }
+      ],
+      "highlights": [
+        {
+          "page": 1,
+          "quote": "However, these worlds can appear visually plausible and exhibit desired outcomes without faithfully modeling the underlying physical interactions that produce them.",
+          "translation": "然而，这些世界可以看起来视觉上很合理、也能产生想要的结果，却没有忠实建模背后真正产生这些结果的物理交互。",
+          "kind": "motivation",
+          "rects": [
+            [
+              124.39,
+              489.07,
+              294.75,
+              499.03
+            ],
+            [
+              58.5,
+              501.03,
+              294.75,
+              510.99
+            ],
+            [
+              58.5,
+              512.98,
+              294.75,
+              522.94
+            ],
+            [
+              58.5,
+              524.94,
+              80.36,
+              534.9
+            ]
+          ],
+          "page_width": 612.0,
+          "page_height": 792.0
+        },
+        {
+          "page": 4,
+          "quote": "This motivates retaining reusable changes to the construction procedure itself.",
+          "translation": "这就促使我们去保留对构造流程本身所做的、可复用的修改。",
+          "kind": "method",
+          "rects": [
+            [
+              194.73,
+              631.71,
+              294.75,
+              641.68
+            ],
+            [
+              58.5,
+              643.67,
+              276.75,
+              653.63
+            ]
+          ],
+          "page_width": 612.0,
+          "page_height": 792.0
+        },
+        {
+          "page": 2,
+          "quote": "In dynamic scene reconstruction, visual similarity alone does not establish that scene geometry and motion have been faithfully recovered.",
+          "translation": "在动态场景重建中，仅凭视觉相似并不能说明场景的几何与运动被忠实还原了。",
+          "kind": "finding",
+          "rects": [
+            [
+              286.45,
+              402.63,
+              294.75,
+              412.59
+            ],
+            [
+              58.5,
+              414.59,
+              294.75,
+              424.55
+            ],
+            [
+              58.5,
+              426.54,
+              294.75,
+              436.51
+            ],
+            [
+              58.5,
+              438.5,
+              139.39,
+              448.46
+            ]
+          ],
+          "page_width": 612.0,
+          "page_height": 792.0
+        },
+        {
+          "page": 2,
+          "quote": "With GPT-6-Astra, Code2RSI raises Dynamic IoU from 0.355 to 0.584 and trajectory DTW from 0.734 to 0.901 in dynamic scene reconstruction.",
+          "translation": "在动态场景重建上，配 GPT-6-Astra 时 Code2RSI 把 Dynamic IoU 从 0.355 提到 0.584，把轨迹 DTW 从 0.734 提到 0.901。",
+          "kind": "finding",
+          "rects": [
+            [
+              329.2,
+              546.74,
+              553.5,
+              556.7
+            ],
+            [
+              317.25,
+              558.69,
+              553.5,
+              568.66
+            ],
+            [
+              317.25,
+              570.65,
+              451.97,
+              580.61
+            ]
+          ],
+          "page_width": 612.0,
+          "page_height": 792.0
+        },
+        {
+          "page": 2,
+          "quote": "Our analysis also shows that improvements depend on what the verification procedure measures: higher aggregate scores do not guarantee better performance on physical criterion.",
+          "translation": "分析还表明，提升取决于校验过程在测量什么：更高的综合分数并不保证在物理指标上表现更好。",
+          "kind": "finding",
+          "rects": [
+            [
+              375.12,
+              606.51,
+              553.5,
+              616.48
+            ],
+            [
+              317.25,
+              618.47,
+              553.5,
+              628.43
+            ],
+            [
+              317.25,
+              630.42,
+              553.5,
+              640.39
+            ],
+            [
+              317.25,
+              642.38,
+              389.14,
+              652.34
+            ]
+          ],
+          "page_width": 612.0,
+          "page_height": 792.0
+        },
+        {
+          "page": 6,
+          "quote": "These results indicate that a high appearance score does not mean that the scene dynamics have been recovered.",
+          "translation": "这些结果表明，外观分数高并不意味着场景动力学被还原了。",
+          "kind": "finding",
+          "rects": [
+            [
+              241.2,
+              332.34,
+              294.75,
+              342.3
+            ],
+            [
+              58.5,
+              344.29,
+              294.75,
+              354.25
+            ],
+            [
+              58.5,
+              356.25,
+              222.95,
+              366.21
+            ]
+          ],
+          "page_width": 612.0,
+          "page_height": 792.0
+        },
+        {
+          "page": 7,
+          "quote": "These results show that more tool calls do not necessarily improve reconstruction and suggest that continued revision may move the generated world away from the reference.",
+          "translation": "这些结果表明，更多工具调用不一定带来更好的重建，也说明持续修改反而可能让生成的世界偏离参考。",
+          "kind": "finding",
+          "rects": [
+            [
+              416.97,
+              364.17,
+              553.5,
+              374.13
+            ],
+            [
+              317.25,
+              376.12,
+              553.5,
+              386.08
+            ],
+            [
+              317.25,
+              388.08,
+              553.5,
+              398.04
+            ],
+            [
+              317.25,
+              400.03,
+              393.31,
+              409.99
+            ]
+          ],
+          "page_width": 612.0,
+          "page_height": 792.0
+        },
+        {
+          "page": 7,
+          "quote": "The full combination of guidance, skills and physical checks reaches 70.01%, with 95 tool calls compared with 121 for the base harness.",
+          "translation": "指引、技能和物理检查三者合起来达到 70.01%，工具调用 95 次，而基础 harness 是 121 次。",
+          "kind": "finding",
+          "rects": [
+            [
+              521.42,
+              557.72,
+              553.5,
+              567.68
+            ],
+            [
+              317.25,
+              569.67,
+              553.5,
+              579.63
+            ],
+            [
+              317.25,
+              581.63,
+              553.5,
+              591.59
+            ],
+            [
+              317.25,
+              593.58,
+              349.62,
+              603.54
+            ]
+          ],
+          "page_width": 612.0,
+          "page_height": 792.0
+        }
+      ],
+      "pdf": "pdfs/2611.40749.pdf",
+      "pdf_fallback": "https://arxiv.org/pdf/2611.40749v1",
+      "local_pdf": "pdfs/2611.40749.pdf",
+      "local_pdf_bytes": 3468816,
+      "pdf_source": "https://arxiv.org/pdf/2611.40749v1",
+      "pdf_version": "1",
+      "pdf_pages": 20,
+      "remote_pdf": true,
+      "annotated_pdf": null,
+      "web": null,
+      "pages": 20,
+      "date": "2026-11-30",
+      "added": "2026-12-04"
+    },
+    {
+      "slug": "2611.37168",
+      "type": "pdf",
+      "title": "What Improves, Who Drives It: A Roadmap Towards Reliable Recursive Self-Improvement",
+      "subtitle": "把「改什么」和「谁来驱动」拆成两轴，排出通往 RSI 的七级台阶",
+      "authors": [
+        "Zhaoxu Liu",
+        "Yuyuan Feng",
+        "Sihan Huang",
+        "Haocong Niu",
+        "Chaobin Yang",
+        "Yujing Zhang",
+        "Chang Yang",
+        "Wei Chen",
+        "Jiwei Zheng",
+        "Jiao Li",
+        "Zhihong Zhang",
+        "Xiao Huang",
+        "Xin Wang",
+        "Qinggang Zhang",
+        "Yi Chang"
+      ],
+      "venue": "arXiv 2026",
+      "year": "2026",
+      "arxiv_id": "2611.37168",
+      "source_url": "https://arxiv.org/abs/2611.37168",
+      "tag": "多模态观点",
+      "goal": "给 Agent 自我改进一个坐标系：分清改什么、谁来驱动反馈，并排出从改输出到改「改进器」的七级路线。",
+      "method": "把 Agent 拆成基础模型、harness 与环境；用「What Improves × Who Drives Improve」两个正交轴分类，按七个里程碑整理方法、评测与风险。",
+      "tldr": "RSI 综述：把「改什么」和「谁来驱动反馈」当两个正交轴，并强调更强的 Agent 不等于更强的改进机制。",
+      "summary": {
+        "problem": "Agent 自我改进的论文越来越多，但「改了哪个部件、反馈从哪来、改完能不能留住」经常混着讲。把「能力变强」和「改进机制变强」当成一回事，会改错目标、用错反馈，多轮之后能力退化、错误累积。",
+        "approach": "把 Agent 抽象成基础模型、harness 和环境，把改进写成 X(k+1)=I(k)(X(k); Φ(k))。用两个正交轴组织文献：What Improves（输出、模型、harness、环境、改进器本身）和 Who Drives Improve（人工、环境信号、AI 评判、会自我演化的反馈），再沿七个里程碑（输出精修→基础模型训练→harness 演化→环境构造→反馈自动化→协同演化→RSI）梳理方法、评测与风险。",
+        "edge": "把「改进机制」当成一等公民：不只问 Agent 是否更强，还问改进器本身能否被保留、复用，并在可比条件下证明它带来更大的后续改进。同时对可信 RSI 的风险做了系统整理，例如反馈机制演化会让内部评分与真实能力脱节，技能污染会把错误跨代传下去。",
+        "limits": "以综述为主，没有统一实验；七级里程碑是组织框架，边界依赖作者判断；两轴覆盖很广，但对每个方向的定量横向比较有限；对「智能爆炸」只给判据和问题，没有下结论。"
+      },
+      "figures": [
+        {
+          "label": "Figure 1",
+          "num": 1,
+          "page": 5,
+          "caption": "Figure 1 Two-Axis Taxonomy Towards Recursive Self-Improvement. What Improves and Who Drives Improve jointly characterize the scope and mechanisms of agent improvement, providing a unified view of how expanding improvement targets and increasingly autonomous feedback support progress toward RSI.",
+          "src": "https://arxiv.org/html/2611.37168v1/mountain.png",
+          "thumb": "data/papers/2611.37168/figures/fig-1.thumb.webp",
+          "fallback": null,
+          "width": 1052,
+          "height": 546
+        },
+        {
+          "label": "Figure 2",
+          "num": 2,
+          "page": 6,
+          "caption": "Figure 2 A Taxonomy of Representative Studies Across Seven Milestones.",
+          "src": "data/papers/2611.37168/figures/fig-2.full.webp",
+          "thumb": "data/papers/2611.37168/figures/fig-2.thumb.webp",
+          "fallback": "data/papers/2611.37168/figures/fig-2.full.webp",
+          "width": 1047,
+          "height": 1061
+        },
+        {
+          "label": "Figure 3",
+          "num": 3,
+          "page": 7,
+          "caption": "Figure 3 Roadmap Toward Recursive Self-Improvement. Seven interrelated milestones trace the expansion of improve- ment capabilities from task-local refinement to persistent system evolution and recursive improvement, highlighting the capabilities established by different research directions and their interrelationships.",
+          "src": "data/papers/2611.37168/figures/fig-3.full.webp",
+          "thumb": "data/papers/2611.37168/figures/fig-3.thumb.webp",
+          "fallback": "data/papers/2611.37168/figures/fig-3.full.webp",
+          "width": 1056,
+          "height": 392
+        },
+        {
+          "label": "Figure 4",
+          "num": 4,
+          "page": 8,
+          "caption": "Figure 4 Representative Techniques Related to Recursive Self-Improvement. An overview of selected techniques spanning environment engineering, harness evolution, feedback mechanisms, and search and selection, illustrating their complementary roles in supporting agent improvement and progress toward RSI.",
+          "src": "https://arxiv.org/html/2611.37168v1/techniques.png",
+          "thumb": "data/papers/2611.37168/figures/fig-4.thumb.webp",
+          "fallback": null,
+          "width": 805,
+          "height": 779
+        },
+        {
+          "label": "Figure 5",
+          "num": 5,
+          "page": 9,
+          "caption": "Figure 5 Overview of Training Foundation Model. Intrinsic Capabilities Improvement strengthens reasoning, problem solving and self-correction, while Adaptive Capabilities Improvement enhances the utilization and coordination of external resources. Both establish reusable capabilities through model parameter updates.",
+          "src": "https://arxiv.org/html/2611.37168v1/foundation_model.png",
+          "thumb": "data/papers/2611.37168/figures/fig-5.thumb.webp",
+          "fallback": null,
+          "width": 1054,
+          "height": 446
+        },
+        {
+          "label": "Figure 6",
+          "num": 6,
+          "page": 11,
+          "caption": "Figure 6 Overview of Evolving Agent Harness. Workflow Optimization reorganizes execution structures and control flow to improve task processing. Tool Integration expands reusable tool libraries through tool creation, consolidation, and interface revision. Memory Management transforms raw execution experiences into structured and retrievable knowledge, task experiences, and failure cases. Skill Evolution acquires new skills, revises existing ones, and diagnoses failures to improve reusable capabilities. Finally, Harness Design Orchestration optimizes the overall harness architec- ture and coordinates the interactions among context management, planning, memory, skills, and tools, enabling more effective and reusable agent systems.",
+          "src": "https://arxiv.org/html/2611.37168v1/harness.png",
+          "thumb": "data/papers/2611.37168/figures/fig-6.thumb.webp",
+          "fallback": null,
+          "width": 1054,
+          "height": 545
+        },
+        {
+          "label": "Figure 7",
+          "num": 7,
+          "page": 13,
+          "caption": "Figure 7 Overview of Building Environment. Environment Synthesis constructs interactive environments and exe- cutable world models from task requirements, interaction rules, and existing resources. Environment Orchestration scales, verifies, and composes individual environments into reusable environment resource systems. Environment Evo- lution continuously revises environments and world models through interaction trajectories and execution feedback.",
+          "src": "https://arxiv.org/html/2611.37168v1/environment_evolution.png",
+          "thumb": "data/papers/2611.37168/figures/fig-7.thumb.webp",
+          "fallback": null,
+          "width": 1049,
+          "height": 412
+        },
+        {
+          "label": "Figure 8",
+          "num": 8,
+          "page": 16,
+          "caption": "Figure 8 Overview of Automating Feedback. Human-Steered Feedback derives supervision from human evaluations and preferences, while Environment-Grounded Feedback provides verifiable signals through execution outcomes, tests, and rule-based checks. AI-Facilitated Feedback employs language models, agents, and decision models for evaluation and diagnosis. Evolving Feedback further adapts evaluation rules, judges, and feedback metrics.",
+          "src": "https://arxiv.org/html/2611.37168v1/feedback_autonomy.png",
+          "thumb": "data/papers/2611.37168/figures/fig-8.thumb.webp",
+          "fallback": null,
+          "width": 1054,
+          "height": 504
+        },
+        {
+          "label": "Figure 9",
+          "num": 9,
+          "page": 19,
+          "caption": "Figure 9 Overview of Co-Evolving Agent and Environment. Asynchronous Co-Evolution sequentially updates agents and environments, allowing changes on one side to drive subsequent adaptations on the other. Synchronous Co- Evolution jointly optimizes agents and environment-side mechanisms, using either independently parameterized or shared-parameter structures. Both mechanisms establish mutually reinforcing learning processes through updates on both sides.",
+          "src": "https://arxiv.org/html/2611.37168v1/co_evolution.png",
+          "thumb": "data/papers/2611.37168/figures/fig-9.thumb.webp",
+          "fallback": null,
+          "width": 1054,
+          "height": 508
+        },
+        {
+          "label": "Figure 10",
+          "num": 10,
+          "page": 21,
+          "caption": "Figure 10 Overview of Approaching Recursive Self-Improvement. Meta-Improvement modifies search strategies, eval- uation rules, and update procedures, making improvement mechanisms themselves targets of evolution. Successively Stronger Agents generates and inherits improved successor systems, potentially including revised improvers. Verifiable Recursive Improvement further compares original and revised improvers under common initial conditions and matched resource budgets to determine whether their capabilities to produce future improvements have genuinely increased.",
+          "src": "https://arxiv.org/html/2611.37168v1/rsi.png",
+          "thumb": "data/papers/2611.37168/figures/fig-10.thumb.webp",
+          "fallback": null,
+          "width": 1054,
+          "height": 420
+        }
+      ],
+      "highlights": [
+        {
+          "page": 1,
+          "quote": "Recursive Self-Improvement extends the improvement to the mechanism responsible for producing subsequent improvements.",
+          "translation": "递归自我改进把「改进」的对象，扩展到了那个负责产生后续改进的机制本身。",
+          "kind": "motivation",
+          "rects": [
+            [
+              151.83,
+              424.5,
+              516.55,
+              434.47
+            ],
+            [
+              95.38,
+              436.46,
+              273.72,
+              446.42
+            ]
+          ],
+          "page_width": 612.0,
+          "page_height": 792.0
+        },
+        {
+          "page": 1,
+          "quote": "Inappropriate evolution targets and feedback sources may lead to ineffective modifications, capability degradation, and error accumulation across recursive iterations.",
+          "translation": "不恰当的演化目标和反馈来源，会导致无效修改、能力退化，并在多轮递归中累积错误。",
+          "kind": "finding",
+          "rects": [
+            [
+              264.92,
+              460.37,
+              516.96,
+              470.33
+            ],
+            [
+              95.38,
+              472.32,
+              516.6,
+              482.29
+            ],
+            [
+              95.38,
+              484.28,
+              139.19,
+              494.24
+            ]
+          ],
+          "page_width": 612.0,
+          "page_height": 792.0
+        },
+        {
+          "page": 7,
+          "quote": "Building on this abstraction, we define Agent Improvement as the process of modifying system-related targets based on execution experience and feedback.",
+          "translation": "在这个抽象之上，我们把 Agent 改进定义为：基于执行经验和反馈来修改与系统相关的对象。",
+          "kind": "method",
+          "rects": [
+            [
+              70.87,
+              353.49,
+              541.09,
+              363.45
+            ],
+            [
+              70.87,
+              365.45,
+              261.24,
+              375.41
+            ]
+          ],
+          "page_width": 612.0,
+          "page_height": 792.0
+        },
+        {
+          "page": 7,
+          "quote": "We refer to the mechanism responsible for proposing, evaluating, selecting, and applying candidate modifications as the Improver.",
+          "translation": "我们把负责提出、评估、选择并应用候选修改的机制称为「改进器」（Improver）。",
+          "kind": "method",
+          "rects": [
+            [
+              265.41,
+              365.45,
+              542.47,
+              375.41
+            ],
+            [
+              70.87,
+              377.4,
+              347.82,
+              387.36
+            ]
+          ],
+          "page_width": 612.0,
+          "page_height": 792.0
+        },
+        {
+          "page": 28,
+          "quote": "However, the continued evolution of feedback mechanisms may also alter evaluation criteria, causing internal assessments to diverge from genuine capability gains.",
+          "translation": "然而，反馈机制持续演化也可能改变评估标准，使系统内部的评估与真实能力提升逐渐脱节。",
+          "kind": "finding",
+          "rects": [
+            [
+              484.91,
+              414.28,
+              541.15,
+              424.25
+            ],
+            [
+              70.87,
+              426.24,
+              541.1,
+              436.2
+            ],
+            [
+              70.87,
+              438.19,
+              249.1,
+              448.16
+            ]
+          ],
+          "page_width": 612.0,
+          "page_height": 792.0
+        },
+        {
+          "page": 28,
+          "quote": "These studies indicate that improvements in local task performance do not necessarily ensure the preservation of existing behavioral constraints, as accumulated experiences and reusable components may propagate erroneous behaviors across tasks and system versions.",
+          "translation": "这些研究表明，局部任务表现的提升并不保证原有行为约束被保留下来，因为积累的经验和可复用组件可能把错误行为传播到其他任务和后续系统版本中。",
+          "kind": "finding",
+          "rects": [
+            [
+              293.72,
+              599.59,
+              541.37,
+              609.55
+            ],
+            [
+              70.87,
+              611.54,
+              541.1,
+              621.51
+            ],
+            [
+              70.87,
+              623.5,
+              542.99,
+              633.46
+            ]
+          ],
+          "page_width": 612.0,
+          "page_height": 792.0
+        },
+        {
+          "page": 31,
+          "quote": "A central insight of this survey is that producing stronger agents does not necessarily imply developing stronger improvement mechanisms.",
+          "translation": "这篇综述的核心观点之一是：造出更强的 Agent，并不意味着发展出了更强的改进机制。",
+          "kind": "finding",
+          "rects": [
+            [
+              70.49,
+              594.7,
+              541.11,
+              604.66
+            ],
+            [
+              70.87,
+              606.65,
+              227.43,
+              616.62
+            ]
+          ],
+          "page_width": 612.0,
+          "page_height": 792.0
+        },
+        {
+          "page": 31,
+          "quote": "Reliable RSI further requires demonstrating that revised improvers can be retained, reused, and shown to generate greater future improvements under comparable evaluation conditions.",
+          "translation": "可靠的 RSI 还要求证明：被修改过的改进器能够被保留、被复用，并在可比的评估条件下产生更大的后续改进。",
+          "kind": "finding",
+          "rects": [
+            [
+              236.85,
+              606.65,
+              541.12,
+              616.62
+            ],
+            [
+              70.87,
+              618.61,
+              541.08,
+              628.57
+            ],
+            [
+              70.87,
+              630.56,
+              117.95,
+              640.53
+            ]
+          ],
+          "page_width": 612.0,
+          "page_height": 792.0
+        }
+      ],
+      "pdf": "pdfs/2611.37168.pdf",
+      "pdf_fallback": "https://arxiv.org/pdf/2611.37168v1",
+      "local_pdf": "pdfs/2611.37168.pdf",
+      "local_pdf_bytes": 10945112,
+      "pdf_source": "https://arxiv.org/pdf/2611.37168v1",
+      "pdf_version": "1",
+      "pdf_pages": 64,
+      "remote_pdf": true,
+      "annotated_pdf": null,
+      "web": null,
+      "pages": 64,
+      "date": "2026-11-27",
+      "added": "2026-12-04"
+    },
     {
       "slug": "2611.23226",
       "type": "pdf",

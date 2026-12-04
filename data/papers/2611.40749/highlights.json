@@ -1,0 +1,250 @@
+[
+  {
+    "page": 1,
+    "quote": "However, these worlds can appear visually plausible and exhibit desired outcomes without faithfully modeling the underlying physical interactions that produce them.",
+    "translation": "然而，这些世界可以看起来视觉上很合理、也能产生想要的结果，却没有忠实建模背后真正产生这些结果的物理交互。",
+    "kind": "motivation",
+    "rects": [
+      [
+        124.39,
+        489.07,
+        294.75,
+        499.03
+      ],
+      [
+        58.5,
+        501.03,
+        294.75,
+        510.99
+      ],
+      [
+        58.5,
+        512.98,
+        294.75,
+        522.94
+      ],
+      [
+        58.5,
+        524.94,
+        80.36,
+        534.9
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 4,
+    "quote": "This motivates retaining reusable changes to the construction procedure itself.",
+    "translation": "这就促使我们去保留对构造流程本身所做的、可复用的修改。",
+    "kind": "method",
+    "rects": [
+      [
+        194.73,
+        631.71,
+        294.75,
+        641.68
+      ],
+      [
+        58.5,
+        643.67,
+        276.75,
+        653.63
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 2,
+    "quote": "In dynamic scene reconstruction, visual similarity alone does not establish that scene geometry and motion have been faithfully recovered.",
+    "translation": "在动态场景重建中，仅凭视觉相似并不能说明场景的几何与运动被忠实还原了。",
+    "kind": "finding",
+    "rects": [
+      [
+        286.45,
+        402.63,
+        294.75,
+        412.59
+      ],
+      [
+        58.5,
+        414.59,
+        294.75,
+        424.55
+      ],
+      [
+        58.5,
+        426.54,
+        294.75,
+        436.51
+      ],
+      [
+        58.5,
+        438.5,
+        139.39,
+        448.46
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 2,
+    "quote": "With GPT-6-Astra, Code2RSI raises Dynamic IoU from 0.355 to 0.584 and trajectory DTW from 0.734 to 0.901 in dynamic scene reconstruction.",
+    "translation": "在动态场景重建上，配 GPT-6-Astra 时 Code2RSI 把 Dynamic IoU 从 0.355 提到 0.584，把轨迹 DTW 从 0.734 提到 0.901。",
+    "kind": "finding",
+    "rects": [
+      [
+        329.2,
+        546.74,
+        553.5,
+        556.7
+      ],
+      [
+        317.25,
+        558.69,
+        553.5,
+        568.66
+      ],
+      [
+        317.25,
+        570.65,
+        451.97,
+        580.61
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 2,
+    "quote": "Our analysis also shows that improvements depend on what the verification procedure measures: higher aggregate scores do not guarantee better performance on physical criterion.",
+    "translation": "分析还表明，提升取决于校验过程在测量什么：更高的综合分数并不保证在物理指标上表现更好。",
+    "kind": "finding",
+    "rects": [
+      [
+        375.12,
+        606.51,
+        553.5,
+        616.48
+      ],
+      [
+        317.25,
+        618.47,
+        553.5,
+        628.43
+      ],
+      [
+        317.25,
+        630.42,
+        553.5,
+        640.39
+      ],
+      [
+        317.25,
+        642.38,
+        389.14,
+        652.34
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 6,
+    "quote": "These results indicate that a high appearance score does not mean that the scene dynamics have been recovered.",
+    "translation": "这些结果表明，外观分数高并不意味着场景动力学被还原了。",
+    "kind": "finding",
+    "rects": [
+      [
+        241.2,
+        332.34,
+        294.75,
+        342.3
+      ],
+      [
+        58.5,
+        344.29,
+        294.75,
+        354.25
+      ],
+      [
+        58.5,
+        356.25,
+        222.95,
+        366.21
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 7,
+    "quote": "These results show that more tool calls do not necessarily improve reconstruction and suggest that continued revision may move the generated world away from the reference.",
+    "translation": "这些结果表明，更多工具调用不一定带来更好的重建，也说明持续修改反而可能让生成的世界偏离参考。",
+    "kind": "finding",
+    "rects": [
+      [
+        416.97,
+        364.17,
+        553.5,
+        374.13
+      ],
+      [
+        317.25,
+        376.12,
+        553.5,
+        386.08
+      ],
+      [
+        317.25,
+        388.08,
+        553.5,
+        398.04
+      ],
+      [
+        317.25,
+        400.03,
+        393.31,
+        409.99
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  },
+  {
+    "page": 7,
+    "quote": "The full combination of guidance, skills and physical checks reaches 70.01%, with 95 tool calls compared with 121 for the base harness.",
+    "translation": "指引、技能和物理检查三者合起来达到 70.01%，工具调用 95 次，而基础 harness 是 121 次。",
+    "kind": "finding",
+    "rects": [
+      [
+        521.42,
+        557.72,
+        553.5,
+        567.68
+      ],
+      [
+        317.25,
+        569.67,
+        553.5,
+        579.63
+      ],
+      [
+        317.25,
+        581.63,
+        553.5,
+        591.59
+      ],
+      [
+        317.25,
+        593.58,
+        349.62,
+        603.54
+      ]
+    ],
+    "page_width": 612.0,
+    "page_height": 792.0
+  }
+]

@@ -1,0 +1,220 @@
+[
+  {
+    "page": 1,
+    "quote": "We call video models used this way generative renderers, and argue that video generation is shifting from open-ended content invention toward faithful conditional rendering.",
+    "translation": "我们把这样使用的视频模型称为「生成式渲染器」，并认为视频生成正从开放式的自由创作转向忠实的条件渲染。",
+    "kind": "motivation",
+    "rects": [
+      [
+        163.64,
+        405.83,
+        533.21,
+        416.03
+      ],
+      [
+        62.06,
+        419.32,
+        410.73,
+        429.43
+      ]
+    ],
+    "page_width": 595.28,
+    "page_height": 841.89
+  },
+  {
+    "page": 1,
+    "quote": "Synthesizing over 340 works and comparing 72 representative systems across tiers 1-3, we examine why this shift is happening now (physics, memory, iteration cost), why completing coarse proxies generatively remains attractive where rasterization requires finished 3D assets, and what separates 2026 systems from 2023 pipelines: persistent programmatic state, native clay references in commercial models, and real-time streaming.",
+    "translation": "在综合 340 多篇工作、横跨 tier 1–3 对比 72 个代表性系统的基础上，我们考察了这种转向为何此时发生（物理、记忆、迭代成本）、为何在没有成品 3D 资产时用生成方式补全粗代理仍然有吸引力，以及 2026 年的系统与 2023 年的流水线差在哪：持久的程序化状态、商用模型原生的 clay 参考、实时流式。",
+    "kind": "method",
+    "rects": [
+      [
+        217.82,
+        459.52,
+        533.21,
+        469.63
+      ],
+      [
+        62.06,
+        472.92,
+        533.21,
+        483.03
+      ],
+      [
+        62.06,
+        486.32,
+        533.21,
+        496.43
+      ],
+      [
+        62.06,
+        499.72,
+        534.98,
+        509.83
+      ]
+    ],
+    "page_width": 595.28,
+    "page_height": 841.89
+  },
+  {
+    "page": 4,
+    "quote": "We focus primarily on tier 3 and ask how the model faithfully, consistently, and interactively renders a scene whose state is decided elsewhere.",
+    "translation": "我们主要关注 tier 3：当一个场景的状态由别处决定时，模型如何忠实、一致且可交互地把它渲染出来。",
+    "kind": "method",
+    "rects": [
+      [
+        347.38,
+        432.75,
+        524.76,
+        442.72
+      ],
+      [
+        70.87,
+        444.71,
+        507.96,
+        454.67
+      ]
+    ],
+    "page_width": 595.28,
+    "page_height": 841.89
+  },
+  {
+    "page": 5,
+    "quote": "It shows that moving content decisions upstream trades one class of failures (ungrounded generation and attribute drift) for another (over-constrained proxies and visual-memory conflicts), which motivates the interface, training, streaming, and evaluation problems analyzed in the rest of this survey.",
+    "translation": "它说明：把内容决策上移，是用一类失败换另一类失败——原本是无依据的生成和属性漂移，现在变成过度约束的代理与视觉记忆冲突。这也引出了本文后续讨论的接口、训练、流式和评测问题。",
+    "kind": "finding",
+    "rects": [
+      [
+        135.56,
+        337.05,
+        524.36,
+        347.21
+      ],
+      [
+        70.87,
+        349.0,
+        524.4,
+        358.97
+      ],
+      [
+        70.87,
+        360.96,
+        525.66,
+        370.92
+      ]
+    ],
+    "page_width": 595.28,
+    "page_height": 841.89
+  },
+  {
+    "page": 54,
+    "quote": "Current evidence shows that generative renderers earn their place on photoreal completion where finished 3D assets are unavailable or unamortized.",
+    "translation": "现有证据表明，生成式渲染器的价值在于照片级补全：当成品 3D 资产不存在、或还没被摊薄成本时，它才站得住。",
+    "kind": "finding",
+    "rects": [
+      [
+        399.14,
+        565.86,
+        524.73,
+        575.82
+      ],
+      [
+        70.87,
+        577.81,
+        524.56,
+        587.77
+      ],
+      [
+        70.87,
+        589.77,
+        129.02,
+        599.73
+      ]
+    ],
+    "page_width": 595.28,
+    "page_height": 841.89
+  },
+  {
+    "page": 54,
+    "quote": "On PhysLoop, refining simulator output with Seedance 2.5 raises both task success and realism, while unconditioned Seedance 2.5 looks more real still but succeeds in fewer tasks (73% against 85%) [333].",
+    "translation": "在 PhysLoop 上，用 Seedance 2.5 精修模拟器输出能同时提高任务成功率和真实感；而无条件使用 Seedance 2.5 画面更真实，任务成功率却更低（73% 对 85%）。",
+    "kind": "finding",
+    "rects": [
+      [
+        133.85,
+        589.77,
+        524.34,
+        599.73
+      ],
+      [
+        70.87,
+        601.72,
+        524.64,
+        611.68
+      ],
+      [
+        70.87,
+        613.68,
+        118.66,
+        623.64
+      ]
+    ],
+    "page_width": 595.28,
+    "page_height": 841.89
+  },
+  {
+    "page": 54,
+    "quote": "Procedural code achieves deterministic state and high local frame rates, but faces authoring latency, token cost, and visual ceilings on photorealistic humans, natural clutter, and unrigged non-rigid surfaces.",
+    "translation": "过程式代码能带来确定性的状态和很高的本地帧率，但要付出编写时延、token 成本，并在照片级真人、自然杂物和无绑定的非刚体表面上撞到视觉上限。",
+    "kind": "finding",
+    "rects": [
+      [
+        258.81,
+        504.1,
+        524.35,
+        514.06
+      ],
+      [
+        70.87,
+        516.05,
+        524.39,
+        526.02
+      ],
+      [
+        70.87,
+        528.01,
+        249.53,
+        537.97
+      ]
+    ],
+    "page_width": 595.28,
+    "page_height": 841.89
+  },
+  {
+    "page": 56,
+    "quote": "The division would fold back toward end-to-end generation under the three conditions of Section 9.4, and code-native graphics could take over tasks that need no neural synthesis at runtime.",
+    "translation": "在第 9.4 节的三个条件成立时，这种分工就会重新退回端到端生成；而纯代码图形也可能接手那些运行时并不需要神经合成的任务。",
+    "kind": "finding",
+    "rects": [
+      [
+        309.24,
+        337.11,
+        524.38,
+        347.08
+      ],
+      [
+        70.87,
+        349.07,
+        524.63,
+        359.03
+      ],
+      [
+        70.87,
+        361.02,
+        229.65,
+        370.99
+      ]
+    ],
+    "page_width": 595.28,
+    "page_height": 841.89
+  }
+]
